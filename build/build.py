@@ -1126,7 +1126,7 @@ def page_show(p, lang):
     else:
         top = f'<header class="notitle gut max">{kick_h}<h1>{e(title)}</h1><p class="sum">{e(L(p, "summary", lang))}</p></header>'
     nxt = [ev for ev in EVENTS if ev.get("production") == p["slug"] and not ev.get(f"date_note_{lang}")]
-    tixbox = ticket_box(nxt[0], p, lang, len(nxt)) if nxt else ""
+    tixbox = ticket_box(nxt[0], p, lang, len(nxt), nxt) if nxt else ""
     is_ev = p.get("status") == "event"
     facts = [(("Формат" if lang == "uk" else "Format") if is_ev else t["genre"], L(p, "genre", lang)), (("Дата і місце" if lang == "uk" else "Date and venue") if is_ev else t["premiere"], L(p, "premiere", lang)), (("Масштаб" if lang == "uk" else "At a glance") if is_ev else t["duration"], L(p, "duration", lang)), (t["age"], p.get("age") or "")]
     facts_h = "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in facts if b)
@@ -1244,7 +1244,7 @@ def show_quotes(p, lang):
     return f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{"Відгуки" if lang == "uk" else "Responses"}</h2></div><div class="quotes">{items}</div></section>'
 
 
-def ticket_box(ev, p, lang, count):
+def ticket_box(ev, p, lang, count, evs=None):
     uk = lang == "uk"
     d = ev["date"]
     tm = f" | {ev['time']}" if ev.get("time") else ""
@@ -1259,6 +1259,20 @@ def ticket_box(ev, p, lang, count):
     if not btns:
         btns.append(cta(ev, lang))
     more = f'<a class="go" href="#dates">{"Усі дати" if uk else "All dates"} ({count})</a>' if count > 1 else ""
+    if count > 1 and evs:  # several upcoming dates: every evening gets its own row and button on the first screen
+        rows = []
+        for x in evs[:4]:
+            xd = x["date"]
+            xw = f"{xd.day} {MONTHS[lang][xd.month - 1]}, {DOW[lang][xd.weekday()]}" + (f" | {x['time']}" if x.get("time") else "")
+            lab = L(x, "label", lang)
+            if x.get("ticket_url") and x.get("status") not in ("sold_out",):
+                b_ = f'<a class="tix big" href="{e(x["ticket_url"])}" target="_blank" rel="noopener" data-provider="{provider(x["ticket_url"])}" data-show="{p["slug"]}" data-date="{xd.isoformat()}">{T[lang]["tickets"]}</a>'
+            else:
+                b_ = cta(x, lang)
+            lab_h = f'<p class="tbl">{e(lab)}</p>' if lab else ""
+            rows.append(f'<div class="tbr"><div class="tbw">{lab_h}<p class="tbd">{e(xw)}</p></div><div class="tbb">{b_}</div></div>')
+        return f"""<section class="tbox gut max" aria-label="{T[lang]['tickets']}"><div class="tbi tbm">
+  <div class="tbh"><p class="tbv">{e(L(ev, 'venue', lang))}</p>{price}</div>{''.join(rows)}</div></section>"""
     return f"""<section class="tbox gut max" aria-label="{T[lang]['tickets']}"><div class="tbi">
   <div class="tbw"><p class="tbl">{"Найближчий показ" if uk else "Next performance"}</p><p class="tbd">{e(when)}</p><p class="tbv">{e(L(ev, 'venue', lang))}</p></div>
   {price}<div class="tbb">{''.join(btns)}{more}</div></div></section>"""
@@ -2046,6 +2060,8 @@ GOALS = {
 
 # ------------------------------------------------------------------ write
 def write(path, content):
+    if path.startswith("/en/") and path.endswith("/"):  # English pages send buyers to Concert.ua's English interface
+        content = content.replace("https://concert.ua/uk/", "https://concert.ua/en/")
     full = os.path.join(OUT, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(OUT, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:

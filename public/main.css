@@ -524,6 +524,13 @@ body{line-height:1.7}
 .tbb .go{align-self:center;margin-top:4px}
 .thx{padding-bottom:clamp(60px,8vw,120px)}
 .thx-links{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:clamp(28px,4vw,48px)}
+.tbm{grid-template-columns:1fr;gap:0;padding:0}
+.tbm .tbh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(14px,2vw,22px) clamp(18px,2.4vw,30px);border-bottom:2px solid #fff}
+.tbm .tbh .tbv{margin:0}
+.tbm .tbr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:clamp(16px,2vw,26px) clamp(18px,2.4vw,30px)}
+.tbm .tbr+.tbr{border-top:1px solid var(--hair)}
+.tbm .tbd{margin-top:8px}
+@media (max-width:860px){.tbm .tbr{grid-template-columns:1fr}.tbm .tbh{flex-direction:column;align-items:flex-start}}
 @media (max-width:860px){.tbi{grid-template-columns:1fr}.tbb .go{align-self:flex-start}}
 
 /* ---------------- consent banner ---------------- */
