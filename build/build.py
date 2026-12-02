@@ -649,7 +649,9 @@ def ld_event(ev, lang):
     buy = ev.get("ticket_url") or concert_url(ev)
     if buy and ev.get("price") and ev["date"] >= TODAY:
         vf = ev.get("price_from") or ev.get("sale_start") or (ev["date"] - dt.timedelta(days=30))
-        d["offers"] = {"@type": "Offer", "url": buy, "price": str(ev["price"]), "priceCurrency": "UAH",
+        d["offers"] = {"@type": "AggregateOffer", "url": buy, "lowPrice": str(ev["price"]), "highPrice": str(ev["price_max"]), "priceCurrency": "UAH",
+                       "validFrom": vf.isoformat() if hasattr(vf, "isoformat") else str(vf),
+                       "availability": "https://schema.org/SoldOut" if ev.get("status") == "sold_out" else "https://schema.org/InStock"} if ev.get("price_max") else {"@type": "Offer", "url": buy, "price": str(ev["price"]), "priceCurrency": "UAH",
                        "validFrom": vf.isoformat() if hasattr(vf, "isoformat") else str(vf),
                        "availability": "https://schema.org/SoldOut" if ev.get("status") == "sold_out" else "https://schema.org/InStock"}
     return d
@@ -1076,7 +1078,12 @@ def page_home(lang):
     <a class="go" href="{url('contact', lang)}">{'Стати партнером' if lang == 'uk' else 'Become a partner'}</a></div></div>
 </div></section>
 """
-    return head(lang, "home", "", L(ABOUT, "lead", lang), (url("home", lang), url("home", o)), "home", ld=[ld_org(lang)] + ld_events(EVENTS, lang)) + body + foot(lang)
+    hd = L(ABOUT, "lead", lang)
+    _np = next((x for x in PRODUCTIONS if EVENTS and x.get("slug") == EVENTS[0].get("production")), None)
+    if _np:  # home page gets its own search snippet: what is on next (the full company lead stays on "Про театр")
+        hd = (f"Незалежна театральна компанія з Києва. Найближче: «{L(_np, 'title', lang)}», {upcoming_tag(_np, lang)}. Афіша, вистави й квитки." if lang == "uk"
+              else f"An independent theatre company from Kyiv. Coming up: {L(_np, 'title', lang)}, {upcoming_tag(_np, lang)}. Programme, productions and tickets.")
+    return head(lang, "home", "", hd, (url("home", lang), url("home", o)), "home", ld=[ld_org(lang)] + ld_events(EVENTS, lang)) + body + foot(lang)
 
 
 def page_afisha(lang):
@@ -1148,9 +1155,9 @@ def page_show(p, lang):
     body = f"""{top}
 {tixbox}
 <div class="gut max"><dl class="facts">{facts_h}</dl></div>
-{f'<section class="sec gut max" id="visit"><div class="sh"><h2>{"Перед візитом" if lang == "uk" else "Before you go"}</h2></div><div class="two"><span></span><div class="prose">{mdh(L(p, "visit", lang))}</div></div></section>' if L(p, "visit", lang) and nxt else ''}
 <section class="sec gut max"><div class="sh"><h2>{('Про подію' if is_ev else 'Про виставу') if lang == 'uk' else 'About'}</h2></div>
   <div class="two"><span></span><div><div class="prose">{mdh(L(p, 'description', lang))}</div>{clips_html(p, lang)}</div></div></section>
+{f'<section class="sec gut max" id="visit" style="padding-top:0"><div class="sh"><h2>{"Перед візитом" if lang == "uk" else "Before you go"}</h2></div><div class="two"><span></span><div class="prose">{mdh(L(p, "visit", lang))}</div></div></section>' if L(p, "visit", lang) and nxt else ''}
 {support_box(p, lang)}
 {f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{"Історія проєкту" if lang == "uk" else "The story so far"}</h2></div><div class="two"><span></span><div class="prose">{mdh(L(p, "history", lang))}</div></div></section>' if L(p, "history", lang) else ''}
 {show_quotes(p, lang)}
@@ -1173,6 +1180,14 @@ def page_show(p, lang):
         seo_title = f"{title}: {'прем' + chr(39) + 'єра' if uk else 'premiere'} {when}"
         more = (f"Другий показ — {up[1]['date'].day} {MONTHS[lang][up[1]['date'].month - 1]}. " if uk else f"Second performance: {up[1]['date'].day} {MONTHS[lang][up[1]['date'].month - 1]}. ") if len(up) > 1 else ""
         desc = (f"Прем'єра — {when}. " if uk else f"Premiere: {when}. ") + more + desc
+        place = L(nx, "venue", lang).split(",")[0].strip()
+        if len(up) > 1 and up[1]["date"].month == nx["date"].month and place:  # "Під уніформою: 11 і 12 грудня, Сцена 6, Київ"
+            days = f"{nx['date'].day} {'і' if uk else 'and'} {up[1]['date'].day} {MONTHS[lang][nx['date'].month - 1]}"
+            seo_title = f"{title}: {days}, {place}, {L(nx, 'city', lang)}"
+            pr = f"{nx['price']}–{nx['price_max']}" if nx.get("price") and nx.get("price_max") else ""
+            tick = (f" Квитки {pr} грн." if uk else f" Tickets UAH {pr}.") if pr else ""
+            desc = (f"Прем'єра {nx['date'].day} {MONTHS[lang][nx['date'].month - 1]}, другий показ {up[1]['date'].day} {MONTHS[lang][up[1]['date'].month - 1]}. {place}, {L(nx, 'city', lang)}.{tick} " if uk
+                    else f"Premiere {nx['date'].day} {MONTHS[lang][nx['date'].month - 1]}, second performance {up[1]['date'].day} {MONTHS[lang][up[1]['date'].month - 1]}. {place}, {L(nx, 'city', lang)}.{tick} ") + L(p, "summary", lang)
     elif up:
         nx = up[0]
         desc = desc.rstrip(".") + ". " + (f"Найближчий показ — {nx['date'].day} {MONTHS[lang][nx['date'].month - 1]}, {L(nx, 'city', lang)}." if uk else f"Next performance: {nx['date'].day} {MONTHS[lang][nx['date'].month - 1]}, {L(nx, 'city', lang)}.")
