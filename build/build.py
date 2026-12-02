@@ -919,7 +919,12 @@ def upcoming_tag(p, lang):
     nxt = [ev for ev in EVENTS if ev.get("production") == p.get("slug")]
     if nxt:
         d = nxt[0]["date"]
-        return (f"Прем'єра {d.day} {MONTHS['uk'][d.month - 1]}" if lang == "uk" else f"Premiere {d.day} {MONTHS['en'][d.month - 1]}")
+        days = str(d.day)
+        if len(nxt) > 1 and nxt[1]["date"].month == d.month:  # "11 і 12 грудня" when the run is in one month
+            days += (" і " if lang == "uk" else " and ") + str(nxt[1]["date"].day)
+        place = L(nxt[0], "venue", lang).split(",")[0].strip()  # short venue name: "Сцена 6"
+        when = f"{days} {MONTHS[lang][d.month - 1]}"
+        return f"{when}, {place}" if place else ((f"Прем'єра {when}") if lang == "uk" else f"Premiere {when}")
     return T[lang]["upcoming_tag"]
 
 
