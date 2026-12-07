@@ -68,35 +68,35 @@ posters:
         fit: cover
         title_uk: Четверо
         title_en: The four
-        size: JPG, до 3600 px
+        size: JPG, 2580 × 3600
         ratio: 3/4
       - file: /press/promo/pid-uniformoyu-promo-02.jpg
         preview: /press/promo/pid-uniformoyu-promo-02-prev.jpg
         fit: cover
         title_uk: Портрет
         title_en: Portrait
-        size: JPG, до 3600 px
+        size: JPG, 2726 × 3600
         ratio: 3/4
       - file: /press/promo/pid-uniformoyu-promo-03.jpg
         preview: /press/promo/pid-uniformoyu-promo-03-prev.jpg
         fit: cover
         title_uk: Група
         title_en: Group
-        size: JPG, до 3600 px
+        size: JPG, 2782 × 3600
         ratio: 3/4
       - file: /press/promo/pid-uniformoyu-promo-04.jpg
         preview: /press/promo/pid-uniformoyu-promo-04-prev.jpg
         fit: cover
         title_uk: Рух
         title_en: Movement
-        size: JPG, до 3600 px
+        size: JPG, 2394 × 3600
         ratio: 3/4
       - file: /press/promo/pid-uniformoyu-promo-05.jpg
         preview: /press/promo/pid-uniformoyu-promo-05-prev.jpg
         fit: cover
         title_uk: Портрет, ч/б
         title_en: Portrait, b/w
-        size: JPG, до 3600 px
+        size: JPG, 2835 × 3600
         ratio: 3/4
       - file: /press/promo/pid-uniformoyu-promo-06.jpg
         preview: /press/promo/pid-uniformoyu-promo-06-prev.jpg

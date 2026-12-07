@@ -37,7 +37,7 @@ description_en: |
 
   **In one evening, we present two shows: the one that was supposed to happen and the one that actually did. Which is which is up to each of you.**
 
-  The team recorded interviews with more than 25 veterans, both men and women, and active-duty service members, including members of the LGBTQ+ community, and shaped them into a work of fiction. At its heart is a couple of veterans in love. It is a conversation about people society honours as heroes, and about the part of their lives it prefers to keep in the shadows: their right to be themselves and to love. The characters are invented; the experience is real.
+  The team recorded interviews with more than 25 veterans, both men and women, and active-duty service members, including members of the LGBTQ+ community, and shaped them into a work of fiction. At its heart are two veterans in love. It is a conversation about people society honours as heroes, and about the part of their lives it prefers to keep in the shadows: their right to be themselves and to love. The characters are invented; the experience is real.
 
   Military regulations specify even the fifty centimetres between beds in a barracks. For two men who love each other, the law still makes no provision at all. So one character says of the other: “No one will tell me where he is. I’m nobody to him.” For half the evening the audience laughs; then the performance takes that laughter back.
 credits:
@@ -78,7 +78,7 @@ funding:
   title_en: Funding
   logos:
     - { file: /funders/eu.png, alt: "Co-funded by the European Union", h: 64, eu: true }
-    - { file: /funders/chs.png, alt: "Culture Helps Solidarity / Культура допомагає: Солідарність", h: 58 }
+    - { file: /funders/chs.png, alt: "Culture Helps Solidarity", h: 58 }
     - { file: /funders/ecf.png, alt: "European Cultural Foundation", h: 56 }
     - { file: /funders/io.png, alt: "Інша освіта / Insha Osvita", h: 52 }
     - { file: /funders/zusa.png, alt: "zusa", h: 56 }
@@ -86,7 +86,7 @@ funding:
   disclaimer_uk: "Фінансується Європейським Союзом. Однак висловлені погляди та думки належать лише автору(-ам) і не обов'язково відображають погляди Європейського Союзу або Європейського виконавчого агентства з питань освіти та культури (EACEA). Ні Європейський Союз, ні орган, що надає фінансування, не несуть за них відповідальності."
   disclaimer_en: "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or European Education and Culture Executive Agency (EACEA). Neither the European Union nor the granting authority can be held responsible for them."
   text_uk: "«Під уніформою» співфінансовано в межах проєкту Culture Helps Solidarity / Культура допомагає: Солідарність за підтримки програми ЄС «Креативна Європа» (проєкт № 101237762). Проєкт впроваджує консорціум на чолі з European Cultural Foundation (Амстердам) разом з «Іншою освітою» (Київ), zusa (Берлін) і Жіночим ветеранським рухом VETERANKA."
-  text_en: "Under the Uniform is co-financed by the project Culture Helps Solidarity / Культура допомагає: Солідарність, with support from the EU Creative Europe programme (project No. 101237762). Culture Helps Solidarity is implemented by a consortium led by the European Cultural Foundation (Amsterdam) with Insha Osvita (Kyiv), zusa (Berlin) and Veteranka, the Female Veterans Movement."
+  text_en: "Under the Uniform is co-financed by the project Culture Helps Solidarity, with support from the EU Creative Europe programme (project No. 101237762). Culture Helps Solidarity is implemented by a consortium led by the European Cultural Foundation (Amsterdam) with Insha Osvita (Kyiv), zusa (Berlin) and Veteranka, the Female Veterans Movement."
 # Блок «Перед візитом» (одразу після фактів під кнопками квитків)
 visit_uk: |
   - **Вхід до зали** — за годину до початку: 11 грудня з 18:00, 12 грудня з 17:00.
@@ -142,32 +142,32 @@ quotes:
 gallery:
   - image: /uploads/utu-promo-06.jpg
     pos: 50% 22%
-    caption_uk: Промо
-    caption_en: Promo
+    caption_uk: Промо-зйомка
+    caption_en: Promo shoot
   - image: /uploads/utu-promo-02.jpg
-    caption_uk: Промо
-    caption_en: Promo
+    caption_uk: Промо-зйомка
+    caption_en: Promo shoot
   - image: /uploads/utu-promo-04.jpg
-    caption_uk: Промо
-    caption_en: Promo
+    caption_uk: Промо-зйомка
+    caption_en: Promo shoot
   - image: /uploads/utu-prizren-01.jpg
     caption_uk: Робоча версія, Призрен
     caption_en: Work in progress, Prizren
   - image: /uploads/utu-promo-03.jpg
-    caption_uk: Промо
-    caption_en: Promo
+    caption_uk: Промо-зйомка
+    caption_en: Promo shoot
   - image: /uploads/utu-promo-05.jpg
-    caption_uk: Промо
-    caption_en: Promo
+    caption_uk: Промо-зйомка
+    caption_en: Promo shoot
   - image: /uploads/utu-rehearsal-16.jpg
     caption_uk: Репетиції
     caption_en: Rehearsals
   - image: /uploads/utu-promo-07.jpg
-    caption_uk: Промо
-    caption_en: Promo
+    caption_uk: Промо-зйомка
+    caption_en: Promo shoot
   - image: /uploads/utu-promo-08.jpg
-    caption_uk: Промо
-    caption_en: Promo
+    caption_uk: Промо-зйомка
+    caption_en: Promo shoot
   - image: /uploads/utu-rehearsal-11.jpg
     caption_uk: Читка
     caption_en: Read-through
