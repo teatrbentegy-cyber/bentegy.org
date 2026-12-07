@@ -1,5 +1,10 @@
 # Слайди на головній: лише кадри, яких немає на сторінках вистав (обкладинки й галереї). Фото «Коней за вікном» — до кінця 2026.
 hero:
+  - image: /uploads/utu-promo-hero.jpg
+    caption_uk: Під уніформою
+    caption_en: Under the Uniform
+    link: /vystavy/under-the-uniform/
+    pos: 50% 30%
   - image: /uploads/msid-show-1.jpg
     caption_uk: Між світом і душею
     caption_en: Between the World and the Soul

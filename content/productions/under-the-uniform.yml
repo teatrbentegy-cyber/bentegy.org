@@ -140,12 +140,34 @@ quotes:
     role_uk: Qendra Multimedia, після показу в Призрені
     role_en: Qendra Multimedia, after the showing in Prizren
 gallery:
+  - image: /uploads/utu-promo-06.jpg
+    pos: 50% 22%
+    caption_uk: Промо
+    caption_en: Promo
+  - image: /uploads/utu-promo-02.jpg
+    caption_uk: Промо
+    caption_en: Promo
+  - image: /uploads/utu-promo-04.jpg
+    caption_uk: Промо
+    caption_en: Promo
   - image: /uploads/utu-prizren-01.jpg
     caption_uk: Робоча версія, Призрен
     caption_en: Work in progress, Prizren
+  - image: /uploads/utu-promo-03.jpg
+    caption_uk: Промо
+    caption_en: Promo
+  - image: /uploads/utu-promo-05.jpg
+    caption_uk: Промо
+    caption_en: Promo
   - image: /uploads/utu-rehearsal-16.jpg
     caption_uk: Репетиції
     caption_en: Rehearsals
+  - image: /uploads/utu-promo-07.jpg
+    caption_uk: Промо
+    caption_en: Promo
+  - image: /uploads/utu-promo-08.jpg
+    caption_uk: Промо
+    caption_en: Promo
   - image: /uploads/utu-rehearsal-11.jpg
     caption_uk: Читка
     caption_en: Read-through
@@ -185,7 +207,7 @@ gallery:
   - image: /uploads/utu-prizren-08.jpg
     caption_uk: Аурела Кадріу (Qendra Multimedia) на обговоренні
     caption_en: Aurela Kadriu (Qendra Multimedia) at the discussion
-photo_credit: "Varvara Barbados (афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
+photo_credit: "Varvara Barbados (промо, афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (promo, poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
 
 # Блок збору на прем'єру (з'являється одразу після опису вистави)
 support_box:

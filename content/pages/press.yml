@@ -58,6 +58,53 @@ logos:
 
 # Офіційні афіші вистав (для медіа й партнерів)
 posters:
+  - title_uk: "Фото для медіа: «Під уніформою»"
+    title_en: "Press photos: Under the Uniform"
+    credit_uk: "Фото: Varvara Barbados. Використання для публікацій про виставу з зазначенням авторки."
+    credit_en: "Photo: Varvara Barbados. Free to use in coverage of the show, with credit."
+    files:
+      - file: /press/promo/pid-uniformoyu-promo-01.jpg
+        preview: /press/promo/pid-uniformoyu-promo-01-prev.jpg
+        fit: cover
+        title_uk: Четверо
+        title_en: The four
+        size: JPG, до 3600 px
+        ratio: 3/4
+      - file: /press/promo/pid-uniformoyu-promo-02.jpg
+        preview: /press/promo/pid-uniformoyu-promo-02-prev.jpg
+        fit: cover
+        title_uk: Портрет
+        title_en: Portrait
+        size: JPG, до 3600 px
+        ratio: 3/4
+      - file: /press/promo/pid-uniformoyu-promo-03.jpg
+        preview: /press/promo/pid-uniformoyu-promo-03-prev.jpg
+        fit: cover
+        title_uk: Група
+        title_en: Group
+        size: JPG, до 3600 px
+        ratio: 3/4
+      - file: /press/promo/pid-uniformoyu-promo-04.jpg
+        preview: /press/promo/pid-uniformoyu-promo-04-prev.jpg
+        fit: cover
+        title_uk: Рух
+        title_en: Movement
+        size: JPG, до 3600 px
+        ratio: 3/4
+      - file: /press/promo/pid-uniformoyu-promo-05.jpg
+        preview: /press/promo/pid-uniformoyu-promo-05-prev.jpg
+        fit: cover
+        title_uk: Портрет, ч/б
+        title_en: Portrait, b/w
+        size: JPG, до 3600 px
+        ratio: 3/4
+      - file: /press/promo/pid-uniformoyu-promo-06.jpg
+        preview: /press/promo/pid-uniformoyu-promo-06-prev.jpg
+        fit: cover
+        title_uk: Репетиція промо
+        title_en: Behind the shoot
+        size: JPG, 3600 × 2400
+        ratio: 3/2
   - title_uk: Афіша «Під уніформою»
     title_en: Under the Uniform poster
     credit_uk: "Фото: Varvara Barbados. Афіша українською: 11 і 12 грудня 2026, Сцена 6, Київ."

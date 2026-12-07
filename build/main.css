@@ -176,7 +176,7 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 .gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.2vw,16px);margin-top:28px}
 .gal figure{grid-column:span 6}
 .gal figure:nth-child(3n+1){grid-column:span 12}
-.gal img{width:100%;height:100%;object-fit:cover}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:var(--gp,50% 50%)}
 .gal figcaption,.credit-line{font-size:13px;color:var(--mu);margin-top:8px}
 @media (max-width:640px){.gal figure,.gal figure:nth-child(3n+1){grid-column:span 12}}
 

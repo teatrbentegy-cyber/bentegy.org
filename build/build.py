@@ -1151,7 +1151,8 @@ def page_show(p, lang):
         fc = f"<figcaption>{e(cap)}</figcaption>" if cap else ""
         _d = IMG_DONE.get(g["image"])
         _v = ' class="v"' if _d and _d[2][1] > _d[2][0] else ''
-        gal_items.append(f'<figure{_v}>{img(g["image"], cap or title, "(max-width:640px) 100vw, 50vw")}{fc}</figure>')
+        _gp = f' style="--gp:{e(g["pos"])}"' if g.get("pos") else ''
+        gal_items.append(f'<figure{_v}{_gp}>{img(g["image"], cap or title, "(max-width:640px) 100vw, 50vw")}{fc}</figure>')
     pc = f'<p class="credit-line">{"Фото" if lang == "uk" else "Photo"}: {e(bi(p.get("photo_credit"), lang))}</p>' if p.get("photo_credit") else ""
     body = f"""{top}
 {tixbox}
@@ -1650,7 +1651,7 @@ def page_press(lang):
     logos = "".join(f"""<figure class="lg-{x.get('bg', 'light')}"><div class="lgim"><img src="{e(press_preview(x['file']))}" alt="{e(L(x, 'title', lang))}" loading="lazy"></div><figcaption><span>{e(L(x, 'title', lang))}<small>PNG</small></span><a href="{e(x['file'])}" download>{'Завантажити' if uk else 'Download'} ↓</a></figcaption></figure>""" for x in pr.get("logos", []))
     posters = ""
     for grp in pr.get("posters") or []:
-        figs = "".join(f"""<figure><img src="{e(x['file'])}" alt="{e(L(x, 'title', lang))}" loading="lazy" style="aspect-ratio:{x.get('ratio', '3/2')};object-fit:contain;background:#f2f2f2"><figcaption><span>{e(L(x, 'title', lang))}<small>{e(x.get('size', 'JPG'))}</small></span><a href="{e(x['file'])}" download>{'Завантажити' if uk else 'Download'} ↓</a></figcaption></figure>""" for x in grp.get("files", []))
+        figs = "".join(f"""<figure><img src="{e(x.get('preview') or x['file'])}" alt="{e(L(x, 'title', lang))}" loading="lazy" style="aspect-ratio:{x.get('ratio', '3/2')};object-fit:{x.get('fit', 'contain')};background:#f2f2f2"><figcaption><span>{e(L(x, 'title', lang))}<small>{e(x.get('size', 'JPG'))}</small></span><a href="{e(x['file'])}" download>{'Завантажити' if uk else 'Download'} ↓</a></figcaption></figure>""" for x in grp.get("files", []))
         credit = f'<p class="note" style="margin-top:14px;color:var(--mu)">{e(L(grp, "credit", lang))}</p>' if L(grp, "credit", lang) else ""
         posters += f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{e(L(grp, "title", lang))}</h2></div><div class="dl">{figs}</div>{credit}</section>'
     cov = ""
