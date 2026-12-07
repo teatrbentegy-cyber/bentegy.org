@@ -76,12 +76,137 @@ posters:
 
 # Публікації в медіа. Додавайте лише справжні, з посиланням.
 coverage:
+  - outlet: "Vogue UA"
+    outlet_en: "Vogue UA"
+    title: "8 найцікавіших вистав, які варто побачити до кінця року"
+    title_en: "8 most interesting performances to see before the end of the year (in Ukrainian)"
+    date: "2026-12-07"
+    url: https://vogue.ua/article/culture/teatr/7-naycikavishih-vistav-yaki-varto-pobachiti-do-kincya-roku-66103.html
+    featured: true
+    production: under-the-uniform
+  - outlet: "HMStudio"
+    outlet_en: "HMStudio"
+    title: "8 найкращих вистав, які варто побачити до кінця року"
+    title_en: "8 best performances to see before the end of the year (in Ukrainian)"
+    date: "2026-12-07"
+    url: https://hmstudio.com.ua/8-najkrashhyh-vystav-yaki-varto-pobachyty-do-kinczya-roku/
+    production: under-the-uniform
+  - outlet: "Вгороді Київ"
+    outlet_en: "Vgorode Kyiv"
+    title: "Диван зачекає: куди піти у Києві на цьому тижні, 7–11 грудня"
+    title_en: "The sofa can wait: where to go in Kyiv this week, 7–11 December (in Ukrainian)"
+    date: "2026-12-07"
+    url: https://kiev.vgorode.ua/ukr/news/dosuh_y_eda/a1293067-divan-zachekaje-kudi-piti-u-kijevi-na-tsomu-tizhni-7-11-hrudnja
+    production: under-the-uniform
+  - outlet: "ТиКиїв"
+    outlet_en: "TyKyiv"
+    title: "Гід на тиждень: куди піти в Києві 7–13 грудня"
+    title_en: "Weekly guide: where to go in Kyiv, 7–13 December (in Ukrainian)"
+    date: "2026-12-06"
+    url: https://tykyiv.com/afisha/gid-na-tizhden-kudi-piti-v-kiievi-7-13-grudnia/
+    production: under-the-uniform
+  - outlet: "LB.ua"
+    outlet_en: "LB.ua"
+    title: "«Будь мужиком», «Щедрик», VOX HUMANA: зимові прем'єри в Києві"
+    title_en: "Be a Man, Shchedryk, VOX HUMANA: winter premieres in Kyiv (in Ukrainian)"
+    date: "2026-12-06"
+    url: https://lb.ua/culture/2026/12/06/785899_muzhikom_schedrik_vox_humana.html
+    featured: true
+    production: under-the-uniform
+  - outlet: "Artmisto"
+    outlet_en: "Artmisto"
+    title: "Зимові прем'єри в Києві: «Будь мужиком», «Щедрик», VOX HUMANA"
+    title_en: "Winter premieres in Kyiv: Be a Man, Shchedryk, VOX HUMANA (in Ukrainian)"
+    date: "2026-12-06"
+    url: https://artmisto.net/content/bud-muzhikom-schedrik-vox-humana-zimovi-premeri-v-kievi/
+    production: under-the-uniform
+  - outlet: "The Bridge Media"
+    outlet_en: "The Bridge Media"
+    title: "У Києві відбудеться прем'єра вистави «Під уніформою» про пару ветеранів"
+    title_en: "Under the Uniform, a performance about a couple of veterans, premieres in Kyiv (in Ukrainian)"
+    date: "2026-12-04"
+    url: https://thebridgemedia.com.ua/pid-uniformoiu-premiera-vystava-veterany/
+    production: under-the-uniform
+  - outlet: "The Village Україна"
+    outlet_en: "The Village Ukraine"
+    title: "Театральні прем'єри грудня: роздуми на тему втрати й досвід ЛГБТК+ військових на фронті"
+    title_en: "December theatre premieres: reflections on loss and the experience of LGBTQ+ soldiers at the front (in Ukrainian)"
+    date: "2026-12-03"
+    url: https://www.village.com.ua/village/culture/theatre/379515-teatralni-prem-eri-grudnya-rozdumi-na-temu-vtrati-y-dosvid-lgbtk-viyskovih-na-fronti
+    featured: true
+    production: under-the-uniform
+  - outlet: "Суспільне Культура"
+    outlet_en: "Suspilne Culture"
+    title: "Які прем'єри українські театри покажуть узимку"
+    title_en: "The premieres Ukrainian theatres will stage this winter (in Ukrainian)"
+    date: "2026-12-02"
+    url: https://suspilne.media/culture/1460105-aki-premeri-ukrainski-teatri-pokazut-uzimku/
+    featured: true
+    production: under-the-uniform
+  - outlet: "Інформатор Київ"
+    outlet_en: "Informator Kyiv"
+    title: "Відверто, майже зухвало: у Києві покажуть виставу «Під уніформою» про кохання двох ЛГБТК+ військових"
+    title_en: "Candid, almost daring: Kyiv to see Under the Uniform, a performance about two LGBTQ+ soldiers in love (in Ukrainian)"
+    date: "2026-12-01"
+    url: https://kiev.informator.ua/uk/vidverto-mayzhe-zuhvalo-u-kiyevi-pokazhut-vistavu-pid-uniformoyu-pro-kohannya-dvoh-lgbtk-viyskovih-2
+    production: under-the-uniform
+  - outlet: "Gay Ukraine"
+    outlet_en: "Gay Ukraine"
+    title: "У Києві покажуть виставу «Під уніформою» про досвід військових, зокрема ЛГБТК+ захисників"
+    title_en: "Kyiv to see Under the Uniform, about the experience of service members, including LGBTQ+ defenders (in Ukrainian)"
+    date: "2026-12-01"
+    url: https://gays-ua.com/ukraine/u-kyievi-pokazhut-vystavu-pid-uniformoiu-pro-dosvid-viiskovykh-zokrema-lhbtk-zakhysnykiv
+    production: under-the-uniform
+  - outlet: "WoMo"
+    outlet_en: "WoMo"
+    title: "У Києві відбудеться українська прем'єра вистави «Під уніформою» про життя військових"
+    title_en: "Under the Uniform, a performance about the lives of service members, has its Ukrainian premiere in Kyiv (in Ukrainian)"
+    date: "2026-12-01"
+    url: https://womo.ua/category/leisure/u-kyyevi-vidbudetsya-ukrayinska-premyera-vystavy-pid-uniformoyu-pro-zhyttya-vijskovyh/
+    production: under-the-uniform
+  - outlet: "Kyiv Post"
+    outlet_en: "Kyiv Post"
+    title: "У Києві відбудеться українська прем'єра вистави «Під уніформою» про життя військових"
+    title_en: "Under the Uniform, a performance about the lives of service members, has its Ukrainian premiere in Kyiv (in Ukrainian)"
+    date: "2026-11-30"
+    url: https://www.kyivpost.com/uk/post/91625
+    featured: true
+    production: under-the-uniform
+  - outlet: "OBOZ.UA"
+    outlet_en: "OBOZ.UA"
+    title: "«Під уніформою»: у Києві відбудеться українська прем'єра вистави про життя військових"
+    title_en: "Under the Uniform: a performance about the lives of service members has its Ukrainian premiere in Kyiv (in Ukrainian)"
+    date: "2026-11-30"
+    url: https://www.obozrevatel.com/ukr/section-shou-oboz/newsamp-pid-uniformoyu-u-kyyevi-vidbudetsya-ukrayinska-premyera-vystavy-pro-zhyttya-viyskovykh-30-11-2026.html
+    production: under-the-uniform
+  - outlet: "Київ Life"
+    outlet_en: "Kyiv Life"
+    title: "У Києві покажуть виставу про кохання двох ветеранів: в основі — понад 25 інтерв'ю з військовими"
+    title_en: "Kyiv to see a performance about two veterans in love, based on more than 25 interviews with service members (in Ukrainian)"
+    date: "2026-11-30"
+    url: https://life.kyiv.ua/news/u-kyievi-pokazhut-vystavu-pro-kokhannia-dvokh-veteraniv-v-osnovi-ponad-25-interv
+    production: under-the-uniform
+  - outlet: "Великий Київ"
+    outlet_en: "Big Kyiv"
+    title: "У Києві відбудеться українська прем'єра вистави «Під уніформою» про життя військових та кохання"
+    title_en: "Under the Uniform, a performance about service members' lives and love, has its Ukrainian premiere in Kyiv (in Ukrainian)"
+    date: "2026-11-30"
+    url: https://bigkyiv.com.ua/event/u-kyyevi-vidbudetsya-ukrayinska-premyera-vystavy-pid-uniformoyu-pro-zhyttya-vijskovyh-ta-kohannya/
+    production: under-the-uniform
+  - outlet: "Експеримент"
+    outlet_en: "Eksperyment"
+    title: "Афіша Київ: у Києві відбудеться українська прем'єра вистави «Під уніформою» про життя військових"
+    title_en: "Kyiv listings: Under the Uniform, a performance about the lives of service members, premieres in Kyiv (in Ukrainian)"
+    date: "2026-11-27"
+    url: https://md-eksperiment.org/post/20261127-u-kyyevi-vidbudetsja-ukrayinska-premyera-vystavy-pid-uniformoju
+    production: under-the-uniform
   - outlet: Theater der Zeit
     outlet_en: Theater der Zeit
     title: "Sieh hin und liebe: огляд Kosovo Theatre Showcase у Призрені, зокрема робочої версії «Під уніформою» (німецькою)"
     title_en: "Sieh hin und liebe: a report from Kosovo Theatre Showcase in Prizren, including the work-in-progress of Under the Uniform (in German)"
     date: "2026-11-12"
     url: https://tdz.de/artikel/kosovo-theatre-showcase-prizren
+    production: under-the-uniform
   - outlet: Суспільне Культура
     outlet_en: Suspilne Culture
     title: "Перформативний сектор — найтоксичніший в Україні? Про що говорили незалежні театри з Києва, Львова, Харкова та Луцька"

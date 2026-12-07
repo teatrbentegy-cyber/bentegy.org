@@ -94,7 +94,8 @@ for _i, _x in enumerate(PRESS.get("coverage") or []):
         continue
     MEDIA.append({"type": "article", "listing": True, "slug": f"coverage-{_i}", "date": _d, "url": _x["url"],
                   "title_uk": _x.get("title_uk") or _x.get("title", ""), "title_en": _x.get("title_en") or _x.get("title", ""),
-                  "outlet_uk": _x.get("outlet_uk") or _x.get("outlet", ""), "outlet_en": _x.get("outlet_en") or _x.get("outlet", "")})
+                  "outlet_uk": _x.get("outlet_uk") or _x.get("outlet", ""), "outlet_en": _x.get("outlet_en") or _x.get("outlet", ""),
+                  **({"production": _x["production"]} if _x.get("production") else {}), **({"featured": True} if _x.get("featured") else {})})
     _seen.add(_x["url"])
 MEDIA.sort(key=lambda d: (d["date"], d["slug"]), reverse=True)
 # Розділ «Медіа» можна тимчасово сховати (site.yml → media_enabled: false): сторінки не збираються, посилання зникають
@@ -1165,7 +1166,7 @@ def page_show(p, lang):
 {f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{("Учасники й команда" if lang == "uk" else "Participants and team") if is_ev else t["credits"]}</h2></div><dl class="credits" style="margin-top:28px">{credits}</dl></section>' if credits else ''}
 {funding_box(p, lang)}
 {f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{t["photos"]}</h2></div><div class="gal">{"".join(gal_items)}</div>{pc}</section>' if gal_items else ''}
-{media_strip([m for m in MEDIA if m.get("production") == p["slug"]], lang, t['nav']['media'], url('media', lang), 'Усе з медіа' if lang == 'uk' else 'All media', top0=True)}
+{media_strip(sorted([m for m in MEDIA if m.get("production") == p["slug"]], key=lambda m: (not m.get("featured"), -m["date"].toordinal())), lang, t['nav']['media'], url('media', lang), 'Усе з медіа' if lang == 'uk' else 'All media', top0=True)}
 {presenters_box(p, lang)}
 """
     paths = (show_url(p["slug"], lang), show_url(p["slug"], other(lang)))
