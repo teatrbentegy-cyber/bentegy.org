@@ -260,10 +260,10 @@ photo_credit: "Varvara Barbados (допрем'єрний показ, промо,
 
 # Блок збору на прем'єру (з'являється одразу після опису вистави)
 support_box:
-  title_uk: Допоможіть виставі жити далі
-  title_en: Help the show live on
-  text_uk: "Київська прем'єра «Під уніформою» відбулася 11 і 12 грудня 2026 року на Сцені 6. Ваш внесок допомагає наступним показам в Україні й на гастролях, щоб ця історія дійшла до якомога більшої кількості людей."
-  text_en: "Under the Uniform premiered in Kyiv on 11 and 12 December 2026 at Stsena 6. Your contribution supports the next performances, in Ukraine and on tour, so that this story reaches as many people as possible."
+  title_uk: Підтримати «Під уніформою»
+  title_en: Support Under the Uniform
+  text_uk: "Київська прем'єра відбулася 11 і 12 грудня 2026 року на Сцені 6. Попереду нові покази в Україні й гастролі. Ваш внесок іде просто у виставу: у кожен наступний показ і в те, щоб ця історія звучала голосніше."
+  text_en: "The Kyiv premiere took place on 11 and 12 December 2026 at Stsena 6. Next come new performances in Ukraine and on tour. Your contribution goes straight into the show: into every next performance and into making this story heard more widely."
   button_uk: Підтримати виставу
   button_en: Support the show
   url_uk: https://secure.wayforpay.com/donate/bentegy_uah
