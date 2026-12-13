@@ -8,13 +8,13 @@ about_short_en: Bentegy is an independent theatre company in Kyiv, founded in 20
 about_long_uk: |
   Бентеги — незалежна театральна компанія в Києві. Театр заснував продюсер і режисер Павло Коваль у 2025 році; з 2026 року Бентеги мають власний репертуарний сезон, який відкрив вечір незалежного театру НАОСЛІП.
 
-  У репертуарі й продюсерських проєктах Бентег — моновистава «Між світом і душею», «Промова 2.0», яка відбувається в справжньому барі, фізичний і танцювальний театр «Кінець зміни», вистава-ритуал «Коні за вікном» за Матеєм Вішнєком, перформативне дослідження гри The Inferior Play і постдокументальна вистава «Під уніформою», що виросла з досвіду ЛГБТК+ військових і ветеранів: два шоу за один вечір, те, яке мало статися, і те, яке сталося насправді (прем'єра 11 грудня 2026, другий показ 12 грудня, Сцена 6, Київ). Над виставами працюють запрошені режисери, хореографи, актори й художники; спільна мова ансамблів — фізичний тренінг, Viewpoints і Moment Work.
+  У репертуарі й продюсерських проєктах Бентег — моновистава «Між світом і душею», «Промова 2.0», яка відбувається в справжньому барі, фізичний і танцювальний театр «Кінець зміни», вистава-ритуал «Коні за вікном» за Матеєм Вішнєком, перформативне дослідження гри The Inferior Play і постдокументальна вистава «Під уніформою», що виросла з досвіду ЛГБТК+ військових і ветеранів: два шоу за один вечір, те, яке мало статися, і те, яке сталося насправді (прем'єра відбулася 11 і 12 грудня 2026 року на Сцені 6 у Києві). Над виставами працюють запрошені режисери, хореографи, актори й художники; спільна мова ансамблів — фізичний тренінг, Viewpoints і Moment Work.
 
   Театр розвиває міжнародну співпрацю: копродукція з Qendra Multimedia (Приштина), резиденція в Призрені та показ на Kosovo Theatre Showcase, участь у програмі Culture Helps Solidarity Європейської культурної фундації. Бентеги також продюсують молоді незалежні команди та студентські роботи й доводять їх до професійної сцени.
 about_long_en: |
   Bentegy is an independent theatre company in Kyiv. It was founded by producer and director Pavlo Koval in 2025; since 2026 it has run its own repertory season, which opened with NAOSLIP, an evening of independent theatre.
 
-  The repertoire and produced work include the solo performance Between the World and the Soul, The Speech 2.0, staged in a real working bar, the physical and dance theatre piece End of Shift, the ritual performance Horses Outside the Window after Matei Vișniec, The Inferior Play, a performative study of play, and Under the Uniform, a post-documentary performance that grew out of the experiences of LGBTQ+ service members and veterans: two shows in one evening, the one that was supposed to happen and the one that actually did (premiere 11 December 2026, second performance 12 December, Stsena 6, Kyiv). Guest directors, choreographers, performers and designers make the work; the ensembles share a language of physical training, Viewpoints and Moment Work.
+  The repertoire and produced work include the solo performance Between the World and the Soul, The Speech 2.0, staged in a real working bar, the physical and dance theatre piece End of Shift, the ritual performance Horses Outside the Window after Matei Vișniec, The Inferior Play, a performative study of play, and Under the Uniform, a post-documentary performance that grew out of the experiences of LGBTQ+ service members and veterans: two shows in one evening, the one that was supposed to happen and the one that actually did (premiered on 11 and 12 December 2026 at Stsena 6, Kyiv). Guest directors, choreographers, performers and designers make the work; the ensembles share a language of physical training, Viewpoints and Moment Work.
 
   The company works internationally: a co-production with Qendra Multimedia (Pristina), a residency in Prizren and a showing at Kosovo Theatre Showcase, and participation in the European Cultural Foundation’s Culture Helps Solidarity programme. Bentegy also produces work by emerging independent companies and students, and brings it to the professional stage.
 
@@ -219,12 +219,26 @@ coverage:
     url: https://www.kyivpost.com/uk/post/91625
     featured: true
     production: under-the-uniform
+  - outlet: "1NEWS"
+    outlet_en: "1NEWS"
+    title: "У театрі відбудеться прем'єра вистави «Під уніформою»: хто головні герої"
+    title_en: "Under the Uniform premieres: who the main characters are (in Ukrainian)"
+    date: "2026-12-08"
+    url: https://1news.com.ua/ukraine/u-teatri-vidbudetsya-prem-yera-vystavy-pid-uniformoyu-hto-golovni-geroyi.html
+    production: under-the-uniform
+  - outlet: "Спека"
+    outlet_en: "Speka"
+    title: "У Києві відбудеться українська прем'єра вистави «Під уніформою» про життя військових"
+    title_en: "Under the Uniform, a performance about the lives of service members, has its Ukrainian premiere in Kyiv (in Ukrainian)"
+    date: "2026-12-08"
+    url: https://speka.ua/news/u-kijevi-vidbudetsya-ukrayinska-premjera-vistavi-pid-uniformoyu-pro-zittya-viiskovix-v-yiyi-osnovi-zakoxana-para-veteraniv-9w7820
+    production: under-the-uniform
   - outlet: "OBOZ.UA"
     outlet_en: "OBOZ.UA"
     title: "«Під уніформою»: у Києві відбудеться українська прем'єра вистави про життя військових"
     title_en: "Under the Uniform: a performance about the lives of service members has its Ukrainian premiere in Kyiv (in Ukrainian)"
     date: "2026-11-30"
-    url: https://www.obozrevatel.com/ukr/section-shou-oboz/newsamp-pid-uniformoyu-u-kyyevi-vidbudetsya-ukrayinska-premyera-vystavy-pro-zhyttya-viyskovykh-30-11-2026.html
+    url: https://www.obozrevatel.com/ukr/section-shou-oboz/news-pid-uniformoyu-u-kyyevi-vidbudetsya-ukrayinska-premyera-vystavy-pro-zhyttya-viyskovykh-30-11-2026.html
     production: under-the-uniform
   - outlet: "Київ Life"
     outlet_en: "Kyiv Life"

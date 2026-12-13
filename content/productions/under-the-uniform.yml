@@ -1,7 +1,7 @@
 slug_hint: under-the-uniform
 title_uk: Під уніформою
 title_en: Under the Uniform
-status: upcoming
+status: repertoire
 order: 3
 genre_uk: Постдокументальна вистава
 genre_en: A post-documentary performance
@@ -105,13 +105,13 @@ history_uk: |
 
   **Призрен, листопад 2026.** Першу версію команда створила в резиденції з Qendra Multimedia і показала 8 листопада на [Kosovo Theatre Showcase 2026](https://qendra.org/kosovo-theatre-showcase-2026-dates-announced-registration-open/?lang=en) у галереї Міського театру ім. Бекіма Фехміу: соло для Олександра Петрини, ведучий на відео — Костянтин Шахман. Після показу — розмова з глядачами. Паралельно з репетиціями команда працювала над повною версією п'єси разом із драматургом Qendra.
 
-  **Київ, грудень 2026.** 11 грудня — київська прем'єра копродукції Україна — Косово, вперше в повному складі, 12 грудня — другий показ. Обидва вечори на Сцені 6.
+  **Київ, грудень 2026.** 11 грудня на Сцені 6 відбулася київська прем'єра копродукції Україна — Косово, вперше в повному складі, 12 грудня — другий показ.
 history_en: |
   **How it began.** One floor below the NASHi theatre space, where Bentegy works, is the Veterans Hub of the NGO Ukrainian LGBT Military for Equal Rights. That is where the team met the people whose stories the performance is built on. Another push came from the musical Nkoli at Theater der Welt in Germany. The team recorded interviews with veterans, both men and women, and with active-duty service members, including members of the LGBTQ+ community, and shaped them into a work of fiction.
 
   **Prizren, November 2026.** The first version was created during a residency with Qendra Multimedia and shown on 8 November at [Kosovo Theatre Showcase 2026](https://qendra.org/kosovo-theatre-showcase-2026-dates-announced-registration-open/?lang=en) in the gallery of the Bekim Fehmiu City Theatre: a solo for Oleksandr Petryna, with Kostiantyn Shakhman as the host on video, followed by a conversation with the audience. Alongside rehearsals, the team worked on the full version of the play with Qendra’s dramaturg.
 
-  **Kyiv, December 2026.** On 11 December, this Ukraine–Kosovo co-production premieres in Kyiv, with the full cast together on stage for the first time; the second performance follows on 12 December. Both evenings are at Stsena 6.
+  **Kyiv, December 2026.** On 11 December, this Ukraine–Kosovo co-production premiered at Stsena 6 in Kyiv, with the full cast together on stage for the first time; the second performance followed on 12 December.
 quotes:
   - text_uk: "Перформер Сашко Петрина досліджує, що лишається за кадром публічного визнання військової служби: право бути собою й любити поза уніформою."
     text_en: "Performer Sashko Petryna explores what the public recognition of military service blanks out: the right to be yourself and to love beyond the uniform."
@@ -140,6 +140,55 @@ quotes:
     role_uk: Qendra Multimedia, після показу в Призрені
     role_en: Qendra Multimedia, after the showing in Prizren
 gallery:
+  - image: /uploads/utu-pokaz-01.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-02.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-03.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-04.jpg
+    pos: 50% 15%
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-05.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-06.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-07.jpg
+    pos: 50% 25%
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-08.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-09.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-10.jpg
+    pos: 50% 40%
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-11.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-12.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-13.jpg
+    pos: 50% 30%
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-14.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
+  - image: /uploads/utu-pokaz-15.jpg
+    caption_uk: Допрем'єрний показ
+    caption_en: Preview performance
   - image: /uploads/utu-promo-06.jpg
     pos: 50% 22%
     caption_uk: Промо-зйомка
@@ -207,16 +256,16 @@ gallery:
   - image: /uploads/utu-prizren-08.jpg
     caption_uk: Аурела Кадріу (Qendra Multimedia) на обговоренні
     caption_en: Aurela Kadriu (Qendra Multimedia) at the discussion
-photo_credit: "Varvara Barbados (промо, афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (promo, poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
+photo_credit: "Varvara Barbados (допрем'єрний показ, промо, афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (preview performance, promo, poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
 
 # Блок збору на прем'єру (з'являється одразу після опису вистави)
 support_box:
-  title_uk: Допоможіть прем'єрі відбутися
-  title_en: Help this premiere happen
-  text_uk: "«Під уніформою» виходить у Києві 11 і 12 грудня 2026 року. Ваш внесок покриває оренду майданчика, сценографію, друк і промо, щоб ця історія дійшла до якомога більшої кількості людей."
-  text_en: "Under the Uniform opens in Kyiv on 11 and 12 December 2026. Your contribution covers venue hire, the set, printing and promotion, so that this story reaches as many people as possible."
-  button_uk: Підтримати прем'єру
-  button_en: Support the premiere
+  title_uk: Допоможіть виставі жити далі
+  title_en: Help the show live on
+  text_uk: "Київська прем'єра «Під уніформою» відбулася 11 і 12 грудня 2026 року на Сцені 6. Ваш внесок допомагає наступним показам в Україні й на гастролях, щоб ця історія дійшла до якомога більшої кількості людей."
+  text_en: "Under the Uniform premiered in Kyiv on 11 and 12 December 2026 at Stsena 6. Your contribution supports the next performances, in Ukraine and on tour, so that this story reaches as many people as possible."
+  button_uk: Підтримати виставу
+  button_en: Support the show
   url_uk: https://secure.wayforpay.com/donate/bentegy_uah
   url_en: https://secure.wayforpay.com/donate/bentegy_eur
   note_uk: "Безпечна оплата через WayForPay: Visa, Mastercard, Apple Pay, Google Pay. Внесок отримує ГО «В РЕСУРСІ» як благодійну пожертву."

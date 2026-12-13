@@ -741,6 +741,8 @@ def head(lang, key, title, desc, paths, body_cls="", og="", ld=None, noindex=Fal
     t = T[lang]
     # header «Квитки»: on a show page with tickets on sale it leads straight to the ticket page (counted as ticket_click)
     tix_a = f'<a class="tix" href="{e(tix["ticket_url"])}" target="_blank" rel="noopener" data-provider="{provider(tix["ticket_url"])}" data-show="{e(tix.get("production") or "")}">{t["tickets"]}</a>' if tix else f'<a class="tix" href="{url("afisha", lang)}">{t["tickets"]}</a>'
+    if not tix and not EVENTS:  # nothing on sale: no empty «Квитки» button in the header
+        tix_a = ""
     o = other(lang)
     _tl = L(SETTINGS, 'tagline', lang).split('.')[0]
     full = f"{t['name']} — {_tl[:1].lower()}{_tl[1:]}" if key == "home" and not title else f"{title} — {t['name']}"
@@ -1053,7 +1055,7 @@ def page_home(lang):
 <section class="hero" aria-label="{t['name']}">
   {slides}
   <div class="top gut"><a class="mkb" href="{url('home', lang)}" aria-label="{t['name']}"><img src="/brand/mark-solid.png" alt="" width="56" height="55"></a>
-    {lang_switch(lang, url('home', o))}<a class="tix" href="{url('afisha', lang)}">{t['tickets']}</a></div>
+    {lang_switch(lang, url('home', o))}{f'<a class="tix" href="{url(chr(97)+"fisha", lang)}">{t["tickets"]}</a>' if EVENTS else ''}</div>
   <div class="poster gut">
     <div class="now"><p>{e(L(SETTINGS, 'tagline', lang))}</p>
       <a class="cap" id="cap" href="{e(loc_href(first.get('link') or '', lang) or url('shows', lang))}">{'На фото' if lang == 'uk' else 'Pictured'}<b>{e(L(first, 'caption', lang))}</b><span class="ticks" aria-hidden="true">{ticks}</span></a></div>
