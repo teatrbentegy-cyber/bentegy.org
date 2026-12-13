@@ -1560,9 +1560,16 @@ def page_support(lang):
         g_img = img(gp.get("cover"), L(gp, "title", lang), "(max-width:760px) 100vw, 40vw")
     else:
         g_url, g_btn = free, ("Підтримати театр" if uk else "Support the theatre")
-        g_k, g_h = ("Онлайн-внесок" if uk else "Donate online"), ("Кожен внесок стає виставою" if uk else "Every gift becomes a performance")
-        g_x = "Кожна гривня йде на вистави, команду й покази." if uk else "Every euro goes to productions, the team and performances."
-        g_img = img((SETTINGS.get("hero") or [{}])[0].get("image"), t["name"], "(max-width:760px) 100vw, 40vw")
+        gg = sp.get("general_goal") or {}
+        if gg:  # support.yml → general_goal: what we raise for between premieres (now: the 2027 tour)
+            _gl = BY_SLUG.get(gg.get("link") or "")
+            g_k = e(L(gg, "kicker", lang)) + (f' | <a href="{show_url(_gl["slug"], lang)}">{e(L(_gl, "title", lang))}</a>' if _gl else "")
+            g_h, g_x = L(gg, "title", lang), L(gg, "text", lang)
+            g_img = img(gg.get("image"), g_h, "(max-width:760px) 100vw, 40vw")
+        else:
+            g_k, g_h = ("Онлайн-внесок" if uk else "Donate online"), ("Кожен внесок стає виставою" if uk else "Every gift becomes a performance")
+            g_x = "Кожна гривня йде на вистави, команду й покази." if uk else "Every euro goes to productions, the team and performances."
+            g_img = img((SETTINGS.get("hero") or [{}])[0].get("image"), t["name"], "(max-width:760px) 100vw, 40vw")
     alt = (f'<a class="go" href="{url("support", "en")}">Donate in euro from abroad →</a>' if uk and sp.get("free_url_eur")
            else f'<a class="go" href="{url("support", "uk")}">Donate in hryvnia →</a>' if not uk and sp.get("free_url_uah") else "")
     hints = [x for x in (sp.get("tiers") or []) if x.get("hint")]
@@ -2045,9 +2052,14 @@ def page_thanks_donation(lang):
         g_h, g_x = L(gp, "title", lang), L(sb, "text", lang)
         g_img = img(gp.get("cover"), L(gp, "title", lang), "(max-width:760px) 100vw, 40vw")
     else:
-        g_h = "Нові вистави" if uk else "New productions"
-        g_x = "Кожна гривня йде на вистави, команду й покази." if uk else "Every euro goes to productions, the team and performances."
-        g_img = img((SETTINGS.get("hero") or [{}])[0].get("image"), T[lang]["name"], "(max-width:760px) 100vw, 40vw")
+        gg = SUPPORT.get("general_goal") or {}
+        if gg:
+            g_h, g_x = L(gg, "title", lang), L(gg, "text", lang)
+            g_img = img(gg.get("image"), g_h, "(max-width:760px) 100vw, 40vw")
+        else:
+            g_h = "Нові вистави" if uk else "New productions"
+            g_x = "Кожна гривня йде на вистави, команду й покази." if uk else "Every euro goes to productions, the team and performances."
+            g_img = img((SETTINGS.get("hero") or [{}])[0].get("image"), T[lang]["name"], "(max-width:760px) 100vw, 40vw")
     btn = (f'<a class="tix big" href="{show_url(show["slug"], lang)}">{("До вистави «" + L(show, "title", lang) + "»") if uk else ("Go to " + L(show, "title", lang))}</a>' if show else "")
     socials = "".join(f'<a class="go" href="{e(c[k])}" target="_blank" rel="noopener">{n}</a>' for k, n in (("instagram", "Instagram"), ("youtube", "YouTube")) if c.get(k))
     body = page_head("Дякуємо" if uk else "Thank you", lead) + f"""

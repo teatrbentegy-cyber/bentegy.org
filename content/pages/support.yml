@@ -11,6 +11,17 @@ online_note_en: 'Secure payment via WayForPay: Visa and Mastercard from any coun
 goal_production: under-the-uniform
 goal_until: 2026-12-11
 
+# Загальна мета зверху сторінки, коли немає збору на конкретну прем'єру (і на сторінці подяки після внеску)
+general_goal:
+  image: /uploads/utu-promo-02.jpg
+  link: under-the-uniform
+  kicker_uk: Мета на 2027 рік
+  kicker_en: Our goal for 2027
+  title_uk: Гастролі 2027 і нові вистави
+  title_en: On tour in 2027, new work at home
+  text_uk: "Наша мета на 2027 рік — повезти «Під уніформою» на гастролі Європою і випустити нові прем'єри в Києві. Внесок іде просто в роботу театру: оренду залів, дорогу команди, світло, звук і чесні гонорари."
+  text_en: "Our goal for 2027 is to take Under the Uniform on tour across Europe and to open new premieres in Kyiv. Your gift goes straight into the work: venue hire, travel for the company, light and sound, and fair fees."
+
 # Рівні донатів. Посилання — з кабінету WayForPay (Платіжні кнопки). Рівень зʼявляється на сайті, щойно додано посилання:
 # гривневе — на українській сторінці, єврове — на англійській.
 tiers:
