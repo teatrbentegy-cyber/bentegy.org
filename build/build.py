@@ -1303,8 +1303,8 @@ def ticket_box(ev, p, lang, count, evs=None):
 
 
 PF_WORKS = [
-    ("mizh-svitom-i-dusheyu", "2026", "Режисер, автор сценарію", "Director, scriptwriter"),
-    ("under-the-uniform", "2026", "Режисер, драматург", "Director, playwright"),
+    ("mizh-svitom-i-dusheyu", "2026", "Режисер, автор сценарію, продюсер", "Director, scriptwriter, producer"),
+    ("under-the-uniform", "2026", "Драматург, режисер, продюсер", "Playwright, director, producer"),
     ("promova", "2026", "Режисер", "Director"),
     (None, "2026", "Продюсер, продакшн-менеджер", "Producer, production manager", "Троянські жінки", "Trojan Women", "Експериментальний театральний клуб «НАШі» | La MaMa ETC", "NASHi Experimental Theatre Club | La MaMa ETC"),
     ("naoslip", "2026", "Куратор, продюсер", "Curator, producer"),
