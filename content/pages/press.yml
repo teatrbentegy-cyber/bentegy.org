@@ -123,6 +123,65 @@ posters:
 
 # Публікації в медіа. Додавайте лише справжні, з посиланням.
 coverage:
+  - outlet: "Вечірній Київ"
+    outlet_en: "Vechirniy Kyiv"
+    title: "«Проєкт художньо переосмислює особистісний досвід військових», — Павло Коваль про виставу «Під уніформою»"
+    title_en: "“The project artistically reworks the personal experience of service members”: Pavlo Koval on Under the Uniform (interview, in Ukrainian)"
+    date: "2026-12-11"
+    url: https://vechirniy.kyiv.ua/news/136735/
+    production: under-the-uniform
+    people: [pavlo-koval]
+    featured: true
+  - outlet: "Ми — Україна"
+    outlet_en: "My — Ukraina TV"
+    title: "Прем'єра вистави «Під уніформою» (сюжет з інтерв'ю, відео)"
+    title_en: "Under the Uniform premieres (TV report with interview, video, in Ukrainian)"
+    date: "2026-12-11"
+    url: https://youtu.be/ON19aH5jTY0
+    production: under-the-uniform
+    people: [pavlo-koval]
+  - outlet: "НашКиїв"
+    outlet_en: "NashKyiv"
+    title: "Куди піти у Києві на вихідних: прем'єра вистави «Під уніформою»"
+    title_en: "Where to go in Kyiv this weekend: the premiere of Under the Uniform (in Ukrainian)"
+    date: "2026-12-10"
+    url: https://nashkiev.ua/culture/zimova-kraina-na-vdng-rizdvo-barokove-na-podoli-diduh-i-motanka-rizdvo-u-tsirku-ta-nacherki-z-naturi-u-spaska-kudi-piti-u-kievi-na-vihidnih
+    production: under-the-uniform
+  - outlet: "Cosmopolitan Україна"
+    outlet_en: "Cosmopolitan Ukraine"
+    title: "Куди піти в грудні: від концерту Bridgerton до різдвяних і новорічних шоу"
+    title_en: "Where to go in December: from a Bridgerton concert to Christmas and New Year shows (in Ukrainian)"
+    date: "2026-12-09"
+    url: https://www.cosmo.com.ua/culture/events/kudy-pity-v-hrudni-vid-kontsertu-bridgerton-do-rizdvyanykh-i-novorichnykh-shou/
+    production: under-the-uniform
+  - outlet: "FaceNews"
+    outlet_en: "FaceNews"
+    title: "У Києві 11 грудня покажуть виставу «Під уніформою» про ЛГБТК+ військових"
+    title_en: "Under the Uniform, a performance about LGBTQ+ service members, plays in Kyiv on 11 December (in Ukrainian)"
+    date: "2026-12-02"
+    url: https://www.facenews.ua/news/2026/546933/
+    production: under-the-uniform
+  - outlet: "ELLE Україна"
+    outlet_en: "ELLE Ukraine"
+    title: "Куди піти в липні: «Між світом і душею», монодрама за Стусом методом Тадаші Сузукі"
+    title_en: "Where to go in July: Between the World and the Soul, a Stus monodrama in the Suzuki Method (in Ukrainian)"
+    date: "2026-07-09"
+    url: https://elle.ua/stil-zhizni/afisha/kudi-piti-u-lipni-festivali-koncerti-ta-inshi-podii-yaki-varti-uvagi/
+    production: mizh-svitom-i-dusheyu
+  - outlet: "Український інститут"
+    outlet_en: "Ukrainian Institute"
+    title: "Знайомимо з учасниками спеціальної продюсерської програми на фестивалі Sirenos"
+    title_en: "Meet the participants of the special producers' programme at the Sirenos festival (in Ukrainian)"
+    date: "2026-07-06"
+    url: https://ui.org.ua/news/news-performing-arts/znajomymo-z-uchasnykamy-yczyamy-speczialnoyi-prodyuserskoyi-programy-na-festyvali-sirenos/
+    people: [pavlo-koval]
+  - outlet: "WoMo"
+    outlet_en: "WoMo"
+    title: "У Києві вперше показали виставу «Троянські жінки» — українську адаптацію легендарної постановки театру La MaMa"
+    title_en: "Trojan Women, a Ukrainian adaptation of La MaMa's legendary production, premieres in Kyiv (in Ukrainian)"
+    date: "2026-05-14"
+    url: https://womo.ua/category/news/u-kyyevi-vpershe-pokazaly-vystavu-troyanski-zhinky-ukrayinsku-adaptacziyu-legendarnoyi-postanovky-teatru-la-mama/
+    people: [pavlo-koval]
   - outlet: "Vogue UA"
     outlet_en: "Vogue UA"
     title: "8 найцікавіших вистав, які варто побачити до кінця року"
@@ -158,7 +217,6 @@ coverage:
     title_en: "Be a Man, Shchedryk, VOX HUMANA: winter premieres in Kyiv (in Ukrainian)"
     date: "2026-12-06"
     url: https://lb.ua/culture/2026/12/06/785899_muzhikom_schedrik_vox_humana.html
-    featured: true
     production: under-the-uniform
   - outlet: "Artmisto"
     outlet_en: "Artmisto"
@@ -226,6 +284,7 @@ coverage:
     date: "2026-12-08"
     url: https://1news.com.ua/ukraine/u-teatri-vidbudetsya-prem-yera-vystavy-pid-uniformoyu-hto-golovni-geroyi.html
     production: under-the-uniform
+    people: [pavlo-koval]
   - outlet: "Спека"
     outlet_en: "Speka"
     title: "У Києві відбудеться українська прем'єра вистави «Під уніформою» про життя військових"

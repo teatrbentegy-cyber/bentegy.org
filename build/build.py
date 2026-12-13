@@ -95,7 +95,7 @@ for _i, _x in enumerate(PRESS.get("coverage") or []):
     MEDIA.append({"type": "article", "listing": True, "slug": f"coverage-{_i}", "date": _d, "url": _x["url"],
                   "title_uk": _x.get("title_uk") or _x.get("title", ""), "title_en": _x.get("title_en") or _x.get("title", ""),
                   "outlet_uk": _x.get("outlet_uk") or _x.get("outlet", ""), "outlet_en": _x.get("outlet_en") or _x.get("outlet", ""),
-                  **({"production": _x["production"]} if _x.get("production") else {}), **({"featured": True} if _x.get("featured") else {})})
+                  **({"production": _x["production"]} if _x.get("production") else {}), **({"featured": True} if _x.get("featured") else {}), **({"people": _x["people"]} if _x.get("people") else {})})
     _seen.add(_x["url"])
 MEDIA.sort(key=lambda d: (d["date"], d["slug"]), reverse=True)
 # Розділ «Медіа» можна тимчасово сховати (site.yml → media_enabled: false): сторінки не збираються, посилання зникають
@@ -1373,6 +1373,7 @@ def page_producer(lang):
 {sec('Практика' if uk else 'Practice', f'<div class="vis">{vis}</div><ol class="prin pf2p">{prin}</ol>')}
 {sec('Біографія' if uk else 'Biography', f'<div class="pcv"><div><p class="kk">{"Позиції" if uk else "Roles"}</p><ul>{rows(now)}</ul></div><div><p class="kk">{"Програми, резиденції, освіта" if uk else "Programmes, residencies, education"}</p><ul>{rows(progs)}</ul></div></div>')}
 {sec('Голоси' if uk else 'Voices', f'<div class="voices">{voices}</div>', f'<span class="more">{e(L(pr, "voices_note", lang))}</span>')}
+{media_strip(sorted([m for m in MEDIA if "pavlo-koval" in (m.get("people") or [])], key=lambda m: (not m.get("featured"), -m["date"].toordinal())), lang, 'Інтервʼю й медіа' if uk else 'Interviews and media', mtype_url('article', lang), 'Усі публікації' if uk else 'All coverage', top0=True, sid="pf-media")}
 {media_strip(by_author("pavlo-koval"), lang, 'Тексти' if uk else 'Writing', mtype_url('text', lang), 'Усі тексти' if uk else 'All texts', top0=True)}
 """
     return head(lang, "producer", name, L(pr, "bio", lang)[:160], (url("producer", lang), url("producer", other(lang))), og=img_url(pr.get("photo")), ld=ld_person(lang)) + body + foot(lang)
