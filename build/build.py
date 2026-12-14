@@ -1105,9 +1105,9 @@ def page_shows(lang):
     arch = [p for p in PRODUCTIONS if p.get("status") == "archive"]
     dev = [p for p in PRODUCTIONS if p.get("status") == "development"]
     evp = [p for p in PRODUCTIONS if p.get("status") == "event"]
-    intro = ("Вистави, які ми створюємо й продюсуємо: моновистава в стилі фізичного театру, вечір у справжньому барі, танець без жодного слова, ритуал, гра."
+    intro = ("Вистави, які ми створюємо й продюсуємо: постдокументальна вистава «Під уніформою», моновистава в стилі фізичного театру, вечір у справжньому барі, танець без жодного слова, ритуал, гра."
              if lang == "uk" else
-             "Productions we make and produce: a physical-theatre solo, an evening in a working bar, wordless dance, a ritual, a game.")
+             "Productions we make and produce: the post-documentary performance Under the Uniform, a physical-theatre solo, an evening in a working bar, wordless dance, a ritual, a game.")
 
     def sec(title, items):
         if not items:
@@ -1251,8 +1251,10 @@ def presenters_box(p, lang):
     mail = pr.get("email", "")
     contact = f'<p class="prc">{"Contact" if lang == "en" else "Контакт"}: <a href="mailto:{e(mail)}">{e(mail)}</a></p>' if mail else ""
     note = f'<p class="sbn">{e(L(pr, "note", lang))}</p>' if L(pr, "note", lang) else ""
+    pk = L(pr, "pack", lang)
+    pack = f'<p class="prc"><a class="more" href="{e(pk)}" download>Download the tour pack (PDF) →</a></p>' if pk else ""
     return f"""<section class="sec gut max" id="presenters"><div class="sh"><h2>{e(L(pr, 'title', lang))}</h2></div>
-  <p class="sbx" style="margin-top:22px">{e(L(pr, 'text', lang))}</p><dl class="credits" style="margin-top:22px">{rows}</dl>{contact}{note}</section>"""
+  <p class="sbx" style="margin-top:22px">{e(L(pr, 'text', lang))}</p><dl class="credits" style="margin-top:22px">{rows}</dl>{pack}{contact}{note}</section>"""
 
 
 def show_quotes(p, lang):
@@ -1303,8 +1305,9 @@ def ticket_box(ev, p, lang, count, evs=None):
 
 
 PF_WORKS = [
-    ("mizh-svitom-i-dusheyu", "2026", "Режисер, автор сценарію, продюсер", "Director, scriptwriter, producer"),
     ("under-the-uniform", "2026", "Драматург, режисер, продюсер", "Playwright, director, producer"),
+    ("malenka-divchynka", "2027", "Продюсер", "Producer"),
+    ("mizh-svitom-i-dusheyu", "2026", "Режисер, автор сценарію, продюсер", "Director, scriptwriter, producer"),
     ("promova", "2026", "Режисер", "Director"),
     (None, "2026", "Продюсер, продакшн-менеджер", "Producer, production manager", "Троянські жінки", "Trojan Women", "Експериментальний театральний клуб «НАШі» | La MaMa ETC", "NASHi Experimental Theatre Club | La MaMa ETC"),
     ("naoslip", "2026", "Куратор, продюсер", "Curator, producer"),
@@ -1683,7 +1686,7 @@ def page_press(lang):
         qs = '<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>' + ("Відгуки" if uk else "Quotes") + '</h2></div><div class="quotes">' + "".join(
             f"""<blockquote><p>{e(L(x, 'text', lang))}</p><footer>{e(x.get('author', ''))}{', ' if x.get('author') and x.get('outlet') else ''}{f'<a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x.get("outlet", ""))}</a>' if x.get('url') else e(x.get('outlet', ''))}</footer></blockquote>""" for x in pr["quotes"]) + "</div></section>"
     body = page_head(t["nav"]["press"], L(pr, "lead", lang)) + f"""
-<section class="gut max"><div class="cgrid"><div class="cr"><div><small>{'Контакт для преси' if uk else 'Press contact'}</small><p>{'Акредитації, інтервʼю, запити на фото й відео.' if uk else 'Accreditation, interviews, photo and video requests.'}</p></div><a href="mailto:{c['press']}">{c['press']}</a></div></div></section>
+<section class="gut max"><div class="cgrid"><div class="cr"><div><small>{'Контакт для преси' if uk else 'Press contact'}</small><p>{'Акредитації, інтервʼю, запити на фото й відео.' if uk else 'Accreditation, interviews, photo and video requests.'}</p></div><a href="mailto:{c['press']}">{c['press']}</a></div><div class="cr" id="tour-pack"><div><small>{'Для фестивалів і кураторів' if uk else 'For festivals and curators'}</small><p>{'«Під уніформою»: тур-пакет англійською. Опис, склад туру, технічні потреби, фото, цитати, публікації й контакт.' if uk else 'Under the Uniform: tour pack. Synopsis, touring party, technical needs, photos, quotes, coverage and contact.'}</p></div><a href="/press/under-the-uniform-tour-pack.pdf" download>{'Завантажити PDF' if uk else 'Download PDF'}</a></div></div></section>
 <section class="sec gut max" style="padding-top:clamp(40px,5vw,72px)"><div class="sh"><h2>{'Про театр' if uk else 'About'}</h2></div><div class="bps">{texts}</div></section>
 <section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{'Логотипи' if uk else 'Logos'}</h2><a class="more" href="/press/bentegy-logos.zip" download>{'Повний пакет PNG + SVG .zip' if uk else 'Full package PNG + SVG .zip'}</a></div><div class="dl logos">{logos}</div></section>
 {posters}{media_strip([m for m in MEDIA if m["type"] == "release"], lang, "Пресрелізи" if uk else "Press releases", "", "", top0=True, sid="releases", limit=99)}
