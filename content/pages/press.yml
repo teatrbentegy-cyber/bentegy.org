@@ -58,6 +58,32 @@ logos:
 
 # Офіційні афіші вистав (для медіа й партнерів)
 posters:
+  - title_uk: "Фото з вистави: «Під уніформою»"
+    title_en: "Production photos: Under the Uniform"
+    credit_uk: "Фото: Varvara Barbados. Використання для публікацій про виставу з зазначенням авторки."
+    credit_en: "Photo: Varvara Barbados. Free to use in coverage of the show, with credit."
+    files:
+      - file: /press/vystava/pid-uniformoyu-vystava-01.jpg
+        preview: /press/vystava/pid-uniformoyu-vystava-01-prev.jpg
+        fit: cover
+        title_uk: Кадр 1
+        title_en: Still 1
+        size: JPG, 3600 × 2702
+        ratio: 3/2
+      - file: /press/vystava/pid-uniformoyu-vystava-02.jpg
+        preview: /press/vystava/pid-uniformoyu-vystava-02-prev.jpg
+        fit: cover
+        title_uk: Кадр 2
+        title_en: Still 2
+        size: JPG, 3600 × 2702
+        ratio: 3/2
+      - file: /press/vystava/pid-uniformoyu-vystava-03.jpg
+        preview: /press/vystava/pid-uniformoyu-vystava-03-prev.jpg
+        fit: cover
+        title_uk: Кадр 3
+        title_en: Still 3
+        size: JPG, 3600 × 2702
+        ratio: 3/2
   - title_uk: "Фото для медіа: «Під уніформою»"
     title_en: "Press photos: Under the Uniform"
     credit_uk: "Фото: Varvara Barbados. Використання для публікацій про виставу з зазначенням авторки."

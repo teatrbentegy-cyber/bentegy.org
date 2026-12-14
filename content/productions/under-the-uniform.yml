@@ -141,54 +141,54 @@ quotes:
     role_en: Qendra Multimedia, after the showing in Prizren
 gallery:
   - image: /uploads/utu-pokaz-01.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-02.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-03.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-04.jpg
     pos: 50% 15%
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-05.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-06.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-07.jpg
     pos: 50% 25%
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-08.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-09.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-10.jpg
     pos: 50% 40%
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-11.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-12.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-13.jpg
     pos: 50% 30%
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-14.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-15.jpg
-    caption_uk: Допрем'єрний показ
-    caption_en: Preview performance
+    caption_uk: Вистава, Сцена 6, Київ
+    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-promo-06.jpg
     pos: 50% 22%
     caption_uk: Промо-зйомка
@@ -256,7 +256,7 @@ gallery:
   - image: /uploads/utu-prizren-08.jpg
     caption_uk: Аурела Кадріу (Qendra Multimedia) на обговоренні
     caption_en: Aurela Kadriu (Qendra Multimedia) at the discussion
-photo_credit: "Varvara Barbados (допрем'єрний показ, промо, афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (preview performance, promo, poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
+photo_credit: "Varvara Barbados (вистава, промо, афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (performance, promo, poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
 
 # Блок збору на прем'єру (з'являється одразу після опису вистави)
 support_box:
