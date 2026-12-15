@@ -1019,3 +1019,19 @@ code{font-family:inherit;font-size:inherit}
 .tbo.pri{background:#fff;color:#000}
 .tbo.pri:hover{background:transparent;color:#fff}
 @media (max-width:560px){.pfdl .tbo{width:100%;justify-content:space-between}}
+
+/* gallery chapters (15.12.2026) */
+.gnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(28px,3vw,44px)}
+.gnav a{display:inline-flex;align-items:baseline;gap:8px;border:1px solid #4a4a4a;padding:9px 14px;font:600 13px/1 var(--f);letter-spacing:.02em;color:#fff;text-decoration:none;transition:background .2s,color .2s}
+.gnav a small{font-size:11px;opacity:.55;font-weight:600}
+.gnav a:hover{background:#fff;color:#000}
+.gch{scroll-margin-top:90px}
+.gch+.gch{margin-top:clamp(56px,6vw,96px)}
+.gch-h{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 24px;border-top:1px solid #fff;padding-top:14px;margin-bottom:clamp(18px,2vw,28px)}
+.gch-h h3{font:800 clamp(22px,2.4vw,34px)/1.05 var(--f);letter-spacing:-.01em;text-transform:uppercase;margin:0}
+.gch-h p{grid-column:1;margin:0;font-size:14px;color:var(--mu)}
+.gch-h span{grid-column:2;grid-row:1/span 2;font:600 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.gal figure.nw{grid-column:span 6}
+.gal figure.nw img{aspect-ratio:3/2}
+.gal figure.v.nw img{aspect-ratio:4/5}
+@media (max-width:640px){.gal figure.nw{grid-column:span 12}.gal figure.nw img{aspect-ratio:3/2}}

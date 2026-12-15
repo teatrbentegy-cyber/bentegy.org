@@ -148,134 +148,48 @@ quotes:
     role_uk: Qendra Multimedia, після показу в Призрені
     role_en: Qendra Multimedia, after the showing in Prizren
 gallery:
-  - image: /uploads/utu-pokaz-01.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
+  - chapter_id: vystava
+    chapter_uk: Вистава
+    chapter_en: The performance
+    chapter_meta_uk: Сцена 6, Київ, грудень 2026
+    chapter_meta_en: Stsena 6, Kyiv, December 2026
+    image: /uploads/utu-pokaz-01.jpg
   - image: /uploads/utu-pokaz-02.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-03.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-04.jpg
     pos: 50% 15%
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-05.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-06.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-07.jpg
     pos: 50% 25%
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-08.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-09.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-10.jpg
     pos: 50% 40%
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-11.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-12.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-13.jpg
     pos: 50% 30%
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
-  - image: /uploads/utu-pokaz-14.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
   - image: /uploads/utu-pokaz-15.jpg
-    caption_uk: Вистава, Сцена 6, Київ
-    caption_en: The performance, Stsena 6, Kyiv
-  - image: /uploads/utu-premiera-02.jpg
+  - chapter_id: premiera
+    chapter_uk: Прем'єрний вечір
+    chapter_en: Premiere night
+    chapter_meta_uk: 12 грудня 2026, Сцена 6, Київ
+    chapter_meta_en: 12 December 2026, Stsena 6, Kyiv
+    image: /uploads/utu-premiera-02.jpg
     pos: 50% 45%
-    caption_uk: Прем'єра, Сцена 6, грудень 2026
-    caption_en: Premiere, Stsena 6, December 2026
   - image: /uploads/utu-premiera-01.jpg
-    caption_uk: Прем'єра, Сцена 6, грудень 2026
-    caption_en: Premiere, Stsena 6, December 2026
   - image: /uploads/utu-premiera-03.jpg
-    caption_uk: Прем'єра, Сцена 6, грудень 2026
-    caption_en: Premiere, Stsena 6, December 2026
-  - image: /uploads/utu-premiera-05.jpg
-    pos: 50% 30%
-    caption_uk: Прем'єра, Сцена 6, грудень 2026
-    caption_en: Premiere, Stsena 6, December 2026
-  - image: /uploads/utu-premiera-04.jpg
-    caption_uk: Прем'єра, Сцена 6, грудень 2026
-    caption_en: Premiere, Stsena 6, December 2026
-  - image: /uploads/utu-premiera-06.jpg
-    caption_uk: Прем'єра, Сцена 6, грудень 2026
-    caption_en: Premiere, Stsena 6, December 2026
   - image: /uploads/utu-premiera-08.jpg
     pos: 50% 25%
-    caption_uk: Прем'єра, Сцена 6, грудень 2026
-    caption_en: Premiere, Stsena 6, December 2026
-  - image: /uploads/utu-premiera-07.jpg
-    caption_uk: Прем'єра, Сцена 6, грудень 2026
-    caption_en: Premiere, Stsena 6, December 2026
-  - image: /uploads/utu-premiera-09.jpg
-    caption_uk: Прем'єра, Сцена 6, грудень 2026
-    caption_en: Premiere, Stsena 6, December 2026
-  - image: /uploads/utu-promo-06.jpg
-    pos: 50% 22%
-    caption_uk: Промо-зйомка
-    caption_en: Promo shoot
-  - image: /uploads/utu-promo-02.jpg
-    caption_uk: Промо-зйомка
-    caption_en: Promo shoot
-  - image: /uploads/utu-promo-04.jpg
-    caption_uk: Промо-зйомка
-    caption_en: Promo shoot
-  - image: /uploads/utu-prizren-01.jpg
+  - chapter_id: kosovo
+    chapter_uk: Kosovo Theatre Showcase
+    chapter_en: Kosovo Theatre Showcase
+    chapter_meta_uk: Робоча версія, Призрен, листопад 2026
+    chapter_meta_en: Work in progress, Prizren, November 2026
+    image: /uploads/utu-prizren-01.jpg
     caption_uk: Робоча версія, Призрен
     caption_en: Work in progress, Prizren
-  - image: /uploads/utu-promo-03.jpg
-    caption_uk: Промо-зйомка
-    caption_en: Promo shoot
-  - image: /uploads/utu-promo-05.jpg
-    caption_uk: Промо-зйомка
-    caption_en: Promo shoot
-  - image: /uploads/utu-rehearsal-16.jpg
-    caption_uk: Репетиції
-    caption_en: Rehearsals
-  - image: /uploads/utu-promo-07.jpg
-    caption_uk: Промо-зйомка
-    caption_en: Promo shoot
-  - image: /uploads/utu-promo-08.jpg
-    caption_uk: Промо-зйомка
-    caption_en: Promo shoot
-  - image: /uploads/utu-rehearsal-11.jpg
-    caption_uk: Читка
-    caption_en: Read-through
-  - image: /uploads/utu-rehearsal-18.jpg
-    caption_uk: Репетиції
-    caption_en: Rehearsals
-  - image: /uploads/utu-rehearsal-08.jpg
-    caption_uk: Читка
-    caption_en: Read-through
-  - image: /uploads/utu-rehearsal-03.jpg
-    caption_uk: Репетиції
-    caption_en: Rehearsals
-  - image: /uploads/utu-rehearsal-14.jpg
-    caption_uk: Репетиції
-    caption_en: Rehearsals
-  - image: /uploads/utu-rehearsal-10.jpg
-    caption_uk: Робота над текстом
-    caption_en: Working on the text
-  - image: /uploads/utu-rehearsal-07.jpg
-    caption_uk: Робота над текстом
-    caption_en: Working on the text
   - image: /uploads/utu-prizren-02.jpg
     caption_uk: Олександр Петрина. Робоча версія, Призрен
     caption_en: Oleksandr Petryna. Work in progress, Prizren
@@ -294,6 +208,36 @@ gallery:
   - image: /uploads/utu-prizren-08.jpg
     caption_uk: Аурела Кадріу (Qendra Multimedia) на обговоренні
     caption_en: Aurela Kadriu (Qendra Multimedia) at the discussion
+  - chapter_id: repetytsii
+    chapter_uk: Репетиції
+    chapter_en: Rehearsals
+    chapter_meta_uk: Читки, робота над текстом і репетиції, Київ
+    chapter_meta_en: Readings, text work and rehearsals, Kyiv
+    image: /uploads/utu-rehearsal-18.jpg
+  - image: /uploads/utu-rehearsal-16.jpg
+  - image: /uploads/utu-rehearsal-11.jpg
+    caption_uk: Читка
+    caption_en: Read-through
+  - image: /uploads/utu-rehearsal-10.jpg
+    caption_uk: Робота над текстом
+    caption_en: Working on the text
+  - image: /uploads/utu-rehearsal-08.jpg
+    caption_uk: Читка
+    caption_en: Read-through
+  - image: /uploads/utu-rehearsal-14.jpg
+  - image: /uploads/utu-rehearsal-07.jpg
+  - chapter_id: promo
+    chapter_uk: Промо-зйомка
+    chapter_en: Promo shoot
+    chapter_meta_uk: 'Фото: Varvara Barbados'
+    chapter_meta_en: 'Photo: Varvara Barbados'
+    image: /uploads/utu-promo-06.jpg
+    pos: 50% 22%
+  - image: /uploads/utu-promo-02.jpg
+  - image: /uploads/utu-promo-04.jpg
+  - image: /uploads/utu-promo-07.jpg
+    nw: true
+  - image: /uploads/utu-promo-08.jpg
 photo_credit: "Varvara Barbados (вистава, прем'єра, промо, афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (performance, premiere, promo, poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
 
 # Блок збору на прем'єру (з'являється одразу після опису вистави)

@@ -1148,13 +1148,31 @@ def page_show(p, lang):
     evs = [ev for ev in EVENTS if ev.get("production") == p["slug"]]
     credits = "".join(f"<dt>{e(L(c, 'role', lang))}</dt><dd>{e(c.get(f'names_{lang}') or c.get('names', ''))}</dd>" for c in (p.get("credits") or []))
     gal_items = []
+    chapters = []
     for g in (p.get("gallery") or []):
+        if L(g, "chapter", lang):
+            chapters.append({"id": g.get("chapter_id") or f"c{len(chapters)+1}", "title": L(g, "chapter", lang), "meta": L(g, "chapter_meta", lang), "items": []})
         cap = L(g, "caption", lang)
         fc = f"<figcaption>{e(cap)}</figcaption>" if cap else ""
         _d = IMG_DONE.get(g["image"])
-        _v = ' class="v"' if _d and _d[2][1] > _d[2][0] else ''
+        _cl = (["v"] if _d and _d[2][1] > _d[2][0] else []) + (["nw"] if g.get("nw") else [])
+        _v = f' class="{" ".join(_cl)}"' if _cl else ''
         _gp = f' style="--gp:{e(g["pos"])}"' if g.get("pos") else ''
-        gal_items.append(f'<figure{_v}{_gp}>{img(g["image"], cap or title, "(max-width:640px) 100vw, 50vw")}{fc}</figure>')
+        fig = f'<figure{_v}{_gp}>{img(g["image"], cap or (chapters[-1]["title"] if chapters else title), "(max-width:640px) 100vw, 50vw")}{fc}</figure>'
+        gal_items.append(fig)
+        if chapters:
+            chapters[-1]["items"].append(fig)
+    if chapters:
+        uk_ = lang == "uk"
+        def _nph(n):
+            if not uk_: return f"{n} photo" + ("" if n == 1 else "s")
+            return f"{n} фото"
+        chips = "".join(f'<a href="#foto-{e(c["id"])}">{e(c["title"])}<small>{len(c["items"])}</small></a>' for c in chapters)
+        gal_html = f'<nav class="gnav" aria-label="{"Розділи фото" if uk_ else "Photo chapters"}">{chips}</nav>' + "".join(
+            f'<div class="gch" id="foto-{e(c["id"])}"><div class="gch-h"><h3>{e(c["title"])}</h3><p>{e(c["meta"]) if c["meta"] else ""}</p><span>{_nph(len(c["items"]))}</span></div><div class="gal">{"".join(c["items"])}</div></div>'
+            for c in chapters)
+    else:
+        gal_html = f'<div class="gal">{"".join(gal_items)}</div>'
     pc = f'<p class="credit-line">{"Фото" if lang == "uk" else "Photo"}: {e(bi(p.get("photo_credit"), lang))}</p>' if p.get("photo_credit") else ""
     body = f"""{top}
 {tixbox}
@@ -1168,7 +1186,7 @@ def page_show(p, lang):
 {'' if not evs and p.get('status') not in ('repertoire', 'upcoming') else f"""<section class="sec gut max" id="dates" style="padding-top:0"><div class="sh"><h2>{t['dates']}</h2><a class="more" href="{url('afisha', lang)}">{t['all_dates']}</a></div>{schedule(evs, lang, group=False)}</section>"""}
 {f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{("Учасники й команда" if lang == "uk" else "Participants and team") if is_ev else t["credits"]}</h2></div><dl class="credits" style="margin-top:28px">{credits}</dl></section>' if credits else ''}
 {funding_box(p, lang)}
-{f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{t["photos"]}</h2></div><div class="gal">{"".join(gal_items)}</div>{pc}</section>' if gal_items else ''}
+{f'<section class="sec gut max" id="foto" style="padding-top:0"><div class="sh"><h2>{t["photos"]}</h2></div>{gal_html}{pc}</section>' if gal_items else ''}
 {media_strip(sorted([m for m in MEDIA if m.get("production") == p["slug"]], key=lambda m: (not m.get("featured"), -m["date"].toordinal())), lang, t['nav']['media'], url('media', lang), 'Усе з медіа' if lang == 'uk' else 'All media', top0=True)}
 {presenters_box(p, lang)}
 """
