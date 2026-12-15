@@ -1363,6 +1363,11 @@ def page_producer(lang):
     prin = "".join(f"<li>{e(x)}</li>" for x in pr.get(f"principles_{lang}", []))
     voices = "".join(f"""<blockquote><p>{e(L(v, 'text', lang))}</p><footer><b>{e(v['author'])}</b>{e(L(v, 'role', lang))}</footer></blockquote>""" for v in pr.get("voices", []))
 
+    stats_html = ('<section class="gut max"><div class="stats">' + "".join(f'<div><b>{e(L(x, "n", lang))}</b><span>{e(x.get(lang, ""))}</span></div>' for x in pr.get("stats", [])) + '</div></section>') if pr.get("stats") else ""
+    pfo = pr.get("portfolio") or {}
+    pfolio_html = (f"""<section class="sec gut max grp" id="portfolio"><div class="sh"><h2>{'Портфоліо (PDF)' if uk else 'Portfolio (PDF)'}</h2></div>
+  <p class="pfdl"><a class="tbo pri" href="{e(L(pfo, 'short', lang))}" target="_blank" rel="noopener">{'Коротке, 12 сторінок' if uk else 'Short, 12 pages'} <small>PDF, 7 {'МБ' if uk else 'MB'}</small></a><a class="tbo" href="{e(L(pfo, 'full', lang))}" target="_blank" rel="noopener">{'Повне, 18 сторінок' if uk else 'Full, 18 pages'} <small>PDF, 13 {'МБ' if uk else 'MB'}</small></a></p></section>""") if pfo else ""
+
     def sec(title, inner, extra=""):
         return f'<section class="sec gut max grp"><div class="sh"><h2>{title}</h2>{extra}</div>{inner}</section>'
     body = f"""<section class="gut max pf2">
@@ -1372,6 +1377,8 @@ def page_producer(lang):
   <p class="ct"><a class="tbo" href="mailto:{mail}">{mail}</a><a class="tbo" href="https://t.me/teatr_bentegy" target="_blank" rel="noopener">Telegram</a></p>
   <p class="credit-line">{e(bi(pr.get('photo_credit', ''), lang))}</p></div>
 </section>
+{stats_html}
+{pfolio_html}
 {sec('Роботи' if uk else 'Work', f'<div class="pw">{"".join(work(w) for w in PF_WORKS if w[0] and w[0] not in ("promova-2025", "the-inferior-play") and BY_SLUG.get(w[0], {}).get("cover"))}</div><ul class="pwl">{"".join(wrow(w) for w in PF_WORKS if not (w[0] and w[0] not in ("promova-2025", "the-inferior-play") and BY_SLUG.get(w[0], {}).get("cover")))}</ul>')}
 {sec('Практика' if uk else 'Practice', f'<div class="vis">{vis}</div><ol class="prin pf2p">{prin}</ol>')}
 {sec('Біографія' if uk else 'Biography', f'<div class="pcv"><div><p class="kk">{"Позиції" if uk else "Roles"}</p><ul>{rows(now)}</ul></div><div><p class="kk">{"Програми, резиденції, освіта" if uk else "Programmes, residencies, education"}</p><ul>{rows(progs)}</ul></div></div>')}
@@ -1390,7 +1397,9 @@ def team_cards(lang):
 
     def links(x):
         if x["slug"] == "pavlo-koval" or x.get("producer_page"):
-            return f'<p class="tlinks"><a class="pf" href="{url("producer", lang)}">{"Портфоліо" if uk else "Portfolio"} →</a></p>'
+            pfo = PRODUCER.get("portfolio") or {}
+            pdf = f' <a class="pf" href="{e(L(pfo, "short", lang))}" target="_blank" rel="noopener">{"Портфоліо (PDF)" if uk else "Portfolio (PDF)"} →</a>' if x["slug"] == "pavlo-koval" and pfo else ""
+            return f'<p class="tlinks"><a class="pf" href="{url("producer", lang)}">{"Сторінка продюсера" if uk else "Producer page"} →</a>{pdf}</p>'
         return ""
     core = [x for x in TEAM if (x.get("group") or "team") == "team"]
     return "".join(f"""<article class="tc" id="{x['slug']}"><div class="im">{img(x.get('photo'), L(x, 'name', lang), "(max-width:760px) 50vw, 20vw") or f'<span class="ini">{e(initials(x))}</span>'}</div>
@@ -2114,7 +2123,7 @@ def build():
     os.makedirs(OUT)
     process_images()
     make_og_images()
-    for d in ("fonts", "brand", "funders"):
+    for d in ("fonts", "brand", "funders", "portfolio"):
         shutil.copytree(f"{ROOT}/static/{d}", f"{OUT}/{d}")
     shutil.copytree(f"{ROOT}/admin", f"{OUT}/admin")
     shutil.copytree(f"{ROOT}/static/uploads", f"{OUT}/uploads")

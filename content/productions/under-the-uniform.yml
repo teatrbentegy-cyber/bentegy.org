@@ -76,7 +76,7 @@ credits:
 - role_uk: Копродукція й резиденція
   role_en: Co-production and residency
   names: Qendra Multimedia (Приштина)
-  names_en: Qendra Multimedia (Pristina)
+  names_en: Qendra Multimedia (Prishtina)
 - role_uk: Партнери
   role_en: Partners
   names: Експериментальний театральний клуб «НАШі», ГО «Українські ЛГБТ-військові за рівні права»
@@ -197,6 +197,36 @@ gallery:
   - image: /uploads/utu-pokaz-15.jpg
     caption_uk: Вистава, Сцена 6, Київ
     caption_en: The performance, Stsena 6, Kyiv
+  - image: /uploads/utu-premiera-02.jpg
+    pos: 50% 45%
+    caption_uk: Прем'єра, Сцена 6, грудень 2026
+    caption_en: Premiere, Stsena 6, December 2026
+  - image: /uploads/utu-premiera-01.jpg
+    caption_uk: Прем'єра, Сцена 6, грудень 2026
+    caption_en: Premiere, Stsena 6, December 2026
+  - image: /uploads/utu-premiera-03.jpg
+    caption_uk: Прем'єра, Сцена 6, грудень 2026
+    caption_en: Premiere, Stsena 6, December 2026
+  - image: /uploads/utu-premiera-05.jpg
+    pos: 50% 30%
+    caption_uk: Прем'єра, Сцена 6, грудень 2026
+    caption_en: Premiere, Stsena 6, December 2026
+  - image: /uploads/utu-premiera-04.jpg
+    caption_uk: Прем'єра, Сцена 6, грудень 2026
+    caption_en: Premiere, Stsena 6, December 2026
+  - image: /uploads/utu-premiera-06.jpg
+    caption_uk: Прем'єра, Сцена 6, грудень 2026
+    caption_en: Premiere, Stsena 6, December 2026
+  - image: /uploads/utu-premiera-08.jpg
+    pos: 50% 25%
+    caption_uk: Прем'єра, Сцена 6, грудень 2026
+    caption_en: Premiere, Stsena 6, December 2026
+  - image: /uploads/utu-premiera-07.jpg
+    caption_uk: Прем'єра, Сцена 6, грудень 2026
+    caption_en: Premiere, Stsena 6, December 2026
+  - image: /uploads/utu-premiera-09.jpg
+    caption_uk: Прем'єра, Сцена 6, грудень 2026
+    caption_en: Premiere, Stsena 6, December 2026
   - image: /uploads/utu-promo-06.jpg
     pos: 50% 22%
     caption_uk: Промо-зйомка
@@ -264,7 +294,7 @@ gallery:
   - image: /uploads/utu-prizren-08.jpg
     caption_uk: Аурела Кадріу (Qendra Multimedia) на обговоренні
     caption_en: Aurela Kadriu (Qendra Multimedia) at the discussion
-photo_credit: "Varvara Barbados (вистава, промо, афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (performance, promo, poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
+photo_credit: "Varvara Barbados (вистава, прем'єра, промо, афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (performance, premiere, promo, poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
 
 # Блок збору на прем'єру (з'являється одразу після опису вистави)
 support_box:
@@ -292,7 +322,7 @@ presenters:
     - ["Audience", "18+, 100 to 500 seats, in rows or at tables"]
     - ["Fit-up", "8 hours on the performance day, can be shortened; get-out 1 hour"]
     - ["Premiere", "11 December 2026, Stsena 6, Kyiv (second performance 12 December). First shown as a work in progress at Kosovo Theatre Showcase 2026, Prizren"]
-    - ["Co-production", "Bentegy Theatre (Kyiv) and Qendra Multimedia (Pristina)"]
+    - ["Co-production", "Bentegy Theatre (Kyiv) and Qendra Multimedia (Prishtina)"]
   pack_en: /press/under-the-uniform-tour-pack.pdf
   note_en: Full technical rider, video and fees on request.
   email: pavlo@bentegy.org

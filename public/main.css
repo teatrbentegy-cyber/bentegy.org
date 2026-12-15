@@ -1034,3 +1034,12 @@ code{font-family:inherit;font-size:inherit}
 .empty a{color:inherit;text-decoration:underline;text-decoration-color:var(--rd);text-underline-offset:3px}
 @media (max-width:860px){.nl{grid-template-columns:1fr}}
 @media (max-width:520px){.nlr{flex-direction:column}.nlr input{flex:none;height:54px;border-right:2px solid #fff;border-bottom:0}.nlr .tix{width:100%}}
+
+/* producer: portfolio PDF + stats (15.12.2026) */
+.pf2+section .stats{margin-top:0}
+.pfdl{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(20px,2.4vw,32px) 0 0}
+.pfdl .tbo{gap:10px}
+.pfdl .tbo small{font:600 12px/1 var(--f);opacity:.6}
+.tbo.pri{background:#fff;color:#000}
+.tbo.pri:hover{background:transparent;color:#fff}
+@media (max-width:560px){.pfdl .tbo{width:100%;justify-content:space-between}}

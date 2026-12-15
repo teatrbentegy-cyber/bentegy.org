@@ -10,18 +10,27 @@ lead_source_uk: З есею «Що ми скажемо світові після
 lead_source_en: From the essay “What Will We Tell the World Now That It Has Heard About Our War”, 2026
 lead_link: shcho-my-skazhemo-svitovi
 stats:
-  - n: "250+"
+  - n_uk: "250+"
+    n_en: "250+"
     uk: подій з 2019 року
     en: events since 2019
-  - n: "15"
+  - n_uk: "до 15"
+    n_en: "up to 15"
     uk: проєктів паралельно на піку
-    en: projects running in parallel at peak
-  - n: "€65K"
-    uk: найбільший реалізований бюджет
-    en: largest budget delivered
-  - n: "4"
+    en: projects in parallel at peak
+  - n_uk: "3,3 млн грн"
+    n_en: "UAH 3.3M"
+    uk: "(€65K) — найбільший реалізований бюджет («Троянські жінки»)"
+    en: "(€65K), largest budget delivered (Trojan Women)"
+  - n_uk: "4"
+    n_en: "4"
     uk: країни копродукцій
     en: co-production countries
+portfolio:
+  short_uk: /portfolio/Pavlo_Koval_Portfolio_2026_12slides_v5_UA.pdf
+  short_en: /portfolio/Pavlo_Koval_Portfolio_2026_12slides_v5_EN.pdf
+  full_uk: /portfolio/Pavlo_Koval_Portfolio_2026_v18_UA.pdf
+  full_en: /portfolio/Pavlo_Koval_Portfolio_2026_v18_EN.pdf
 bio_uk: |
   Театральний продюсер, режисер і драматург із Києва, засновник незалежного Театру Бентеги. Як митець працює з документом, свідченням і тілом у постдраматичних формах. Як продюсер будує незалежну сцену Києва: випускає власні роботи, міжнародні копродукції та вистави молодих команд, тримаючи обидві ролі водночас.
 
@@ -29,7 +38,7 @@ bio_uk: |
 bio_en: |
   Theatre producer, director and playwright based in Kyiv, founder of Bentegy Theatre, an independent company. As an artist he works with documents, testimony and the body in postdramatic forms. As a producer he is building Kyiv’s independent scene, putting on his own work, international co-productions and work by emerging companies, and holding both roles at once.
 
-  In 2026 he wrote, directed and produced Under the Uniform, a Ukraine–Kosovo co-production with Qendra Multimedia (Pristina). He showed a work-in-progress version at Kosovo Theatre Showcase in Prizren, and in December opened the Kyiv premiere at Stsena 6. The production has been covered in more than 20 publications, including Theater der Zeit, Vogue UA, The Village Ukraine, Suspilne Culture and the Kyiv Post, and the company as a whole in more than 30 over the year. The same year he was a fellow of ITI Academy Week (a Theater der Welt scholarship in cooperation with ITI, Berlin and Chemnitz) and one of four producers in the Ukrainian Institute’s programme at the Sirenos festival in Vilnius.
+  In 2026 he wrote, directed and produced Under the Uniform, a Ukraine–Kosovo co-production with Qendra Multimedia (Prishtina). He showed a work-in-progress version at Kosovo Theatre Showcase in Prizren, and in December opened the Kyiv premiere at Stsena 6. The production has been covered in more than 20 publications, including Theater der Zeit, Vogue UA, The Village Ukraine, Suspilne Culture and the Kyiv Post, and the company as a whole in more than 30 over the year. The same year he was a fellow of ITI Academy Week (a Theater der Welt scholarship in cooperation with ITI, Berlin and Chemnitz) and one of four producers in the Ukrainian Institute’s programme at the Sirenos festival in Vilnius.
 now:
   - year: "2025"
     uk: Театр Бентеги | засновник, продюсер
@@ -46,6 +55,9 @@ now:
   - year: "2026"
     uk: KÏ Platforma | продакшн-менеджер
     en: KÏ Platforma | production manager
+  - year: "2019–2023"
+    uk: Кам'янське | громадська діяльність, молодіжна політика, перші дві вистави
+    en: Kamianske | civic activity, youth policy, first two productions
 vision_uk:
   - title: Документ
     text: Інтервʼю, листи, архіви, особисті свідчення — матеріал, з якого виростає текст.
@@ -123,7 +135,7 @@ flagships:
       - ["Далі", "Гастролі 2027"]
     facts_en:
       - ["Role", "Director, playwright, producer"]
-      - ["Co-production", "Ukraine — Kosovo, Qendra Multimedia (Pristina)"]
+      - ["Co-production", "Ukraine — Kosovo, Qendra Multimedia (Prishtina)"]
       - ["Grant", "Culture Helps Solidarity, European Cultural Foundation — €30,000"]
       - ["Partners", "NASHi Experimental Theatre Club, NGO Ukrainian LGBT Military for Equal Rights"]
       - ["Premiere", "11 December 2026, Stsena 6, Kyiv | second performance 12 December"]
@@ -174,6 +186,11 @@ cases:
     text_uk: Вистави молодих команд, які продюсують Бентеги, і дебют самого театру.
     text_en: Work by emerging companies produced by Bentegy, and the company’s own debut.
 programmes:
+  - year: "2027–2029"
+    title_uk: Креативна Європа — консорціум ALIVE
+    title_en: Creative Europe — ALIVE consortium
+    text_uk: "Arts for Life, Inclusion, Voice and Ecology: 9 організацій із 7 країн, координатор Aeroplio Topos Allou (Афіни); проєкт відібрано для фінансування, оцінка 94/100"
+    text_en: "Arts for Life, Inclusion, Voice and Ecology: 9 organisations from 7 countries, coordinator Aeroplio Topos Allou (Athens); selected for funding, score 94/100"
   - year: "2026"
     title: ITI Academy Week
     text_uk: Фелоу, стипендія Theater der Welt у співпраці з ITI | Берлін і Хемніц
