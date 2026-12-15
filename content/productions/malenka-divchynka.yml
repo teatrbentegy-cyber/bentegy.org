@@ -34,22 +34,10 @@ description_en: |
 
   **The performance deals with sexual violence, including against children. Please keep this in mind when planning your visit.**
 credits:
-- role_uk: Текст і головна роль
-  role_en: Text and lead role
+- role_uk: Авторка ідеї та драматургія
+  role_en: Original idea and playwriting
   names: Карина Авалян
   names_en: Karyna Avalian
-- role_uk: Режисура й музика
-  role_en: Direction and music
-  names: Арсеній Маланушенко
-  names_en: Arsenii Malanushenko
-- role_uk: Звук
-  role_en: Sound
-  names: Олександр Федосюк
-  names_en: Oleksandr Fedosiuk
-- role_uk: Оператор тіней
-  role_en: Shadow operator
-  names: Антон Бодяко
-  names_en: Anton Bodiako
 - role_uk: Продюсер
   role_en: Producer
   names: Павло Коваль
@@ -58,3 +46,7 @@ credits:
   role_en: Production
   names: Театр Бентеги
   names_en: Bentegy Theatre
+- role_uk: Режисура й акторський склад
+  role_en: Director and cast
+  names: Команда формується
+  names_en: To be announced
