@@ -1618,7 +1618,7 @@ def page_support(lang):
     _qh = f'<blockquote class="tq">“{e(L(_q, "text", lang))}”<cite>{e(_q["author"])}, Theater der Zeit</cite></blockquote>' if _q else ""
     _done = ("Прем'єра в Києві 11–12 грудня 2026. Перший показ на Kosovo Theatre Showcase у Призрені, копродукція з Qendra Multimedia (Приштина)." if uk
              else "Premiered in Kyiv on 11–12 December 2026. First shown at Kosovo Theatre Showcase, Prizren, in co-production with Qendra Multimedia (Prishtina).")
-    _logos = "".join(f'<img src="/funders/{n}.png" alt="{a}" loading="lazy">' for n, a in (("eu", "Funded by the European Union"), ("chs", "Culture Helps Solidarity"), ("ecf", "European Cultural Foundation")))
+    _logos = "".join(f'<img src="/funders/{n}.png" alt="{a}" loading="lazy">' for n, a in (("eu", "Funded by the European Union"), ("chs", "Culture Helps Solidarity"), ("ecf", "European Cultural Foundation"), ("qendra", "Qendra Multimedia")))
     _rcpt = "Надсилаємо лист-подяку й квитанцію на запит." if uk else "We send a thank-you letter and a receipt on request."
     trust = f'<div class="trust">{_qh}<p>{e(_done)}</p><div class="tlg">{_logos}</div><p class="mu">{_rcpt} <a href="mailto:{mail}">{mail}</a></p></div>'
     goal = ""
