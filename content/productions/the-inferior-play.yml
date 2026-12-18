@@ -48,11 +48,23 @@ credits:
   names: Павло Коваль, Театр Бентеги
   names_en: Pavlo Koval, Bentegy Theatre
 gallery:
-- image: /uploads/inferior-play-4.jpg
-- image: /uploads/inferior-play-3.jpg
-- image: /uploads/inferior-play-5.jpg
-- image: /uploads/inferior-play-7.jpg
-- image: /uploads/inferior-play-11.jpg
-- image: /uploads/inferior-play-9.jpg
-- image: /uploads/inferior-play-2.jpg
+  - chapter_id: playtest-1903
+    chapter_uk: Плейтест у березні
+    chapter_en: March playtest
+    chapter_meta_uk: 19 березня 2026, Київ
+    chapter_meta_en: 19 March 2026, Kyiv
+    image: /uploads/inferior-play-4.jpg
+  - image: /uploads/inferior-play-3.jpg
+  - image: /uploads/inferior-play-5.jpg
+  - image: /uploads/inferior-play-7.jpg
+  - image: /uploads/inferior-play-9.jpg
+  - image: /uploads/inferior-play-2.jpg
+  - chapter_id: playtest-2905
+    chapter_uk: Плейтест у травні
+    chapter_en: May playtest
+    chapter_meta_uk: 29 травня 2026, Київ
+    chapter_meta_en: 29 May 2026, Kyiv
+    image: /uploads/inferior-play-2905-01.jpg
+  - image: /uploads/inferior-play-2905-02.jpg
+  - image: /uploads/inferior-play-2905-03.jpg
 photo_credit: Анастасія Правік / Anastasiia Pravik

@@ -46,15 +46,44 @@ credits:
   names: Листи Василя Стуса до дружини Валентини (Перм-36) та його вірші
   names_en: Vasyl Stus’s letters to his wife Valentyna (Perm-36) and his poems
 gallery:
-- image: /uploads/msid-2026-02.jpg
-- image: /uploads/msid-2026-03.jpg
-- image: /uploads/msid-2026-04.jpg
-- image: /uploads/msid-2026-05.jpg
-- image: /uploads/msid-2026-06.jpg
-- image: /uploads/msid-2026-07.jpg
-- image: /uploads/msid-2026-08.jpg
-- image: /uploads/msid-2026-09.jpg
-- image: /uploads/msid-2026-10.jpg
-- image: /uploads/msid-2026-11.jpg
-- image: /uploads/msid-2026-12.jpg
+  - chapter_id: vystava
+    chapter_uk: Вистава
+    chapter_en: The performance
+    chapter_meta_uk: Collider, Київ, червень 2026
+    chapter_meta_en: Collider, Kyiv, June 2026
+    image: /uploads/msid-2026-02.jpg
+  - image: /uploads/msid-2026-03.jpg
+  - image: /uploads/msid-2026-04.jpg
+  - image: /uploads/msid-2026-07.jpg
+  - image: /uploads/msid-2026-05.jpg
+  - image: /uploads/msid-2026-06.jpg
+  - image: /uploads/msid-2026-08.jpg
+    pos: 50% 30%
+  - image: /uploads/msid-2026-09.jpg
+  - image: /uploads/msid-2026-10.jpg
+  - image: /uploads/msid-2026-11.jpg
+    nw: true
+  - image: /uploads/msid-2026-12.jpg
+  - chapter_id: repetytsii
+    chapter_uk: Репетиції
+    chapter_en: Rehearsals
+    chapter_meta_uk: Київ, червень 2026
+    chapter_meta_en: Kyiv, June 2026
+    image: /uploads/msid-reh-01.jpg
+  - image: /uploads/msid-reh-02.jpg
+  - image: /uploads/msid-reh-03.jpg
+  - image: /uploads/msid-reh-04.jpg
+  - image: /uploads/msid-reh-05.jpg
+  - image: /uploads/msid-reh-06.jpg
+  - chapter_id: promo
+    chapter_uk: Промо-зйомка
+    chapter_en: Promo shoot
+    chapter_meta_uk: Київ, травень 2026
+    chapter_meta_en: Kyiv, May 2026
+    image: /uploads/msid-promo-01.jpg
+  - image: /uploads/msid-promo-02.jpg
+  - image: /uploads/msid-promo-03.jpg
+  - image: /uploads/msid-promo-04.jpg
+  - image: /uploads/msid-promo-05.jpg
+  - image: /uploads/msid-promo-06.jpg
 photo_credit: Анастасія Правік / Anastasiia Pravik
