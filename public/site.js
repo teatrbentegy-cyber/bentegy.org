@@ -54,7 +54,8 @@ document.addEventListener('click', function (ev) {
     var addr = h.slice(7).split('?')[0];
     gtag('event', 'email_click', { address: addr.split('@')[0], email: addr });
   } else if (/wayforpay\.com\/donate/.test(h)) {
-    gtag('event', 'donate_click', { link_url: h });
+    var _am = parseFloat(a.getAttribute('data-amount') || '');
+    gtag('event', 'donate_click', _am ? { link_url: h, value: _am, currency: a.getAttribute('data-cur') || 'EUR' } : { link_url: h });
     if (window.BENTEGY_ADS && window.BENTEGY_ADS.donate) gtag('event', 'conversion', { send_to: window.BENTEGY_ADS.donate });
   } else if (a.getAttribute('data-provider') || /wayforpay\.com\/payment|concert\.ua/.test(h)) {
     var pr = a.getAttribute('data-provider') || (/concert\.ua/.test(h) ? 'concertua' : 'wayforpay');

@@ -22,6 +22,16 @@ general_goal:
   text_uk: "Наша мета на 2027 рік — повезти «Під уніформою» на гастролі Європою і випустити нові прем'єри в Києві. Внесок іде просто в роботу театру: оренду залів, дорогу команди, світло, звук і чесні гонорари."
   text_en: "Our goal for 2027 is to take Under the Uniform on tour across Europe and to open new premieres in Kyiv. Your gift goes straight into the work: venue hire, travel for the company, light and sound, and fair fees."
 
+# Перший екран: швидкий вибір суми (мають збігатися з варіантами на сторінках WayForPay) і сума за замовчуванням
+quick_eur: [20, 35, 100, 300]
+default_eur: 20
+quick_uah: [300, 800, 1500, 5000]
+default_uah: 800
+seo_title_uk: "Підтримати український театр: внесок Театру Бентеги, Київ"
+seo_title_en: "Support Ukrainian theatre: donate to Bentegy, Kyiv"
+seo_desc_uk: "Допоможіть повезти «Під уніформою» на гастролі Європою у 2027 році. Внесок від 300 ₴ карткою, Apple Pay чи Google Pay незалежному театру з Києва."
+seo_desc_en: "Help take Under the Uniform on tour across Europe in 2027. Give from €10 by card, Apple Pay or Google Pay to Bentegy, an independent theatre in Kyiv."
+
 # Рівні донатів. Посилання — з кабінету WayForPay (Платіжні кнопки). Рівень зʼявляється на сайті, щойно додано посилання:
 # гривневе — на українській сторінці, єврове — на англійській.
 tiers:

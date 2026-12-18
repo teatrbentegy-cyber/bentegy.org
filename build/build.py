@@ -1076,8 +1076,8 @@ def page_home(lang):
 {partners_block(lang)}
 <section class="band gut max"><div class="bin">
   <h2>{'Ваш вихід' if lang == 'uk' else 'Your cue'}<span class="dot">.</span></h2>
-  <div><p>{'Кожна прем’єра Бентег починається задовго до першого глядача — з людей, які повірили в неї раніше за всіх. Ваш внесок стає репетиціями, світлом і новою виставою в Києві.' if lang == 'uk' else 'Every Bentegy premiere begins long before the first audience, with the people who believed in it first. Your gift becomes rehearsals, light on stage and a new production in Kyiv.'}</p>
-    <div class="bact"><a class="tix big" href="{url('support', lang)}">{'Підтримати прем’єру' if lang == 'uk' else 'Back a premiere'}</a>
+  <div><p>{'У 2027 році ми веземо «Під уніформою» на гастролі Європою і готуємо нові прем’єри в Києві. Ваш внесок стає дорогою для команди, світлом на сцені й новою виставою.' if lang == 'uk' else 'In 2027 we take Under the Uniform on tour across Europe and prepare new premieres in Kyiv. Your gift becomes travel for the company, light on stage and a new production.'}</p>
+    <div class="bact"><a class="tix big" href="{url('support', lang)}">{'Підтримати театр' if lang == 'uk' else 'Support the theatre'}</a>
     <a class="go" href="{url('contact', lang)}">{'Стати партнером' if lang == 'uk' else 'Become a partner'}</a></div></div>
 </div></section>
 """
@@ -1601,18 +1601,37 @@ def page_support(lang):
             g_k, g_h = ("Онлайн-внесок" if uk else "Donate online"), ("Кожен внесок стає виставою" if uk else "Every gift becomes a performance")
             g_x = "Кожна гривня йде на вистави, команду й покази." if uk else "Every euro goes to productions, the team and performances."
             g_img = img((SETTINGS.get("hero") or [{}])[0].get("image"), t["name"], "(max-width:760px) 100vw, 40vw")
-    alt = (f'<a class="go" href="{url("support", "en")}">Donate in euro from abroad →</a>' if uk and sp.get("free_url_eur")
-           else f'<a class="go" href="{url("support", "uk")}">Donate in hryvnia →</a>' if not uk and sp.get("free_url_uah") else "")
-    hints = [x for x in (sp.get("tiers") or []) if x.get("hint")]
-    amts = "".join(f"<div><b>{money(x.get(f'amount_{cur}'))}</b><span>{e(L(x, 'text', lang))}</span></div>" for x in hints)
+    alt = (f'<p class="altc"><a href="{url("support", "en")}">Donate in euro from abroad →</a></p>' if uk and sp.get("free_url_eur")
+           else f'<p class="altc"><a href="{url("support", "uk")}">Donate in hryvnia →</a></p>' if not uk and sp.get("free_url_uah") else "")
+    tiers = [x for x in (sp.get("tiers") or []) if x.get(f"amount_{cur}")]
+    amts = "".join(f"<div><b>{money(x.get(f'amount_{cur}'))}</b><span>{e(L(x, 'text', lang))}</span></div>" for x in tiers)
+    # one action on the first screen: pick an amount, one big button (support.yml → quick_{cur}, default_{cur})
+    quick = sp.get(f"quick_{cur}") or [x.get(f"amount_{cur}") for x in tiers][:4]
+    dflt = sp.get(f"default_{cur}") or (quick[0] if quick else 0)
+    other_l = "Інша сума" if uk else "Other amount"
+    def give_l(v):
+        return (f"Внести {money(v)}" if uk else f"Give {money(v)} now") if v else ("Зробити внесок" if uk else "Give now")
+    chips = "".join(f'<button type="button" class="amc" role="radio" aria-checked="{"true" if v == dflt else "false"}" data-v="{v}" data-l="{e(give_l(v))}">{money(v)}</button>' for v in quick)
+    chips += f'<button type="button" class="amc" role="radio" aria-checked="false" data-v="" data-l="{e(give_l(0))}">{other_l}</button>'
+    # trust: one quote (from the flagship's own quotes), what we have done, funders, receipt
+    _q = next((q for q in (BY_SLUG.get("under-the-uniform") or {}).get("quotes") or [] if q.get("author") == "Lina Wölfel"), None)
+    _qh = f'<blockquote class="tq">“{e(L(_q, "text", lang))}”<cite>{e(_q["author"])}, Theater der Zeit</cite></blockquote>' if _q else ""
+    _done = ("Прем'єра в Києві 11–12 грудня 2026. Перший показ на Kosovo Theatre Showcase у Призрені, копродукція з Qendra Multimedia (Приштина)." if uk
+             else "Premiered in Kyiv on 11–12 December 2026. First shown at Kosovo Theatre Showcase, Prizren, in co-production with Qendra Multimedia (Prishtina).")
+    _logos = "".join(f'<img src="/funders/{n}.png" alt="{a}" loading="lazy">' for n, a in (("eu", "Funded by the European Union"), ("chs", "Culture Helps Solidarity"), ("ecf", "European Cultural Foundation")))
+    _rcpt = "Надсилаємо лист-подяку й квитанцію на запит." if uk else "We send a thank-you letter and a receipt on request."
+    trust = f'<div class="trust">{_qh}<p>{e(_done)}</p><div class="tlg">{_logos}</div><p class="mu">{_rcpt} <a href="mailto:{mail}">{mail}</a></p></div>'
     goal = ""
     if g_url:
         goal = f"""<section class="sec gut max" style="padding-top:clamp(32px,4vw,56px)"><div class="goal">
   <div class="im">{g_img}</div>
   <div><p class="k">{g_k}</p><h2>{e(g_h)}</h2><p class="x">{e(g_x)}</p>
-    <div class="bb"><a class="tix big" href="{e(g_url)}" target="_blank" rel="noopener">{e(g_btn)}</a>{alt}</div>
-    {f'<div class="amts" aria-label="{"Що можна зробити внеском" if uk else "What a gift does"}">{amts}</div>' if amts else ''}
-    <p class="n">{e(L(sp, 'online_note', lang))}</p></div></div></section>"""
+    <div class="give"><div class="amtc" role="radiogroup" aria-label="{"Сума внеску" if uk else "Amount"}">{chips}</div>
+      <a class="tix big" id="give-btn" href="{e(g_url)}" target="_blank" rel="noopener" data-amount="{dflt}" data-cur="{cur.upper()}">{e(give_l(dflt))}</a>
+      <p class="n">{"Суму підтвердите на сторінці оплати WayForPay." if uk else "You confirm the amount on the secure WayForPay page."} {e(L(sp, 'online_note', lang))}</p>{alt}</div>
+    {trust}</div></div></section>
+<script>(function(){{var b=document.getElementById('give-btn');if(!b)return;document.querySelectorAll('.give .amc').forEach(function(c){{c.addEventListener('click',function(){{document.querySelectorAll('.give .amc').forEach(function(x){{x.setAttribute('aria-checked','false')}});c.setAttribute('aria-checked','true');b.textContent=c.getAttribute('data-l');b.setAttribute('data-amount',c.getAttribute('data-v'))}})}})}})();</script>
+{f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{"Що робить ваш внесок" if uk else "What your gift does"}</h2></div><div class="amts wide">{amts}</div></section>' if amts else ''}"""
     # 2. other ways: bank transfer (details folded), partners, transparency
     def iban(v):
         v = (v or "").replace(" ", "")
@@ -1653,16 +1672,21 @@ def page_support(lang):
     if ab and free:
         lv = "".join(f'<div class="abl"><p class="k">{e(L(x, "title", lang))}</p><p class="amt">{money(x.get(f"amount_{cur}"))}<small>{"на місяць" if uk else "a month"}</small></p><p>{e(L(x, "text", lang))}</p></div>' for x in ab.get("levels") or [])
         perks = "".join(f"<li>{e(x)}</li>" for x in ab.get(f"perks_{lang}") or [])
-        abo = f"""<section class="sec gut max" id="abonement" style="padding-top:0"><div class="sh"><h2>{e(L(ab, 'title', lang))}</h2></div>
+        abo = f"""<section class="sec gut max" id="abonement" style="padding-top:0"><details class="abod"><summary>{"Хочете підтримувати щомісяця? Абонемент →" if uk else "Prefer to give monthly? →"}</summary>
   <p class="sbx" style="margin-top:22px;max-width:60ch">{e(L(ab, 'lead', lang))}</p>
   <div class="abo">{lv}</div>
   <div class="abf"><div><p class="k">{"Абонентам" if uk else "Subscribers get"}</p><ul>{perks}</ul></div>
-    <div><a class="tix big" href="{e(free)}" target="_blank" rel="noopener">{e(L(ab, 'button', lang))}</a><p class="n">{e(L(ab, 'stop', lang))}</p></div></div></section>"""
+    <div><a class="tix big" href="{e(free)}" target="_blank" rel="noopener">{e(L(ab, 'button', lang))}</a><p class="n">{e(L(ab, 'stop', lang))}</p></div></div></details></section>
+<script>if(location.hash==='#abonement'){{var d=document.querySelector('.abod');if(d)d.open=true}}</script>"""
     body = page_head(t["nav"]["support"], L(sp, "lead", lang)) + goal + abo + f"""
 <section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{'Інші способи' if uk else 'Other ways to help'}</h2></div><div class="alt3">{bank}{partner}{clear}</div></section>
 <section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{'На що йдуть кошти' if uk else 'Where it goes'}</h2></div><div class="uses5">{uses}</div></section>
 """
-    return head(lang, "support", t["nav"]["support"], L(sp, "lead", lang), (url("support", lang), url("support", other(lang)))) + body + foot(lang)
+    _ld = ld_ngo(lang)
+    if free:
+        _ld["potentialAction"] = {"@type": "DonateAction", "name": "Підтримати Театр Бентеги" if uk else "Donate to Bentegy Theatre",
+                                  "target": {"@type": "EntryPoint", "urlTemplate": free}, "recipient": {"@id": NGO_ID}}
+    return head(lang, "support", L(sp, "seo_title", lang) or t["nav"]["support"], L(sp, "seo_desc", lang) or L(sp, "lead", lang), (url("support", lang), url("support", other(lang))), "sp", ld=[_ld]) + body + foot(lang)
 
 
 def press_preview(path):
