@@ -1676,7 +1676,7 @@ def page_support(lang):
   <p class="sbx" style="margin-top:22px;max-width:60ch">{e(L(ab, 'lead', lang))}</p>
   <div class="abo">{lv}</div>
   <div class="abf"><div><p class="k">{"Абонентам" if uk else "Subscribers get"}</p><ul>{perks}</ul></div>
-    <div><a class="tix big" href="{e(free)}" target="_blank" rel="noopener">{e(L(ab, 'button', lang))}</a><p class="n">{e(L(ab, 'stop', lang))}</p></div></div></details></section>
+    <div><a class="tix big" href="{e(ab.get(f"url_{cur}") or free)}" target="_blank" rel="noopener">{e(L(ab, 'button', lang))}</a><p class="n">{e(L(ab, 'stop', lang))}</p></div></div></details></section>
 <script>if(location.hash==='#abonement'){{var d=document.querySelector('.abod');if(d)d.open=true}}</script>"""
     body = page_head(t["nav"]["support"], L(sp, "lead", lang)) + goal + abo + f"""
 <section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{'Інші способи' if uk else 'Other ways to help'}</h2></div><div class="alt3">{bank}{partner}{clear}</div></section>

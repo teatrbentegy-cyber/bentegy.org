@@ -152,6 +152,8 @@ partners_en:
 
 # Абонемент (погоджено Павлом 24.11.2026): щомісячна підтримка через ті самі сторінки WayForPay (види «Абонемент» з регулярним платежем щомісяця)
 abonement:
+  # окрема сторінка WayForPay для щомісячних внесків у євро (з 18.12.2026 EUR-сторінка bentegy_eur — лише разові)
+  url_eur: https://secure.wayforpay.com/donate/bentegy_eur_monthly
   title_uk: Абонемент
   title_en: Monthly subscription
   lead_uk: Щомісячна підтримка, на якій тримається сезон. WayForPay списує внесок щомісяця, зупинити можна будь-коли.
