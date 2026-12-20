@@ -257,8 +257,8 @@ coverage:
     production: under-the-uniform
   - outlet: "The Bridge Media"
     outlet_en: "The Bridge Media"
-    title: "У Києві відбудеться прем'єра вистави «Під уніформою» про пару ветеранів"
-    title_en: "Under the Uniform, a performance about a couple of veterans, premieres in Kyiv (in Ukrainian)"
+    title: "У Києві відбудеться прем'єра вистави «Під уніформою» про ветеранів"
+    title_en: "Under the Uniform, a performance about veterans, premieres in Kyiv (in Ukrainian)"
     date: "2026-12-04"
     url: https://thebridgemedia.com.ua/pid-uniformoiu-premiera-vystava-veterany/
     production: under-the-uniform
@@ -280,8 +280,8 @@ coverage:
     production: under-the-uniform
   - outlet: "Інформатор Київ"
     outlet_en: "Informator Kyiv"
-    title: "Відверто, майже зухвало: у Києві покажуть виставу «Під уніформою» про кохання двох ЛГБТК+ військових"
-    title_en: "Candid, almost daring: Kyiv to see Under the Uniform, a performance about two LGBTQ+ soldiers in love (in Ukrainian)"
+    title: "Відверто, майже зухвало: у Києві покажуть виставу «Під уніформою»"
+    title_en: "Candid, almost daring: Kyiv to see Under the Uniform (in Ukrainian)"
     date: "2026-12-01"
     url: https://kiev.informator.ua/uk/vidverto-mayzhe-zuhvalo-u-kiyevi-pokazhut-vistavu-pid-uniformoyu-pro-kohannya-dvoh-lgbtk-viyskovih-2
     production: under-the-uniform
@@ -331,15 +331,15 @@ coverage:
     production: under-the-uniform
   - outlet: "Київ Life"
     outlet_en: "Kyiv Life"
-    title: "У Києві покажуть виставу про кохання двох ветеранів: в основі — понад 25 інтерв'ю з військовими"
-    title_en: "Kyiv to see a performance about two veterans in love, based on more than 25 interviews with service members (in Ukrainian)"
+    title: "У Києві покажуть «Під уніформою»: в основі вистави понад 25 інтерв'ю з військовими"
+    title_en: "Kyiv to see Under the Uniform, built on more than 25 interviews with service members (in Ukrainian)"
     date: "2026-11-30"
     url: https://life.kyiv.ua/news/u-kyievi-pokazhut-vystavu-pro-kokhannia-dvokh-veteraniv-v-osnovi-ponad-25-interv
     production: under-the-uniform
   - outlet: "Великий Київ"
     outlet_en: "Big Kyiv"
-    title: "У Києві відбудеться українська прем'єра вистави «Під уніформою» про життя військових та кохання"
-    title_en: "Under the Uniform, a performance about service members' lives and love, has its Ukrainian premiere in Kyiv (in Ukrainian)"
+    title: "У Києві відбудеться українська прем'єра вистави «Під уніформою» про життя військових"
+    title_en: "Under the Uniform, a performance about service members' lives, has its Ukrainian premiere in Kyiv (in Ukrainian)"
     date: "2026-11-30"
     url: https://bigkyiv.com.ua/event/u-kyyevi-vidbudetsya-ukrayinska-premyera-vystavy-pid-uniformoyu-pro-zhyttya-vijskovyh-ta-kohannya/
     production: under-the-uniform
@@ -363,41 +363,119 @@ coverage:
     title_en: "Is the performing arts sector the most toxic in Ukraine? Independent theatres from Kyiv, Lviv, Kharkiv and Lutsk talk (in Ukrainian)"
     date: "2026-09-15"
     url: https://suspilne.media/culture/1402828-performativnij-sektor-najtoksicnisij-v-ukraini-pro-so-govorili-nezalezni-teatri-z-kieva-lvova-harkova-ta-lucka/
+    production: naoslip
+    people: [pavlo-koval]
   - outlet: Хмарочос
     outlet_en: Hmarochos
     title: Театри з чотирьох міст України зберуться у Києві на відкриту зустріч «НАОСЛІП»
     title_en: "Theatres from four Ukrainian cities to meet in Kyiv for NAOSLIP, an open gathering (in Ukrainian)"
     date: "2026-08-01"
     url: https://hmarochos.kiev.ua/2026/08/01/teatry-z-chotyroh-mist-ukrayiny-zberutsya-u-kyyevi-na-vidkrytu-zustrich-naoslip/
+    production: naoslip
   - outlet: The Village Україна
     outlet_en: The Village Ukraine
     title: "Азійське гард-техно та благодійний велозаїзд: плани на вихідні в Києві"
     title_en: "Asian hard techno and a charity bike ride: weekend plans in Kyiv (in Ukrainian)"
     date: "2026-08-06"
     url: https://www.village.com.ua/village/culture/weekend-plans/376135-aziyske-gard-tehno-ta-blagodiyniy-velozayizd-plani-na-vihidni-v-kievi
+    production: naoslip
   - outlet: The Village Україна
     outlet_en: The Village Ukraine
     title_en: "Book Country at VDNH, Vertuha with rhinestones and a beer festival: where to go in Kyiv this weekend (in Ukrainian)"
     title: "«Книжкова країна» на ВДНГ, Vertuha зі стразами та пивний фестиваль: куди піти у Києві на вихідних"
     date: "2025-09-25"
     url: https://www.village.com.ua/village/culture/weekend-plans/366977-laquo-knizhkova-krayina-raquo-na-vdng-vertuha-zi-strazami-ta-pivniy-festival-kudi-piti-u-kievi-na-vihidnih
+    production: promova-2025
   - outlet: Київ Life
     outlet_en: Kyiv Life
     title_en: "Horses Outside the Window after Matei Vișniec premieres in Kyiv on 18 October (in Ukrainian)"
     title: "У Києві покажуть «Коні за вікном» за Матеєм Вішнєком: прем'єра 18 жовтня"
     date: "2026-10-13"
     url: https://life.kyiv.ua/news/u-kyievi-pokazhut-koni-za-viknom-za-mateiem-vishnekom-premiera-18-zhovtnia
+    production: koni-za-viknom
   - outlet: Kyiv.news
+    outlet_en: Kyiv.news
     title_en: "Karpenko-Karyi University students bring Vișniec’s Horses Outside the Window to Chora on 18 October (in Ukrainian)"
     title: Студенти КНУТКіТ покажуть «Коней за вікном» Вішнєка в «Хорі» 18 жовтня
     date: "2026-10-14"
     url: https://kyiv.news/showbiz/koni-za-viknom-vishniek-premiera-khora/
+    production: koni-za-viknom
+    people: [pavlo-koval]
   - outlet: Київ Life
     outlet_en: Kyiv Life
     title_en: "Collider in Kyiv to host Between the World and the Soul, a solo performance using the Suzuki Method (in Ukrainian)"
     title: У київському Collider покажуть моновиставу «Між світом і душею» за методом Тадаші Сузукі
     date: "2026-06-05"
     url: https://life.kyiv.ua/news/u-kyivskomu-collider-pokazhut-monovystavu-mizh-svitom-i-dusheiu-za-metodom-tadas
+    production: mizh-svitom-i-dusheyu
+
+  - outlet: Київ Life
+    outlet_en: Kyiv Life
+    title: "«Під уніформою»: у Києві показали виставу про любов і військову службу"
+    title_en: "Under the Uniform: Kyiv sees a performance about love and military service (report, in Ukrainian)"
+    date: "2026-12-20"
+    url: https://life.kyiv.ua/news/pid-uniformoiu-u-kyievi-pokazaly-vystavu-pro-liubov-i-vijskovu-sluzhbu
+    production: under-the-uniform
+    people: [pavlo-koval]
+    featured: true
+  - outlet: Київ.info
+    outlet_en: Kyiv.info
+    title: "У Києві пройшли три покази вистави «Під уніформою»"
+    title_en: "Three performances of Under the Uniform take place in Kyiv (report, in Ukrainian)"
+    date: "2026-12-20"
+    url: https://kyiv.info/article/u-kyyevi-proyshly-try-pokazy-vystavy-pid-uniformoyu
+    production: under-the-uniform
+    people: [pavlo-koval]
+  - outlet: SEEstage
+    outlet_en: SEEstage
+    title: "Speakers announced for [De]contaminating the Truth: робоча версія «Під уніформою» на Kosovo Theatre Showcase (англійською)"
+    title_en: "Speakers announced for [De]contaminating the Truth, with the work-in-progress of Under the Uniform at Kosovo Theatre Showcase"
+    date: "2026-11-04"
+    url: https://seestage.org/de-contaminating-the-truth-kosovo/
+    production: under-the-uniform
+  - outlet: Інша освіта
+    outlet_en: Insha Osvita
+    title: "Гранти на проєкти міжнародної співпраці: «Під уніформою» серед переможців (англійською)"
+    title_en: "Collaboration grants, first call results: Under the Uniform among the winners"
+    date: "2026-08-20"
+    url: https://insha-osvita.org/en/hranty-na-proiekty-mizhnarodnoi-spivpratsi-rezultaty-pershoho-konkursu/
+    production: under-the-uniform
+  - outlet: ITI Germany
+    outlet_en: ITI Germany
+    title: "Стипендіати ITI Academy Week 2026: Павло Коваль (англійською)"
+    title_en: "ITI Academy Week 2026 Fellows: Pavlo Koval"
+    date: "2026-06-15"
+    url: https://iti-germany.de/en/fellows-2026/fe/
+    people: [pavlo-koval]
+  - outlet: Sirenos
+    outlet_en: Sirenos
+    title: "Sirenos і Український інститут представляють учасників продюсерської програми (англійською)"
+    title_en: "Sirenos and the Ukrainian Institute present the participants of the special programme for young Ukrainian producers"
+    date: "2026-07-07"
+    url: https://www.sirenos.lt/en/naujienos/sirenos-and-the-ukrainian-institute-present-the-participants-of-the-special-programme-for-young-ukrainian-performing-arts-producers/
+    people: [pavlo-koval]
+  - outlet: Національна спілка театральних діячів України
+    outlet_en: National Union of Theatre Artists of Ukraine
+    title: "ІІ Дайджест театральних подій (квітень–червень 2026): прем'єра «Між світом і душею»"
+    title_en: "Theatre digest, April–June 2026: the premiere of Between the World and the Soul (in Ukrainian)"
+    date: "2026-07-15"
+    url: https://nstdu.com.ua/publication/ii-daydzhest-teatralnih-podiy-kviten-cherven-2026-roku/
+    production: mizh-svitom-i-dusheyu
+  - outlet: Вечірній Київ
+    outlet_en: Vechirniy Kyiv
+    title: "«Промова» — театральний маніфест про тишу, слово і суспільство, яке не чує"
+    title_en: "The Speech: a theatre manifesto on silence, words and a society that stops listening (in Ukrainian)"
+    date: "2025-11-07"
+    url: https://vechirniy.kyiv.ua/news/119532/
+    production: promova-2025
+    people: [pavlo-koval]
+  - outlet: Український театр
+    outlet_en: Ukrainian Theatre magazine
+    title: "Театр «Бентеги» покаже виставу «Промова»"
+    title_en: "Bentegy Theatre to perform The Speech (in Ukrainian)"
+    date: "2025-11-10"
+    url: https://theatermag.com.ua/publication/277
+    production: promova-2025
 
 # Цитати з рецензій та відгуків критиків. Лише справжні, з джерелом.
 quotes: []

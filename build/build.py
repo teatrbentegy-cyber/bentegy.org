@@ -1401,7 +1401,7 @@ def page_producer(lang):
 {sec('Практика' if uk else 'Practice', f'<div class="vis">{vis}</div><ol class="prin pf2p">{prin}</ol>')}
 {sec('Біографія' if uk else 'Biography', f'<div class="pcv"><div><p class="kk">{"Позиції" if uk else "Roles"}</p><ul>{rows(now)}</ul></div><div><p class="kk">{"Програми, резиденції, освіта" if uk else "Programmes, residencies, education"}</p><ul>{rows(progs)}</ul></div></div>')}
 {sec('Голоси' if uk else 'Voices', f'<div class="voices">{voices}</div>', f'<span class="more">{e(L(pr, "voices_note", lang))}</span>')}
-{media_strip(sorted([m for m in MEDIA if "pavlo-koval" in (m.get("people") or [])], key=lambda m: (not m.get("featured"), -m["date"].toordinal())), lang, 'Інтервʼю й медіа' if uk else 'Interviews and media', mtype_url('article', lang), 'Усі публікації' if uk else 'All coverage', top0=True, sid="pf-media")}
+{media_strip(sorted([m for m in MEDIA if "pavlo-koval" in (m.get("people") or [])], key=lambda m: -m["date"].toordinal()), lang, 'Інтервʼю й медіа' if uk else 'Interviews and media', mtype_url('article', lang), 'Усі публікації' if uk else 'All coverage', top0=True, sid="pf-media", limit=12)}
 {media_strip(by_author("pavlo-koval"), lang, 'Тексти' if uk else 'Writing', mtype_url('text', lang), 'Усі тексти' if uk else 'All texts', top0=True)}
 """
     return head(lang, "producer", name, L(pr, "bio", lang)[:160], (url("producer", lang), url("producer", other(lang))), og=img_url(pr.get("photo")), ld=ld_person(lang)) + body + foot(lang)
