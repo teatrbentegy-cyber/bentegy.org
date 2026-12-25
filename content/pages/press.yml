@@ -153,6 +153,14 @@ posters:
 
 # Публікації в медіа. Додавайте лише справжні, з посиланням.
 coverage:
+  - outlet: "Фокус"
+    outlet_en: "Focus"
+    title: "«Під уніформою»: постдокументальна вистава, основана на реальних життєвих історіях військових"
+    title_en: "Under the Uniform: a post-documentary performance based on the real life stories of service members (in Ukrainian)"
+    date: "2026-12-22"
+    url: https://focus.ua/uk/ukraine/779155-pid-uniformoyu-postdokumentalna-vistava-osnovana-na-realnih-zhittyevih-istoriyah-viyskovih
+    production: under-the-uniform
+    people: [pavlo-koval]
   - outlet: "Вечірній Київ"
     outlet_en: "Vechirniy Kyiv"
     title: "«Проєкт художньо переосмислює особистісний досвід військових», — Павло Коваль про виставу «Під уніформою»"
