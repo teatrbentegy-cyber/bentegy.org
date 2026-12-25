@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk" data-ink="red">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бентеги: сайт у русі</title>
+<meta name="claude:search" content="Прототип сайту незалежного театру: усе надруковано однією фарбою, на першому екрані живе відео й рукописний напис на всю ширину. Вистави стоять у різних масштабах, кадри оживають у кольорі, сторінки міняються різкою монтажною склейкою. Є сторінки семи вистав і новини, українською й англійською, фарбу можна перемкнути.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rgb" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-14" result="r1"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="14" result="b1"/><feBlend in="r1" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b1" mode="screen"/></filter></svg>
+<header><a href="#home" id="mark" aria-label="Бентеги, на початок"><img src="img/znak.png" alt=""></a><div class="hr"><a href="#come" id="hc"></a><button type="button" id="mb" aria-expanded="false" aria-controls="menu"></button></div></header>
+<div id="menu" hidden></div>
+<main id="app"></main>
+<div id="cut" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
