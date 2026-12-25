@@ -3,79 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Бентеги: два перші екрани</title>
-<meta name="claude:search" content="Два перші екрани сайту незалежного театру на вибір. Один показує сценічне фото на весь екран зі спокійним текстом посередині, другий має фото на весь екран і дуже велику назву вистави внизу. Фото гортаються, перемикач екранів унизу.">
+<title>Бентеги: перший екран</title>
+<meta name="claude:search" content="Перший екран сайту незалежного театру. Темне сценічне фото на весь екран, угорі велика назва вистави, внизу список чотирьох вистав, який перемикає фото.">
 <style>
-@font-face{font-family:G;src:url(fonts/ge-cyrillic.woff2);font-weight:100 900;unicode-range:U+0301,U+0400-04FF,U+2116}
-@font-face{font-family:G;src:url(fonts/ge-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
-:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#000;color:#fff;font:400 15px/1.3 G,system-ui,sans-serif;overflow:hidden}
-a{color:#fff;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.25em}
-p,h2{margin:0;font-weight:400}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
-[hidden]{display:none!important}
-.v{position:fixed;inset:0}
-.tr{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.tr::-webkit-scrollbar{display:none}
-.sl{flex:0 0 100%;height:100%;position:relative;scroll-snap-align:start;overflow:hidden}
-.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* 1: спокійний текст посередині */
-#v1 .top{position:absolute;z-index:2;left:1.15vw;top:1.15vw;display:flex;border:1px solid #fff}
-#v1 .top a{padding:9px 16px;display:block}#v1 .top a img{height:36px;width:auto;display:block}
-#v1 .top button{width:56px;border-left:1px solid #fff;display:grid;place-content:center;gap:7px}#v1 .top i{display:block;width:30px;height:1px;background:#fff}
-#v1 .lang{position:absolute;z-index:2;right:1.15vw;top:1.1vw;font-size:18px;display:flex;gap:10px}
-#v1 .txt{position:absolute;left:0;right:0;top:31%;transform:translateY(-50%);text-align:center;font-size:clamp(33px,4.1vw,80px);line-height:1.12;letter-spacing:-.025em;padding:0 20px;text-wrap:balance}
-#v1 .txt em{font-style:normal;display:block;transform:skewX(-10deg)}
-.dots{position:absolute;z-index:2;left:0;right:0;bottom:30px;display:flex;justify-content:center}
-.dots button{width:24px;height:32px;display:grid;place-content:center}.dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.42}.dots [aria-current=true] i{opacity:1}
-.z img{transform:scale(1.42);transform-origin:100% 0}
-/* 3: величезна назва внизу */
-#v3 nav{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;gap:2.9vw;padding:22px 1.6vw;text-transform:uppercase;font-size:14px;letter-spacing:.01em;align-items:center}
-#v3::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#0009,#0000);pointer-events:none}
-#v3 nav .m{position:absolute;left:50%;top:14px;transform:translateX(-50%)}#v3 nav .m img{height:44px;display:block}
-#v3 nav .r{margin-left:auto}#v3 #mn{display:none}
-#v3 h2{position:absolute;left:0;bottom:0;white-space:nowrap;letter-spacing:-.055em;line-height:.8;padding:0 0 .17em 1.2vw}
-#v3 h2 span+span::before{content:" "}
-.sw{position:fixed;z-index:9;right:14px;top:50%;transform:translateY(-50%);display:grid;background:#fff;color:#000;font-size:15px}
-.sw button{width:48px;height:48px}.sw [aria-pressed=true]{background:#000;color:#fff}
-@media(max-width:700px){
- #v1 .top{left:14px;top:14px}#v1 .top a{padding:8px 12px}#v1 .top a img{height:30px}#v1 .top button{width:48px}#v1 .lang{right:16px;top:20px}
- .y img{object-position:74% 0!important;transform:scale(1.25);transform-origin:50% 0}
- #v1 .y .txt{top:21%}
- .z img{transform:scale(1.3);transform-origin:50% 0}
- #v1 .txt{font-size:9.4vw;line-height:1.13}
- #v3 nav{padding:18px 16px}#v3 nav a:not(.m):not(.r){display:none}#v3 #mn{display:block;text-transform:uppercase;min-height:32px}#v3 nav .m{top:12px}#v3 nav .m img{height:42px}
- #v3 .sl:first-child img{transform:scale(1.3);transform-origin:50% 100%}
- #v3 h2{white-space:normal;line-height:.88;padding:0 0 .15em 12px}#v3 h2 span{display:block}#v3 h2 span+span::before{content:none}
- .sw{top:auto;bottom:0;right:0;transform:none;grid-auto-flow:column}.sw button{width:44px;height:44px}.dots{bottom:22px}
+@font-face{font-family:FD;src:url(fonts/fd-cyrillic-400.woff2);font-weight:400;unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:FD;src:url(fonts/fd-latin-400.woff2);font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:FD;src:url(fonts/fd-cyrillic-500.woff2);font-weight:500;unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:FD;src:url(fonts/fd-latin-500.woff2);font-weight:500;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:FT;src:url(fonts/ft-cyrillic-500.woff2);font-weight:500;unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:FT;src:url(fonts/ft-latin-500.woff2);font-weight:500;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:dark;--m:clamp(20px,2.8vw,48px)}*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#050506;color:#f3f1ec;font:500 17px/1.4 FT,system-ui,sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.ph{position:fixed;inset:0}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity 1.5s ease,transform 5s cubic-bezier(.2,.7,.2,1)}
+.ph .on{opacity:1;transform:none}
+header{position:fixed;inset:0 0 auto;padding:calc(var(--m)*.8) var(--m);display:flex;align-items:center;gap:34px}
+header .l{margin-right:auto}header .l img{height:38px;display:block}
+header a:not(.l),.go{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s;padding:4px 0}header a:not(.l):hover,.go:hover{background-size:100% 1px}
+#mn{display:none}
+.t{position:fixed;left:var(--m);right:var(--m);top:clamp(120px,15.5vh,170px)}
+.t>div{position:absolute;top:0;left:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.t>.on{opacity:1;visibility:visible;transition:opacity 1s .45s}
+h1,h2{font:400 clamp(60px,7vw,128px)/.98 FD,sans-serif;letter-spacing:-.022em;margin-left:-.045em}
+.t p{margin-top:1.5em;max-width:23em;font-size:clamp(17px,1.35vw,21px)}
+.go{display:inline-block;margin-top:1.1em;background-size:100% 1px;font-size:clamp(17px,1.35vw,21px)}
+@media(min-width:761px){.ph .s2{transform:scale(1.32);transform-origin:0 60%}.ph .s2.on{transform:scale(1.27)}.ph .s3{transform:scale(1.2);transform-origin:0 0}.ph .s3.on{transform:scale(1.16)}}
+.ph::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(#0000,#000b)}
+nav.x{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m)*.85);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.x button{padding:14px 0 0;opacity:.78;position:relative;transition:opacity .4s;min-height:44px}.x button::before,.x button::after{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:#f3f1ec55}
+.x button::after{background:#f3f1ec;transform:scaleX(0);transform-origin:0 0}.x button:hover,.x [aria-current=true]{opacity:1}
+.x [aria-current=true]::after{transform:none;animation:g var(--d,8s) linear}@keyframes g{from{transform:scaleX(0)}}
+@media(max-width:760px){
+ header a:not(.l){display:none}#mn{display:block;min-height:44px}header{padding-top:14px}header .l img{height:36px}
+ .t{top:96px}h1,h2{font-size:14.2vw;line-height:.98}.t{bottom:74px}.t>div{inset:0;display:flex;flex-direction:column;align-items:flex-start}.t p{margin-top:auto;max-width:18em}.t .go{margin-top:.7em}.ph::after{height:46%;background:linear-gradient(#0000,#000c 62%,#000d)}
+ nav.x{gap:8px;bottom:22px}.x button{font-size:0;min-height:30px}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<section class="v" id="v1"><div class="top"><a href="#"><img src="img/logo-word.png" alt="Бентеги"></a><button type="button" aria-label="Меню"><i></i><i></i><i></i></button></div><div class="lang"><u>Ua</u><a href="#">En</a></div><div class="tr"></div><div class="dots"></div></section>
-<section class="v" id="v3" hidden><nav><a href="#">Вистави</a><a href="#">Новини</a><a href="#">Люди</a><a href="#">Підтримати</a><button type="button" id="mn">Меню</button><a class="m" href="#"><img src="img/znak.png" alt="Бентеги"></a><a class="r" href="#">Прийти</a></nav><div class="tr"></div></section>
-<div class="sw" role="group" aria-label="Який екран показати"><button type="button" data-v="1">1</button><button type="button" data-v="3">3</button></div>
+<div class="ph"></div>
+<header><a class="l" href="#"><img src="img/logo.png" alt="Бентеги"></a><a href="#">Вистави</a><a href="#">Новини</a><a href="#">Люди</a><a href="#">Підтримати</a><a href="#">English</a><button type="button" id="mn">Меню</button></header>
+<main class="t"></main>
+<nav class="x" aria-label="Вистави"></nav>
 <script>
 {
-const A=[['a1','Під уніформою','Один вечір, два шоу','1 година 40 хвилин','Актор на сцені з піднятим кулаком, перед ним повна зала','60% 50%','y'],['a2','Між світом і душею','Антон Старостін','Монодрама','Актор сидить сам на порожній сцені','60% 50%'],['a3','Промова 2.0','Справжній бар, троє жінок','45 хвилин','Акторка в колі світла за барною стійкою','44% 50%'],['a4','Кінець зміни','Проєкт «Межа»','14 виконавців','Танцівниця стоїть у світлі','40% 50%','z']];
-const B=[['b1',['Кінець','зміни'],'Учасниці вистави стоять у морі й дивляться вгору','48% 50%'],['b2',['Промова','2.0'],'Глядачка в хокейному светрі дивиться на сцену','80% 50%'],['b3',['Під','уніформою'],'Троє акторів сперечаються на сцені','44% 0'],['b4',['Між світом','і душею'],'Актор тримається за дошку','42% 50%']];
-const q=(s,r=document)=>r.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches,ph=matchMedia('(max-width:700px)');
-q('#v1 .tr').innerHTML=A.map(a=>`<div class="sl ${a[6]||''}"><img src="img/${a[0]}.jpg" alt="${a[4]}" style="object-position:${a[5]}"><div class="txt"><p>${a[1]}</p><em>${a[2]}</em><p>${a[3]}</p></div></div>`).join('');
-q('#v1 .dots').innerHTML=A.map((a,i)=>`<button type="button" aria-label="${a[1]}"><i></i></button>`).join('');
-q('#v3 .tr').innerHTML=B.map(b=>`<div class="sl"><img src="img/${b[0]}.jpg" alt="${b[2]}" style="object-position:${b[3]}"><h2>${b[1].map(s=>`<span>${s}</span>`).join('')}</h2></div>`).join('');
-const fit=()=>document.querySelectorAll('#v3 h2').forEach(h=>{h.style.fontSize='100px';h.style.width='max-content';const p=parseFloat(getComputedStyle(h).paddingLeft),w=h.getBoundingClientRect().width-p;let f=100*(innerWidth-p*2)/w;if(!ph.matches)f=Math.min(f,innerHeight*.5);h.style.fontSize=f+'px'});
-let cur=1,t=null;
-const tr=()=>q(`#v${cur} .tr`),idx=e=>Math.round(e.scrollLeft/e.clientWidth);
-const dots=()=>document.querySelectorAll('.dots button').forEach((b,i)=>b.setAttribute('aria-current',i===idx(q('#v1 .tr'))));
-const to=i=>{const e=tr();e.scrollTo({left:i*e.clientWidth,behavior:still?'auto':'smooth'})};
-const run=()=>{clearInterval(t);if(!still)t=setInterval(()=>{const e=tr();to((idx(e)+1)%e.children.length)},5500)};
-document.querySelectorAll('.tr').forEach(e=>{e.addEventListener('scroll',dots,{passive:true});['pointerdown','wheel','touchstart'].forEach(x=>e.addEventListener(x,()=>clearInterval(t),{passive:true}))});
-document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>{clearInterval(t);to(i)});
-addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){clearInterval(t);to(Math.max(0,idx(tr())+d))}});
-document.addEventListener('click',e=>e.target.closest('a')&&e.preventDefault());
-const view=v=>{cur=v;[1,3].forEach(i=>q('#v'+i).hidden=i!==v);document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));fit();dots();run()};
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(+b.dataset.v));
-addEventListener('resize',fit);document.fonts.ready.then(fit);view(location.hash==='#3'?3:1);
+const D=[['s1','Між світом<br>і душею','Між світом і душею','Стус, у якого забрали все, крім голосу.','Профіль актора в темряві','50% 50%','72% 50%'],
+['s2','Промова 2.0','Промова 2.0','Справжній бар, троє жінок і промова, яку кожна з них носила роками.','Акторка за барною стійкою сперлася чолом на руку','50% 40%','38% 50%'],
+['s3','Кінець зміни','Кінець зміни','Усе місто п’є нову воду. Одна людина відмовляється.','Темний силует дивиться на постаті у світлі','50% 50%','74% 50%','s6'],
+['s4','Під уніформою','Під уніформою','Один вечір, два шоу. Яке з них сталося насправді, вирішує кожен.','Актор на сцені з піднятим кулаком','50% 34%','50% 100%','s4p']];
+const q=s=>document.querySelector(s),ph=matchMedia('(max-width:760px)'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+q('.ph').innerHTML=D.map(d=>`<picture>${d[7]?`<source media="(max-width:760px)" srcset="img/${d[7]}.jpg">`:""}<img class="${d[0]}" src="img/${d[0]}.jpg" alt="${d[4]}"></picture>`).join('');
+q('.t').innerHTML=D.map((d,i)=>`<div><${i?'h2':'h1'}>${d[1]}</${i?'h2':'h1'}><p>${d[3]}</p><a class="go" href="#">Про виставу</a></div>`).join('');
+q('.x').innerHTML=D.map(d=>`<button type="button" aria-label="${d[2]}">${d[2]}</button>`).join('');
+const pos=()=>document.querySelectorAll('.ph img').forEach((m,i)=>m.style.objectPosition=D[i][ph.matches?6:5]);pos();ph.addEventListener('change',pos);
+let c=0,t;const go=(i,hold)=>{c=(i+D.length)%D.length;for(const s of ['.ph img','.t>div'])[...document.querySelectorAll(s)].forEach((e,j)=>{e.classList.toggle('on',j===c);e.toggleAttribute('aria-hidden',j!==c)});[...q('.x').children].forEach((e,j)=>e.setAttribute('aria-current',j===c));clearTimeout(t);q('.x').style.setProperty('--d',hold?'0s':'8s');if(!hold&&!still)t=setTimeout(()=>go(c+1),8000)};
+[...q('.x').children].forEach((b,i)=>b.onclick=()=>go(i,1));
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)go(c+(d<0?1:-1),1)});
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)go(c+d,1)});
+document.addEventListener('click',e=>e.target.closest('a')&&e.preventDefault());go(0);
 }
 </script>
 </body>
