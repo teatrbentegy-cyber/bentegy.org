@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="uk" data-state="dates">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бентеги: прототип головної В «Монтаж»</title>
+<meta name="claude:search" content="Робочий прототип головної сторінки сайту незалежного театру: на першому екрані кадри вистав різко змінюють один одного, нижче вистави, про театр, преса, підтримка й розсилка. Чорне тло, білий текст, багряні блоки. Перемикачі показують дві мови й два стани: є дати показів і дат немає.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<style>
+:root{--k:#0B0A0A;--w:#F4F0EC;--r:#730302;--g:#B9B3AE;--line:#3a3532;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:108px}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.5 'Golos Text',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--w)}
+h1,h2,h3{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase;line-height:.9;margin:0;letter-spacing:0}
+p{margin:0}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--w);outline-offset:3px}
+/* мова й стан */
+html[lang=uk] [lang=en],html[lang=en] [lang=uk]{display:none!important}
+html[data-state=dates] .nodates,html[data-state=nodates] .dates{display:none!important}
+
+/* панель прототипу */
+.proto{position:fixed;z-index:50;left:0;right:0;top:56px;height:44px;display:flex;justify-content:center;gap:4px;background:#2a2624;padding:4px;font-size:13px}
+.proto button{background:none;border:0;padding:6px 10px;min-height:36px;cursor:pointer;color:var(--g);white-space:nowrap}
+.proto button[aria-pressed=true]{background:var(--w);color:var(--k)}
+.proto .sep{width:1px;background:#555;margin:6px 2px}
+
+/* шапка */
+header{position:fixed;z-index:40;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--k)}
+header .logo img{height:28px;width:auto}
+header nav{display:flex;align-items:center;gap:18px;font-size:15px;font-weight:600}
+header nav a{text-decoration:none}
+header .links{display:none;gap:22px}
+.lang button{background:none;border:0;cursor:pointer;font-weight:600;padding:10px 2px;color:var(--g)}
+.lang button[aria-pressed=true]{color:var(--w)}
+
+/* перший екран: монтаж */
+.hero{position:relative;height:100svh;min-height:560px;padding-top:100px;display:flex;flex-direction:column}
+.frames{position:relative;flex:1;overflow:hidden;background:#161413;cursor:pointer}
+.frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.frames img.on{visibility:visible}
+.frames .chr{position:absolute;inset:0;background:var(--k);display:none;align-items:center;justify-content:center}
+.frames .chr.on{display:flex}
+.frames .chr img{position:static;visibility:visible;width:min(70%,420px);height:auto}
+.pause{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border:0;background:var(--k);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.credit{position:absolute;left:12px;top:12px;background:var(--k);font-size:13px;padding:4px 8px;color:var(--g)}
+.line{position:absolute;left:0;bottom:0;max-width:92%;background:var(--k);padding:10px 16px 6px}
+.line h1{font-size:clamp(44px,11vw,120px)}
+.bar{background:var(--r);padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.bar .t h2{font-size:clamp(34px,8vw,56px)}
+.bar .t p{font-weight:600;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--w);color:var(--k);font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:none;color:var(--w);border:2px solid var(--w)}
+
+section{padding:64px 16px}
+.wrap{max-width:1240px;margin:0 auto}
+.kicker{font-size:15px;font-weight:600;color:var(--g);margin-bottom:14px}
+.sec-h{font-size:clamp(48px,12vw,104px);margin-bottom:28px}
+
+/* вистави: кадр підміняється, коли палець доходить до назви */
+.shows{display:grid;gap:0}
+.stage{position:sticky;top:100px;height:46svh;overflow:hidden;background:#161413;z-index:1}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.stage img.on{visibility:visible}
+.stage .cap{position:absolute;left:0;bottom:0;background:var(--k);font-size:13px;color:var(--g);padding:4px 10px}
+.list{position:relative;z-index:2;background:var(--k)}
+.show{border-top:2px solid var(--w);padding:18px 0 34px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:50svh}
+.show h3{font-size:clamp(52px,13vw,96px)}
+.show .meta{color:var(--g);font-size:15px}
+.show .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.show .when{font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--g);color:var(--g);padding:2px 8px;align-self:flex-start}
+
+/* про театр */
+.about{background:var(--w);color:var(--k)}
+.about a{color:var(--k)}
+.about .quote{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(40px,9vw,84px);line-height:.95}
+.about .cols{display:grid;gap:28px;margin-top:32px}
+.about .cols p{font-size:17px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.facts b{display:block;font-family:'Sofia Sans Extra Condensed',sans-serif;font-size:56px;line-height:1}
+.facts span{font-size:15px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:32px}
+.duo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.duo p{grid-column:1/-1;font-size:13px;color:#5a5450}
+.kolo{width:140px;margin-top:28px}
+
+/* преса */
+.press blockquote{margin:0;border-top:2px solid var(--w);padding-top:18px}
+.press blockquote p{font-size:clamp(22px,4.6vw,34px);line-height:1.3;max-width:34ch}
+.press cite{display:block;margin-top:14px;font-style:normal;color:var(--g)}
+.outlets{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:30px;line-height:1;color:var(--g)}
+
+/* підтримати */
+.support{background:var(--r);position:relative;overflow:hidden}
+.support{padding-top:190px}
+.support .zv{position:absolute;right:16px;top:0;width:110px}
+.support h2{font-size:clamp(52px,13vw,110px);max-width:9ch}
+.support p{font-size:18px;max-width:46ch;margin:20px 0 26px}
+
+/* розсилка */
+.news form{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;max-width:620px}
+.news label{width:100%;font-size:15px;color:var(--g)}
+.news input{flex:1 1 240px;min-height:48px;font:inherit;font-size:16px;padding:0 14px;background:var(--k);color:var(--w);border:2px solid var(--w)}
+.news .ok{margin-top:12px;color:var(--g);min-height:1.5em}
+
+footer{border-top:2px solid var(--w);padding:40px 16px 150px}
+footer .wrap{display:grid;gap:28px}
+footer img{width:96px;height:auto}
+footer .c{display:grid;gap:6px;font-size:15px}
+footer .c a{text-decoration:none}
+footer .eu{font-size:13px;color:var(--g);max-width:70ch}
+
+/* квиток стоїть нерухомо */
+.dock{position:fixed;z-index:45;left:0;right:0;bottom:0;transition:none;background:var(--k);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dock.off{display:none}
+.dock .s{font-size:14px;line-height:1.3}
+.dock .s b{display:block;font-size:15px}
+
+@media(min-width:900px){
+ header{padding:0 40px}
+ header .links{display:flex}
+ section{padding:96px 40px}
+ .line{padding:14px 40px 8px}
+ .bar{padding:22px 40px}
+ .shows{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+ .stage{height:calc(100svh - 160px);top:120px}
+ .show{scroll-margin-top:30svh;padding-bottom:120px}
+ .about .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .support{padding-top:96px}
+ .support .zv{width:200px;right:12%}
+ footer{padding:56px 40px 140px}
+ footer .wrap{grid-template-columns:auto 1fr 1fr;align-items:start}
+ .dock{padding:12px 40px}
+}
+@media(prefers-reduced-motion:reduce){
+ .frames{cursor:default}
+ .pause{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="proto" role="group" aria-label="Перемикачі прототипу">
+ <button type="button" data-set-state="dates" aria-pressed="true">Є дати</button>
+ <button type="button" data-set-state="nodates" aria-pressed="false">Дат немає</button>
+ <span class="sep"></span>
+ <button type="button" data-set-proto-char aria-pressed="true">Персонаж</button>
+</div>
+
+<header>
+ <a class="logo" href="#top" aria-label="Бентеги, на початок"><img src="img/logo-word.png" alt="Бентеги" width="223" height="88"></a>
+ <nav>
+  <span class="links">
+   <a href="#shows"><span lang="uk">Вистави</span><span lang="en">Productions</span></a>
+   <a href="#about"><span lang="uk">Про театр</span><span lang="en">About</span></a>
+   <a href="#press"><span lang="uk">Преса</span><span lang="en">Press</span></a>
+   <a href="#support"><span lang="uk">Підтримати</span><span lang="en">Support</span></a>
+  </span>
+  <span class="lang"><button type="button" data-set-lang="uk" aria-pressed="true">UA</button> | <button type="button" data-set-lang="en" aria-pressed="false">EN</button></span>
+ </nav>
+</header>
+
+<main id="top">
+<div class="hero">
+ <div class="frames" id="frames" aria-label="Кадри вистав, репетицій і зали">
+  <img class="on" src="img/utu-promo-hero.jpg" alt="Четверо акторів «Під уніформою»" data-c="Varvara Barbados | «Під уніформою»" data-ce="Varvara Barbados | Under the Uniform" style="object-position:50% 30%">
+  <img src="img/kinets-zminy-2026-05.jpg" alt="Танцівниці «Кінця зміни» в русі" data-c="Анастасія Правік | «Кінець зміни»" data-ce="Anastasiia Pravik | End of Shift" loading="lazy">
+  <img src="img/promova-2026-03.jpg" alt="Акторка «Промови 2.0» в барі" data-c="Ангеліна Краснобай | «Промова 2.0»" data-ce="Anhelina Krasnobai | The Speech 2.0" loading="lazy" style="object-position:60% 40%">
+  <img src="img/utu-premiera-03.jpg" alt="Глядачі сміються на прем'єрі" data-c="Varvara Barbados | зала, прем'єра «Під уніформою»" data-ce="Varvara Barbados | the audience, Under the Uniform premiere" loading="lazy">
+  <img src="img/msid-scene-1.jpg" alt="Актор «Між світом і душею» на сцені" data-c="Анастасія Правік | «Між світом і душею»" data-ce="Anastasiia Pravik | Between the World and the Soul" loading="lazy">
+  <img src="img/utu-rehearsal-11.jpg" alt="Актор сміється на репетиції з текстом у руках" data-c="Varvara Barbados | репетиція «Під уніформою»" data-ce="Varvara Barbados | Under the Uniform rehearsal" loading="lazy" style="object-position:40% 30%">
+  <img src="img/naoslip-p03.jpg" alt="Розмова незалежних театрів за довгим столом" data-c="Анастасія Правік | НАОСЛІП" data-ce="Anastasiia Pravik | NAOSLIP" loading="lazy">
+  <img src="img/kinets-zminy-sea.jpg" alt="Учасниці «Кінця зміни» в морі" data-c="Анастасія Правік | «Кінець зміни»" data-ce="Anastasiia Pravik | End of Shift" loading="lazy">
+  <div class="chr" aria-hidden="true"><img src="img/kolo.svg" alt=""></div>
+  <span class="credit" id="credit"><span lang="uk">Фото: </span><span lang="en">Photo: </span><span id="ctext">Varvara Barbados | «Під уніформою»</span></span>
+  <button class="pause" type="button" id="pause" aria-label="Зупинити кадри"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="pico" d="M4 2h3v14H4zM11 2h3v14h-3z" fill="#F4F0EC"/></svg></button>
+  <div class="line"><h1><span lang="uk">Беріть друга</span><span lang="en">Bring a friend</span></h1></div>
+ </div>
+ <div class="bar">
+  <div class="t">
+   <h2><span lang="uk">Під уніформою</span><span lang="en">Under the Uniform</span></h2>
+   <p class="dates"><span lang="uk">[ДАТА], [МІСТО], [МІСЦЕ]</span><span lang="en">[DATE], [CITY], [VENUE]</span></p>
+   <p class="nodates"><span lang="uk">Тур 2027. Нові дати першими отримують у розсилці</span><span lang="en">Touring in 2027. New dates go to the newsletter first</span></p>
+  </div>
+  <a class="btn dates" href="#tickets"><span lang="uk">Квитки</span><span lang="en">Tickets</span></a>
+  <a class="btn nodates" href="#news"><span lang="uk">Скажіть мені про наступний показ</span><span lang="en">Tell me about the next show</span></a>
+ </div>
+</div>
+
+<section id="shows">
+ <div class="wrap">
+  <p class="kicker"><span lang="uk">Вистави</span><span lang="en">Productions</span></p>
+  <div class="shows">
+   <div class="stage" id="stage" aria-hidden="true">
+    <img class="on" src="img/utu-pokaz-03.jpg" alt="" data-k="utu">
+    <img src="img/msid-2026-10.jpg" alt="" data-k="msid" loading="lazy">
+    <img src="img/promova-2026-01.jpg" alt="" data-k="promova" loading="lazy">
+    <img src="img/kinets-zminy-2026-01.jpg" alt="" data-k="kz" loading="lazy" style="object-position:50% 30%">
+    <span class="cap" id="scap">Varvara Barbados</span>
+   </div>
+   <div class="list">
+    <article class="show" data-k="utu" data-c="Varvara Barbados">
+     <h3><a href="#utu" style="text-decoration:none"><span lang="uk">Під уніформою</span><span lang="en">Under the Uniform</span></a></h3>
+     <p><span lang="uk">Один вечір, два шоу: те, яке мало статися, і те, яке сталося насправді. Яке з них яке, вирішує кожен.</span><span lang="en">One evening, two shows: the one that was supposed to happen and the one that actually did. Which is which is up to each of you.</span></p>
+     <p class="meta"><span lang="uk">Постдокументальна вистава | близько 1 год 40 хв | 18+ | грають Костянтин Шахман, Олександр Петрина, Давід Димченко, Олександр Колотій</span><span lang="en">A post-documentary performance | approx. 1 h 40 min | 18+ | with Kostiantyn Shakhman, Oleksandr Petryna, David Dymchenko, Oleksandr Kolotii</span></p>
+     <div class="row dates"><span class="when"><span lang="uk">[ДАТА] | [МІСЦЕ] | від [ЦІНА]</span><span lang="en">[DATE] | [VENUE] | from [PRICE]</span></span><a class="btn" href="#tickets"><span lang="uk">Квитки</span><span lang="en">Tickets</span></a></div>
+     <div class="row nodates"><a class="btn ghost" href="#news"><span lang="uk">Скажіть мені про наступний показ</span><span lang="en">Tell me about the next show</span></a><a href="#curators"><span lang="uk">Для фестивалів і майданчиків</span><span lang="en">For festivals and venues</span></a></div>
+    </article>
+    <article class="show" data-k="msid" data-c="Анастасія Правік" data-ce="Anastasiia Pravik">
+     <h3><span lang="uk">Між світом і душею</span><span lang="en">Between the World and the Soul</span></h3>
+     <p><span lang="uk">Памʼять, спротив і моральний вибір крізь постать поета Василя Стуса.</span><span lang="en">Memory, resistance and moral choice through the figure of the Ukrainian poet Vasyl Stus.</span></p>
+     <p class="meta"><span lang="uk">Монодрама, фізичний театр за методом Тадаші Сузукі | 55–65 хв | 16+ | грає Антон Старостін</span><span lang="en">Solo performance, physical theatre using Tadashi Suzuki’s method | 55–65 min | 16+ | performed by Anton Starostin</span></p>
+     <div class="row dates"><span class="when"><span lang="uk">[ДАТА] | [МІСЦЕ] | від [ЦІНА]</span><span lang="en">[DATE] | [VENUE] | from [PRICE]</span></span><a class="btn" href="#tickets"><span lang="uk">Квитки</span><span lang="en">Tickets</span></a></div>
+     <div class="row nodates"><a class="btn ghost" href="#news"><span lang="uk">Скажіть мені про наступний показ</span><span lang="en">Tell me about the next show</span></a></div>
+    </article>
+    <article class="show" data-k="promova" data-c="Ангеліна Краснобай" data-ce="Anhelina Krasnobai">
+     <h3><span lang="uk">Промова 2.0</span><span lang="en">The Speech 2.0</span></h3>
+     <p><span lang="uk">Троє жінок шукають вихід з бару. Єдина умова простору: сказати промову.</span><span lang="en">Three women look for a way out of a bar. The space sets one condition: each must deliver a speech.</span></p>
+     <p class="meta"><span lang="uk">Постдраматична вистава в барі | 45 хв | 16+</span><span lang="en">A postdramatic performance in a bar | 45 min | 16+</span></p>
+     <div class="row"><a class="btn ghost" href="#news"><span lang="uk">Скажіть мені про наступний показ</span><span lang="en">Tell me about the next show</span></a></div>
+    </article>
+    <article class="show" data-k="kz" data-c="Анастасія Правік" data-ce="Anastasiia Pravik">
+     <span class="tag"><span lang="uk">Ми продюсуємо</span><span lang="en">We produce</span></span>
+     <h3><span lang="uk">Кінець зміни</span><span lang="en">End of Shift</span></h3>
+     <p><span lang="uk">Як колективний тиск переписує ідентичність і що потрібно, щоб лишатися собою.</span><span lang="en">How collective pressure rewrites identity, and what it takes to remain yourself.</span></p>
+     <p class="meta"><span lang="uk">Фізичний і танцювальний театр | 60 хв | 12+ | Владислав Дирда, театральний проєкт «Межа», і 14 виконавців</span><span lang="en">Physical and dance theatre | 60 min | 12+ | Vladyslav Dyrda, Mezha theatre project, and 14 performers</span></p>
+    </article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <p class="kicker" style="color:#5a5450"><span lang="uk">Про театр</span><span lang="en">About</span></p>
+  <p class="quote"><span lang="uk">Незалежний театр третьої хвилі: молоді команди, вистави в барі й гастролі</span><span lang="en">A third-wave independent theatre: young companies, shows in a bar and touring</span></p>
+  <div class="cols">
+   <div>
+    <p><span lang="uk">Бентеги працюють у Києві з 2025 року з критично різними формами: від сучасної драматургії до фізичного театру, хореографії, перформансу й ігрових практик. З 2026-го в театру власний репертуарний сезон, і він продюсує роботи молодих незалежних команд.</span><span lang="en">Bentegy has worked in Kyiv since 2025 across radically different forms, from contemporary drama to physical theatre, choreography, performance and play-based work. Since 2026 the company has run its own repertory season and produces work by emerging independent companies.</span></p>
+    <img class="kolo chr-el" src="img/kolo.svg" alt="" aria-hidden="true">
+   </div>
+   <div>
+    <div class="facts">
+     <div><b>2025</b><span lang="uk">рік заснування</span><span lang="en">founded</span></div>
+     <div><b>[N]</b><span lang="uk">вистав і подій сезону</span><span lang="en">shows and events this season</span></div>
+     <div><b>30+</b><span lang="uk">публікацій за рік</span><span lang="en">articles in a year</span></div>
+     <div><b>[N]</b><span lang="uk">країн гастролей</span><span lang="en">touring countries</span></div>
+    </div>
+    <p style="margin-top:22px"><a href="#team"><span lang="uk">Команда й продюсер</span><span lang="en">Team and producer</span></a></p>
+   </div>
+  </div>
+  <div class="duo">
+   <img src="img/naoslip-p06.jpg" alt="Гості НАОСЛІП у дворику" loading="lazy">
+   <img src="img/utu-promo-02.jpg" alt="Актор «Під уніформою» в смугастому костюмі" loading="lazy" style="object-position:50% 20%">
+   <p><span lang="uk">Фото: Анастасія Правік | НАОСЛІП; Varvara Barbados | «Під уніформою»</span><span lang="en">Photos: Anastasiia Pravik | NAOSLIP; Varvara Barbados | Under the Uniform</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="press" id="press">
+ <div class="wrap">
+  <p class="kicker"><span lang="uk">Преса</span><span lang="en">Press</span></p>
+  <blockquote>
+   <p><span lang="uk">«Перформер Сашко Петрина досліджує, що лишається за кадром публічного визнання військової служби: право бути собою й любити поза уніформою.»</span><span lang="en">“Performer Sashko Petryna explores what the public recognition of military service blanks out: the right to be yourself and to love beyond the uniform.”</span></p>
+   <cite>Lina Wölfel, Theater der Zeit</cite>
+  </blockquote>
+  <div class="outlets" aria-label="Про нас писали">
+   <span>Theater der Zeit</span><span>Vogue UA</span><span lang="uk">Суспільне Культура</span><span lang="en">Suspilne Culture</span><span lang="uk">The Village Україна</span><span lang="en">The Village Ukraine</span><span>Kyiv Post</span><span>SEEstage</span><span>LB.ua</span>
+  </div>
+  <p style="margin-top:32px"><a class="btn ghost" href="#press-kit"><span lang="uk">Для медіа: фото й реліз</span><span lang="en">Media kit: photos and release</span></a></p>
+ </div>
+</section>
+
+<section class="support" id="support">
+ <img class="zv chr-el" src="img/zvysaie.svg" alt="" aria-hidden="true">
+ <div class="wrap">
+  <h2><span lang="uk">Нова вистава починається з вас</span><span lang="en">The next show starts with you</span></h2>
+  <p><span lang="uk">Кожен внесок стає новою виставою, чесним гонораром для команди й показом для глядачів.</span><span lang="en">Every contribution becomes a new production, fair pay for the team and a performance for the audience.</span></p>
+  <a class="btn" href="#donate"><span lang="uk">Підтримати театр</span><span lang="en">Support the theatre</span></a>
+ </div>
+</section>
+
+<section class="news" id="news">
+ <div class="wrap">
+  <h2 class="sec-h" style="margin-bottom:0"><span lang="uk">Наступний показ</span><span lang="en">The next show</span></h2>
+  <p style="margin-top:14px;max-width:50ch"><span lang="uk">Лист приходить, коли з'являються нові дати.</span><span lang="en">An email when new dates are out.</span></p>
+  <form id="nf">
+   <label for="email"><span lang="uk">Ваша пошта</span><span lang="en">Your email</span></label>
+   <input id="email" name="email" type="email" autocomplete="email" required>
+   <button class="btn" type="submit"><span lang="uk">Підписатися</span><span lang="en">Subscribe</span></button>
+  </form>
+  <p class="ok" id="ok" aria-live="polite"></p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <img src="img/logo-full.png" alt="Бентеги" width="520" height="754">
+  <div class="c">
+   <span>theatre@bentegy.org</span>
+   <span lang="uk">Медіа: press@bentegy.org</span><span lang="en">Media: press@bentegy.org</span>
+   <span lang="uk">Співпраця: team@bentegy.org</span><span lang="en">Collaboration: team@bentegy.org</span>
+   <span>Instagram | Telegram | YouTube</span>
+  </div>
+  <p class="eu"><span lang="uk">«Під уніформою» співфінансовано в межах проєкту Culture Helps Solidarity за підтримки програми ЄС «Креативна Європа». Фінансується Європейським Союзом. Висловлені погляди належать лише авторам.</span><span lang="en">Under the Uniform is co-financed by Culture Helps Solidarity with support from the EU Creative Europe programme. Funded by the European Union. Views expressed are those of the authors only.</span></p>
+ </div>
+</footer>
+
+<div class="dock off" id="dock" aria-label="Квиток">
+ <div class="s dates"><b><span lang="uk">Під уніформою</span><span lang="en">Under the Uniform</span></b><span lang="uk">[ДАТА] | [МІСТО]</span><span lang="en">[DATE] | [CITY]</span></div>
+ <div class="s nodates"><b><span lang="uk">Нові дати скоро</span><span lang="en">New dates soon</span></b><span lang="uk">Першими дізнаються з розсилки</span><span lang="en">Newsletter readers hear first</span></div>
+ <a class="btn dates" href="#tickets"><span lang="uk">Квитки</span><span lang="en">Tickets</span></a>
+ <a class="btn nodates" href="#news"><span lang="uk">Сказати мені</span><span lang="en">Tell me</span></a>
+</div>
+
+<script>
+{
+const H=document.documentElement;
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+let lang='uk',showChr=true;
+// перемикачі
+document.querySelectorAll('[data-set-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.setLang;H.lang=lang;document.querySelectorAll('[data-set-lang]').forEach(x=>x.setAttribute('aria-pressed',x===b));paintCredit();paintCap();}));
+document.querySelectorAll('[data-set-state]').forEach(b=>b.addEventListener('click',()=>{H.dataset.state=b.dataset.setState;document.querySelectorAll('[data-set-state]').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+const cb=document.querySelector('[data-set-proto-char]');
+cb.addEventListener('click',()=>{showChr=!showChr;cb.setAttribute('aria-pressed',showChr);document.querySelectorAll('.chr-el').forEach(e=>e.style.display=showChr?'':'none');});
+
+// монтаж: різка зміна кадру, без розчинень
+const imgs=[...document.querySelectorAll('#frames > img')];
+const chr=document.querySelector('#frames .chr');
+const ct=document.getElementById('ctext');
+let i=0,timer=null,paused=false,tick=0;
+function paintCredit(){const im=imgs[i];ct.textContent=lang==='en'?im.dataset.ce:im.dataset.c;}
+function cut(){
+ tick++;
+ // раз на коло на пів секунди дивиться персонаж
+ if(showChr&&tick%imgs.length===0&&!chr.classList.contains('on')){chr.classList.add('on');setTimeout(()=>chr.classList.remove('on'),500);return;}
+ imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');paintCredit();
+}
+function play(){if(timer||rm.matches)return;timer=setInterval(cut,1400);}
+function stop(){clearInterval(timer);timer=null;chr.classList.remove('on');}
+const pb=document.getElementById('pause'),pi=document.getElementById('pico');
+function setPaused(p){paused=p;p?stop():play();pi.setAttribute('d',p?'M5 2l10 7-10 7z':'M4 2h3v14H4zM11 2h3v14h-3z');pb.setAttribute('aria-label',p?'Показати кадри':'Зупинити кадри');}
+pb.addEventListener('click',e=>{e.stopPropagation();setPaused(!paused);});
+document.getElementById('frames').addEventListener('click',()=>setPaused(!paused));
+rm.addEventListener('change',()=>{rm.matches?stop():(!paused&&play());});
+document.addEventListener('visibilitychange',()=>{document.hidden?stop():(!paused&&play());});
+play();
+
+// вистави: кадр підміняється, коли назва доходить до середини екрана
+const st=[...document.querySelectorAll('#stage img')],cap=document.getElementById('scap');
+let cur=document.querySelector('.show');
+function paintCap(){if(cur)cap.textContent=(lang==='en'&&cur.dataset.ce)||cur.dataset.c;}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=e.target;st.forEach(im=>im.classList.toggle('on',im.dataset.k===cur.dataset.k));paintCap();}});},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.show').forEach(s=>io.observe(s));
+
+// нерухома смуга квитка з'являється, коли червона смуга першого екрана пішла з поля зору
+const dock=document.getElementById('dock');
+const dio=new IntersectionObserver(([e])=>dock.classList.toggle('off',e.isIntersecting));
+dio.observe(document.querySelector('.bar'));
+
+// розсилка: у прототипі форма нікуди не надсилає
+document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent=lang==='en'?'Prototype: on the live site this goes to the current newsletter (Brevo).':'Прототип: на живому сайті тут спрацює чинна розсилка (Brevo).';e.target.reset();});
+}
+</script>
+</body>
+</html>
