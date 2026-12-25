@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бентеги: два перші екрани</title>
+<meta name="claude:search" content="Два перші екрани сайту незалежного театру на вибір. Один показує сценічне фото на весь екран зі спокійним текстом посередині, другий має фото на весь екран і дуже велику назву вистави внизу. Фото гортаються, перемикач екранів унизу.">
+<style>
+@font-face{font-family:G;src:url(fonts/ge-cyrillic.woff2);font-weight:100 900;unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:G;src:url(fonts/ge-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#fff;font:400 15px/1.3 G,system-ui,sans-serif;overflow:hidden}
+a{color:#fff;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.25em}
+p,h2{margin:0;font-weight:400}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.v{position:fixed;inset:0}
+.tr{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.tr::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;height:100%;position:relative;scroll-snap-align:start;overflow:hidden}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* 1: спокійний текст посередині */
+#v1 .top{position:absolute;z-index:2;left:1.15vw;top:1.15vw;display:flex;border:1px solid #fff}
+#v1 .top a{padding:9px 16px;display:block}#v1 .top a img{height:36px;width:auto;display:block}
+#v1 .top button{width:56px;border-left:1px solid #fff;display:grid;place-content:center;gap:7px}#v1 .top i{display:block;width:30px;height:1px;background:#fff}
+#v1 .lang{position:absolute;z-index:2;right:1.15vw;top:1.1vw;font-size:18px;display:flex;gap:10px}
+#v1 .txt{position:absolute;left:0;right:0;top:31%;transform:translateY(-50%);text-align:center;font-size:clamp(33px,4.1vw,80px);line-height:1.12;letter-spacing:-.025em;padding:0 20px;text-wrap:balance}
+#v1 .txt em{font-style:normal;display:block;transform:skewX(-10deg)}
+.dots{position:absolute;z-index:2;left:0;right:0;bottom:30px;display:flex;justify-content:center}
+.dots button{width:24px;height:32px;display:grid;place-content:center}.dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.42}.dots [aria-current=true] i{opacity:1}
+.z img{transform:scale(1.42);transform-origin:100% 0}
+/* 3: величезна назва внизу */
+#v3 nav{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;gap:2.9vw;padding:22px 1.6vw;text-transform:uppercase;font-size:14px;letter-spacing:.01em;align-items:center}
+#v3::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(#0009,#0000);pointer-events:none}
+#v3 nav .m{position:absolute;left:50%;top:14px;transform:translateX(-50%)}#v3 nav .m img{height:44px;display:block}
+#v3 nav .r{margin-left:auto}#v3 #mn{display:none}
+#v3 h2{position:absolute;left:0;bottom:0;white-space:nowrap;letter-spacing:-.055em;line-height:.8;padding:0 0 .17em 1.2vw}
+#v3 h2 span+span::before{content:" "}
+.sw{position:fixed;z-index:9;right:14px;top:50%;transform:translateY(-50%);display:grid;background:#fff;color:#000;font-size:15px}
+.sw button{width:48px;height:48px}.sw [aria-pressed=true]{background:#000;color:#fff}
+@media(max-width:700px){
+ #v1 .top{left:14px;top:14px}#v1 .top a{padding:8px 12px}#v1 .top a img{height:30px}#v1 .top button{width:48px}#v1 .lang{right:16px;top:20px}
+ .y img{object-position:74% 0!important;transform:scale(1.25);transform-origin:50% 0}
+ #v1 .y .txt{top:21%}
+ .z img{transform:scale(1.3);transform-origin:50% 0}
+ #v1 .txt{font-size:9.4vw;line-height:1.13}
+ #v3 nav{padding:18px 16px}#v3 nav a:not(.m):not(.r){display:none}#v3 #mn{display:block;text-transform:uppercase;min-height:32px}#v3 nav .m{top:12px}#v3 nav .m img{height:42px}
+ #v3 .sl:first-child img{transform:scale(1.3);transform-origin:50% 100%}
+ #v3 h2{white-space:normal;line-height:.88;padding:0 0 .15em 12px}#v3 h2 span{display:block}#v3 h2 span+span::before{content:none}
+ .sw{top:auto;bottom:0;right:0;transform:none;grid-auto-flow:column}.sw button{width:44px;height:44px}.dots{bottom:22px}
+}
+</style>
+</head>
+<body>
+<section class="v" id="v1"><div class="top"><a href="#"><img src="img/logo-word.png" alt="Бентеги"></a><button type="button" aria-label="Меню"><i></i><i></i><i></i></button></div><div class="lang"><u>Ua</u><a href="#">En</a></div><div class="tr"></div><div class="dots"></div></section>
+<section class="v" id="v3" hidden><nav><a href="#">Вистави</a><a href="#">Новини</a><a href="#">Люди</a><a href="#">Підтримати</a><button type="button" id="mn">Меню</button><a class="m" href="#"><img src="img/znak.png" alt="Бентеги"></a><a class="r" href="#">Прийти</a></nav><div class="tr"></div></section>
+<div class="sw" role="group" aria-label="Який екран показати"><button type="button" data-v="1">1</button><button type="button" data-v="3">3</button></div>
+<script>
+{
+const A=[['a1','Під уніформою','Один вечір, два шоу','1 година 40 хвилин','Актор на сцені з піднятим кулаком, перед ним повна зала','60% 50%','y'],['a2','Між світом і душею','Антон Старостін','Монодрама','Актор сидить сам на порожній сцені','60% 50%'],['a3','Промова 2.0','Справжній бар, троє жінок','45 хвилин','Акторка в колі світла за барною стійкою','44% 50%'],['a4','Кінець зміни','Проєкт «Межа»','14 виконавців','Танцівниця стоїть у світлі','40% 50%','z']];
+const B=[['b1',['Кінець','зміни'],'Учасниці вистави стоять у морі й дивляться вгору','48% 50%'],['b2',['Промова','2.0'],'Глядачка в хокейному светрі дивиться на сцену','80% 50%'],['b3',['Під','уніформою'],'Троє акторів сперечаються на сцені','44% 0'],['b4',['Між світом','і душею'],'Актор тримається за дошку','42% 50%']];
+const q=(s,r=document)=>r.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches,ph=matchMedia('(max-width:700px)');
+q('#v1 .tr').innerHTML=A.map(a=>`<div class="sl ${a[6]||''}"><img src="img/${a[0]}.jpg" alt="${a[4]}" style="object-position:${a[5]}"><div class="txt"><p>${a[1]}</p><em>${a[2]}</em><p>${a[3]}</p></div></div>`).join('');
+q('#v1 .dots').innerHTML=A.map((a,i)=>`<button type="button" aria-label="${a[1]}"><i></i></button>`).join('');
+q('#v3 .tr').innerHTML=B.map(b=>`<div class="sl"><img src="img/${b[0]}.jpg" alt="${b[2]}" style="object-position:${b[3]}"><h2>${b[1].map(s=>`<span>${s}</span>`).join('')}</h2></div>`).join('');
+const fit=()=>document.querySelectorAll('#v3 h2').forEach(h=>{h.style.fontSize='100px';h.style.width='max-content';const p=parseFloat(getComputedStyle(h).paddingLeft),w=h.getBoundingClientRect().width-p;let f=100*(innerWidth-p*2)/w;if(!ph.matches)f=Math.min(f,innerHeight*.5);h.style.fontSize=f+'px'});
+let cur=1,t=null;
+const tr=()=>q(`#v${cur} .tr`),idx=e=>Math.round(e.scrollLeft/e.clientWidth);
+const dots=()=>document.querySelectorAll('.dots button').forEach((b,i)=>b.setAttribute('aria-current',i===idx(q('#v1 .tr'))));
+const to=i=>{const e=tr();e.scrollTo({left:i*e.clientWidth,behavior:still?'auto':'smooth'})};
+const run=()=>{clearInterval(t);if(!still)t=setInterval(()=>{const e=tr();to((idx(e)+1)%e.children.length)},5500)};
+document.querySelectorAll('.tr').forEach(e=>{e.addEventListener('scroll',dots,{passive:true});['pointerdown','wheel','touchstart'].forEach(x=>e.addEventListener(x,()=>clearInterval(t),{passive:true}))});
+document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>{clearInterval(t);to(i)});
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){clearInterval(t);to(Math.max(0,idx(tr())+d))}});
+document.addEventListener('click',e=>e.target.closest('a')&&e.preventDefault());
+const view=v=>{cur=v;[1,3].forEach(i=>q('#v'+i).hidden=i!==v);document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));fit();dots();run()};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(+b.dataset.v));
+addEventListener('resize',fit);document.fonts.ready.then(fit);view(location.hash==='#3'?3:1);
+}
+</script>
+</body>
+</html>
