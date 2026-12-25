@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бентеги: десять світів</title>
+<meta name="claude:search" content="Десять дуже різних перших екранів сайту театру для швидкого вибору: біла кімната, кобальт, світіння, антидизайн, помаранчевий, маркер, дві фарби, зелений з бузковим, мозаїка кадрів, тремтливі літери. Під кожним кнопки «Моє» і «Ні», внизу підсумок, який можна скопіювати.">
+<style>
+@font-face{font-family:Sh;src:url(fonts/sh-cyrillic.woff2);font-weight:300 800;unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Sh;src:url(fonts/sh-latin.woff2);font-weight:300 800;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:De;src:url(fonts/de-cyrillic.woff2);unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:De;src:url(fonts/de-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Un;src:url(fonts/un-cyrillic.woff2);font-weight:200 900;unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Un;src:url(fonts/un-latin.woff2);font-weight:200 900;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Ge;src:url(fonts/ge-cyrillic.woff2);font-weight:100 900;unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Ge;src:url(fonts/ge-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Wi;src:url(fonts/wi-cyrillic.woff2);font-weight:400 800;unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Wi;src:url(fonts/wi-latin.woff2);font-weight:400 800;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Co;src:url(fonts/co-cyrillic.woff2);font-weight:100 900;unicode-range:U+0301,U+0400-04FF,U+2116}
+@font-face{font-family:Co;src:url(fonts/co-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#8b8b8b;color:#111;font:500 17px/1.4 Ge,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:19px;font-weight:600;margin:0;padding:20px;color:#111}
+.w{position:relative;width:100%;height:min(100svh,62.5vw);container-type:size;overflow:hidden;--u:1cqw}
+.w *{margin:0}.w p,.w h2{position:absolute;font-weight:inherit}.w img{position:absolute;display:block}
+.logo{width:calc(4.2*var(--u));top:calc(2.4*var(--u));left:calc(2.6*var(--u));z-index:3}
+.nav{top:calc(2.9*var(--u));right:calc(2.6*var(--u));font-size:max(14px,calc(1.25*var(--u)));z-index:3;word-spacing:.7em}
+.pick{display:flex;gap:10px;align-items:center;padding:14px 20px 54px;font-weight:600}
+.pick span{flex:1}
+.pick button,#out button{font:inherit;min-height:48px;padding:0 24px;border:0;background:#fff;color:#111;cursor:pointer}
+.pick button[aria-pressed=true]{background:#111;color:#fff}
+:focus-visible{outline:3px solid #111;outline-offset:3px}
+#out{padding:30px 20px 80px;display:grid;gap:16px;justify-items:start;font-size:22px}
+#out button{background:#111;color:#fff;font-size:18px}
+
+.a{background:#fff;font-family:Ge}
+.a .ph{width:58cqw;height:74cqh;right:0;bottom:0;object-fit:cover;object-position:58% 60%}
+.a h2{left:calc(2.6*var(--u));bottom:calc(2.4*var(--u));font-size:calc(4.6*var(--u));line-height:1;letter-spacing:-.05em;font-weight:500}
+.a .d{left:calc(2.6*var(--u));top:26cqh;width:24cqw;font-size:max(14px,calc(1.35*var(--u)));line-height:1.35}
+
+.b{background:#1433ff;color:#fff;font-family:Un}
+.b .ph{height:112cqh;left:50%;top:-3cqh;transform:translateX(-46%);mix-blend-mode:multiply}
+.b h2{font-size:calc(11.6*var(--u));line-height:.95;letter-spacing:-.06em;font-weight:600;left:calc(2*var(--u));right:calc(2*var(--u));bottom:calc(2*var(--u))}
+.b h2 span{display:block}.b h2 span:last-child{text-align:right}
+
+.c{background:#5a2500;color:#fff;font-family:Co}
+.c .bg{inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(calc(4*var(--u))) saturate(1.5) brightness(1.15)}
+.c .ph{width:calc(44*var(--u));aspect-ratio:3/2;object-fit:cover;left:50%;top:17cqh;transform:translateX(-50%)}
+.c h2{left:0;right:0;text-align:center;top:calc(17cqh + 32*var(--u));font-size:calc(3.2*var(--u));font-weight:400;letter-spacing:-.02em;line-height:1.2}
+
+.d4{background:#fff;color:#000;font-family:Arial,'Liberation Sans',sans-serif;text-align:center}
+.d4 h2{left:0;right:0;top:9cqh;font-weight:700;font-size:calc(9*var(--u));line-height:.9;letter-spacing:-.05em;transform:scaleY(1.45);transform-origin:top}
+.d4 .ph{width:calc(27*var(--u));left:50%;transform:translateX(-50%);top:52cqh}
+.d4 .l,.d4 .m{top:52cqh;font-size:max(14px,calc(1.7*var(--u)));line-height:1.3;width:calc(28*var(--u))}
+.d4 .l{left:3cqw;text-align:left}.d4 .m{right:3cqw;text-align:right;color:#00f;text-decoration:underline}
+
+.e{background:#ff5b14;color:#140500;font-family:De}
+.e .ph{width:100%;height:78cqh;bottom:0;left:0;object-fit:cover;object-position:50% 0;mix-blend-mode:multiply}
+.e h2{left:calc(2.6*var(--u));top:calc(8.4*var(--u));font-size:calc(6.4*var(--u));line-height:1;letter-spacing:-.05em}
+.e .nav{font-family:Wi;font-weight:700}
+
+.f{background:#222;color:#ffe84a;font-family:Sh;font-weight:600}
+.f .ph{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.f h2{right:calc(7*var(--u));top:19cqh;width:auto;white-space:nowrap;hyphens:none;font-size:calc(5*var(--u));line-height:1.02;transform:rotate(-4deg);font-weight:700}
+
+.f .logo{filter:invert(1)}.f .nav{background:#222;padding:.35em .7em;top:calc(2.2*var(--u))}
+.f .n{left:calc(3*var(--u));bottom:calc(3*var(--u));font-size:calc(2.6*var(--u));line-height:1.15;transform:rotate(2deg)}
+.f svg{position:absolute;right:calc(37*var(--u));top:29cqh;width:calc(11*var(--u));transform:rotate(8deg)}
+
+.g{background:#fff;color:#0a2bd6;font-family:Co}
+.g .ph{width:100%;height:76cqh;top:0;left:0;object-fit:cover;object-position:50% 45%}
+.g h2{left:calc(2.2*var(--u));bottom:calc(1.6*var(--u));font-size:calc(9.6*var(--u));line-height:.9;letter-spacing:-.055em;font-weight:800;mix-blend-mode:multiply}
+.g .d{right:calc(2.6*var(--u));bottom:calc(2.6*var(--u));color:#d14900;text-align:right;font-weight:700;font-size:max(14px,calc(1.5*var(--u)))}
+
+.h{background:#0c3429;color:#d2bcff;font-family:Wi}
+.h .ph{height:78cqh;left:50%;transform:translateX(-50%);bottom:0;aspect-ratio:3/4;object-fit:cover}
+.h h2{left:0;right:0;top:46cqh;padding:0 calc(3*var(--u));font-size:calc(8.2*var(--u));letter-spacing:-.06em;line-height:1;font-weight:500;display:flex;justify-content:space-between}
+.h .d{right:calc(3*var(--u));bottom:calc(3*var(--u));font-size:max(14px,calc(1.4*var(--u)));text-align:right}
+
+.i{background:#111;color:#111;font-family:Ge}
+.i .ph{inset:0;width:100%;height:100%;object-fit:cover}
+.i .box{position:absolute;background:#fff;left:28.57%;top:40%;width:28.58%;height:20%;display:flex;align-items:center;gap:calc(1.6*var(--u));padding:0 calc(1.8*var(--u))}
+.i .box img{position:static;width:calc(6*var(--u))}
+.i .box p{position:static;font-size:calc(1.7*var(--u));line-height:1.2;letter-spacing:-.02em}
+
+.j{background:#dedbe8;color:#17131f;font-family:Un}
+.j .ph{width:calc(40*var(--u));aspect-ratio:4/5;object-fit:cover;object-position:78% 50%;right:calc(5*var(--u));top:50%;transform:translateY(-50%)}
+.j h2{left:calc(2.6*var(--u));top:26cqh;font-size:calc(10.6*var(--u));line-height:1;letter-spacing:-.06em;font-weight:500;filter:url(#tr);color:#f23a0c}
+.j .d{left:calc(2.8*var(--u));bottom:calc(3*var(--u));font-size:max(14px,calc(1.3*var(--u)));font-family:Wi}
+
+@media(max-width:700px){
+ .w{height:118vw;--u:1.95cqw}
+ .logo{width:44px;top:16px;left:16px}.nav{top:26px;right:16px;font-size:15px;word-spacing:0}
+ .a .ph{width:84cqw;height:51cqh}.a .d{width:60cqw;top:17cqh}.a h2{bottom:auto;top:28cqh}
+ .b .ph{height:100cqh}.b h2{font-size:12.4cqw;letter-spacing:-.07em}
+ .c .ph{width:80cqw;top:22cqh}.c h2{top:72cqh;font-size:26px}
+ .d4 h2{font-size:15cqw;top:14cqh}.d4 .ph{width:62cqw;top:54cqh}.d4 .l{top:auto;bottom:10px;width:46cqw}.d4 .m{top:auto;bottom:10px;width:40cqw}
+ .e h2{top:84px;font-size:13cqw}.e .ph{height:52cqh}
+ .f h2{font-size:11cqw;top:auto;bottom:24cqh;right:8cqw}.f .n{background:#222;padding:.2em .5em}.f .nav{top:18px}.f svg{display:none}.f .n{font-size:20px}
+ .g .ph{height:68cqh}.g h2{font-size:14.5cqw;bottom:46px}.g .d{bottom:14px;right:auto;left:16px}
+ .h .ph{height:72cqh}.h h2{flex-direction:column;top:52cqh;font-size:15cqw;padding:0 16px}.h h2 span:last-child{text-align:right}.h .d{display:none}
+ .i .box{left:25%;top:33.33%;width:50%;height:16.67%;gap:12px;padding:0 14px}.i .box img{width:46px}.i .box p{font-size:15px}
+ .j .ph{width:62cqw;right:0;top:auto;bottom:0;transform:none}.j h2{font-size:15.5cqw;top:17cqh;z-index:2}.j .d{width:30cqw}
+ .f .logo{filter:none}.pick button{padding:0 18px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tr" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="turbulence" baseFrequency=".009 .032" numOctaves="2" seed="4" result="n"><animate id="an" attributeName="seed" values="4;9;15;22" dur="1.6s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="34"/></filter></svg>
+<h1>Десять світів. Дивись секунду й тисни.</h1>
+<main id="m"></main>
+<div id="out"><p id="sum" style="margin:0">Ще нічого не обрано.</p><button type="button" id="cp">Скопіювати для Claude</button></div>
+<script>
+{
+const nav='<p class="nav">Вистави Щоденник Прийти</p>',Lw='<img class="logo" src="img/znak.png" alt="Бентеги">',Lb='<img class="logo" src="img/znakb.png" alt="Бентеги">';
+const W=[
+['Біла кімната','a',Lb+nav+'<img class="ph" src="img/sky.jpg" alt="Перформерка з ракеткою під небом"><p class="d">Перформанс-прогулянка вздовж прихованої річки</p><h2>Гра на<br>Вершинці</h2>'],
+['Кобальт','b','<img class="ph" src="img/move.jpg" alt="Актор танцює">'+Lw+nav+'<h2><span>Під</span><span>уніформою</span></h2>'],
+['Світіння','c','<img class="bg" src="img/glass.jpg" alt=""><img class="ph" src="img/speech.jpg" alt="Акторка в барі">'+Lw+nav+'<h2>Промова 2.0</h2>'],
+['Антидизайн','d4','<h2>Під уніформою</h2><img class="ph" src="img/face.jpg" alt="Обличчя актора"><p class="l">Театр Бентеги, Київ<br>Близько 1 год 40 хв<br>18+</p><p class="m">Покличте мене</p>'],
+['Помаранчевий','e','<img class="ph" src="img/four.jpg" alt="Четверо акторів">'+Lb+nav+'<h2>Під<br>уніформою</h2>'],
+['Маркер','f','<img class="ph" src="img/laugh.jpg" alt="Актор сміється на репетиції">'+Lw+nav+'<h2>репетируємо</h2><svg viewBox="0 0 130 70" fill="none" stroke="#ffe84a" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M124 12C90 4 44 14 12 50M12 50l4-24M12 50l25-4"/></svg><p class="n">«Під уніформою»,<br>щоденник</p>'],
+['Дві фарби','g','<img class="ph" src="img/riso.jpg" alt="Учасниці «Кінця зміни» в морі"><h2>кінець зміни</h2><p class="d">Театр Бентеги, Київ</p>'],
+['Зелене й бузкове','h','<img class="ph" src="img/eye.jpg" alt="Актор дивиться на вас">'+Lw+nav+'<h2><span>Під уні</span><span>формою</span></h2><p class="d">Тур 2027</p>'],
+['Усе одразу','i','<picture><source media="(max-width:700px)" srcset="img/gridp.jpg"><img class="ph" src="img/grid.jpg" alt="Десятки кадрів із вистав і репетицій"></picture><div class="box"><img src="img/znakb.png" alt=""><p>Бентеги, незалежний театр із Києва</p></div>'],
+['Тремтіння','j',Lb+nav+'<img class="ph" src="img/hands.jpg" alt="Дві танцівниці тримаються за руки"><h2>кінець<br>зміни</h2><p class="d">Фізичний і танцювальний театр</p>']];
+let P={};try{P=JSON.parse(localStorage.svity||'{}')}catch(e){}
+const m=document.getElementById('m');
+m.innerHTML=W.map(([n,c,h],i)=>`<section class="w ${c}" aria-label="${i+1}. ${n}">${h}</section><div class="pick"><span>${i+1}. ${n}</span><button type="button" data-i="${i}" data-v="1">Моє</button><button type="button" data-i="${i}" data-v="0">Ні</button></div>`).join('');
+const list=v=>W.map((w,i)=>P[i]===v?`${i+1} ${w[0]}`:'').filter(Boolean).join(', ');
+const txt=()=>`Моє: ${list('1')||'немає'}. Ні: ${list('0')||'немає'}.`;
+const paint=()=>{document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',P[b.dataset.i]===b.dataset.v));document.getElementById('sum').textContent=Object.keys(P).length?txt():'Ще нічого не обрано.'};
+m.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const{i,v}=b.dataset;P[i]===v?delete P[i]:P[i]=v;try{localStorage.svity=JSON.stringify(P)}catch(e){}paint()});
+document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(txt());e.target.textContent='Скопійовано'}catch(x){e.target.textContent='Виділіть текст вище й скопіюйте'}};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('an').remove();
+paint();
+}
+</script>
+</body>
+</html>
