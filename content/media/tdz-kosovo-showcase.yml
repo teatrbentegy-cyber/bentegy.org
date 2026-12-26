@@ -10,3 +10,5 @@ lead_en: Lina Wölfel’s report from the showcase on recognition, memory and th
 url: https://tdz.de/artikel/kosovo-theatre-showcase-prizren
 production: under-the-uniform
 featured: true
+# фото в стрічці новин (сама сторінка бере cover)
+thumb: /uploads/utu-prizren-06.jpg

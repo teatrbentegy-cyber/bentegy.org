@@ -1,55 +1,26 @@
-# Слайди на головній: лише кадри, яких немає на сторінках вистав (обкладинки й галереї). Фото «Коней за вікном» — до кінця 2026.
+# Перший екран головної: чотири вистави. Назва й підпис беруться зі сторінки вистави (production).
+# image: горизонтальне фото; image_tel: окреме вертикальне для телефона (необов'язково); pos / pos_tel: яку частину кадру тримати.
 hero:
-  - image: /uploads/utu-promo-hero.jpg
-    caption_uk: Під уніформою
-    caption_en: Under the Uniform
-    link: /vystavy/under-the-uniform/
-    pos: 50% 30%
-  - image: /uploads/msid-show-1.jpg
-    caption_uk: Між світом і душею
-    caption_en: Between the World and the Soul
-    link: /vystavy/mizh-svitom-i-dusheyu/
-    pos: 45% 50%
-  - image: /uploads/kinets-zminy-2026-03.jpg
-    caption_uk: Кінець зміни
-    caption_en: End of Shift
-    link: /vystavy/kinets-zminy/
+  - production: mizh-svitom-i-dusheyu
+    image: /uploads/h-msid.jpg
+    pos: 50% 50%
+    pos_tel: 72% 50%
+  - production: promova
+    image: /uploads/h-promova.jpg
     pos: 50% 40%
-  - image: /uploads/promova-2026-13.jpg
-    caption_uk: Промова 2.0
-    caption_en: The Speech 2.0
-    link: /vystavy/promova/
-    pos: 45% 40%
-  - image: /uploads/koni-10.jpg
-    caption_uk: Коні за вікном
-    caption_en: Horses Outside the Window
-    link: /vystavy/koni-za-viknom/
-    pos: 50% 35%
-  - image: /uploads/inferior-play-wip-2.jpg
-    caption_uk: The Inferior Play
-    caption_en: The Inferior Play
-    link: /vystavy/the-inferior-play/
-    pos: 55% 50%
-  - image: /uploads/kinets-zminy-hands.jpg
-    caption_uk: Кінець зміни
-    caption_en: End of Shift
-    link: /vystavy/kinets-zminy/
-    pos: 45% 50%
-  - image: /uploads/msid-show-2.jpg
-    caption_uk: Між світом і душею
-    caption_en: Between the World and the Soul
-    link: /vystavy/mizh-svitom-i-dusheyu/
-    pos: 72% 50%
-  - image: /uploads/promova-2026-09.jpg
-    caption_uk: Промова 2.0
-    caption_en: The Speech 2.0
-    link: /vystavy/promova/
-    pos: 50% 45%
-  - image: /uploads/koni-07.jpg
-    caption_uk: Коні за вікном
-    caption_en: Horses Outside the Window
-    link: /vystavy/koni-za-viknom/
-    pos: 58% 40%
+    pos_tel: 38% 50%
+    zoom: right
+  - production: kinets-zminy
+    image: /uploads/h-kinets.jpg
+    image_tel: /uploads/h-kinets-tel.jpg
+    pos: 50% 50%
+    pos_tel: 74% 50%
+    zoom: down
+  - production: under-the-uniform
+    image: /uploads/h-uniforma.jpg
+    image_tel: /uploads/h-uniforma-tel.jpg
+    pos: 50% 34%
+    pos_tel: 50% 100%
 tagline_uk: Незалежна театральна компанія. Київ
 tagline_en: An independent theatre company in Kyiv
 contacts:

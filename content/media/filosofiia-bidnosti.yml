@@ -221,3 +221,5 @@ body_en: |
 
   Next time, I want to hear at this table not a list of what we lack, but a list of what we have already done for each other.
 draft: false
+# фото в стрічці новин (сама сторінка бере cover)
+thumb: /uploads/naoslip-p04.jpg

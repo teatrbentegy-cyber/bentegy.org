@@ -103,3 +103,5 @@ photos:
 city_uk: Київ
 city_en: Kyiv
 draft: false
+# фото в стрічці новин (сама сторінка бере cover)
+thumb: /uploads/naoslip-9.jpg

@@ -391,9 +391,12 @@ collections:
             label: Слайди на головній
             widget: list
             fields:
-              - { name: image, label: Фото (горизонтальне, найкраще 2400 px і більше), widget: image }
-              - { name: caption_uk, label: Підпис (UA), widget: string }
-              - { name: caption_en, label: Підпис (EN), widget: string }
+              - { name: production, label: "Вистава (адреса, напр. promova)", widget: string }
+              - { name: image, label: "Фото (горизонтальне, від 2400 px, темний верх під назву)", widget: image }
+              - { name: image_tel, label: "Фото для телефона (вертикальне)", widget: image, required: false }
+              - { name: pos, label: "Яку частину кадру тримати, напр. 50% 40%", widget: string, required: false }
+              - { name: pos_tel, label: "Те саме для телефона", widget: string, required: false }
+              - { name: zoom, label: "Наблизити (right або down)", widget: string, required: false }
           - { name: tagline_uk, label: Гасло під лого (UA), widget: text }
           - { name: tagline_en, label: Гасло під лого (EN), widget: text }
           - { name: media_enabled, label: Показувати розділ «Медіа», widget: boolean, default: false, required: false }
