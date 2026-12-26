@@ -621,17 +621,6 @@ code{font-family:inherit;font-size:inherit}
 .clip video{display:block;width:100%;height:auto;background:#111}
 .clip figcaption{font-size:15px;line-height:1.45;color:var(--mu);margin-top:8px}
 @media (max-width:560px){.clips,.clips.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.clips.n3 .clip:last-child{display:none}}
-.abo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:32px}
-.abl{border-top:1.5px solid var(--hr);padding-top:20px}
-.abl .k,.abf .k{font:450 16px/1.4 var(--f);color:var(--mu)}
-.abl .amt{font:680 clamp(30.6px,3.168vw,49.28px)/1 var(--f);letter-spacing:-.045em;margin:12px 0 14px}
-.abl .amt small{display:block;font:500 16px/1.3 var(--f);letter-spacing:0;color:var(--mu);margin-top:8px}
-.abl p:last-child{font-size:15px;line-height:1.5;color:#cfcfcf}
-.abf{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);margin-top:40px;border-top:1.5px solid var(--hr);padding-top:28px;align-items:start}
-.abf ul{list-style:none;margin-top:14px}
-.abf li{font-size:17px;line-height:1.45;color:#e6e6e6;padding:10px 0;border-bottom:1.5px solid var(--hr)}
-.abf .n{font-size:15px;color:var(--mu);margin-top:18px;max-width:46ch}
-@media (max-width:860px){.abo{grid-template-columns:1fr}.abf{grid-template-columns:1fr}}
 
 /* ---------------- newsletter (Brevo double opt-in), in the footer ---------------- */
 
@@ -680,9 +669,6 @@ code{font-family:inherit;font-size:inherit}
 .amts.wide{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;margin-top:28px}
 .amts.wide b{display:block;font:680 clamp(23.4px,2.112vw,33.44px)/1 var(--f);letter-spacing:-.03em;margin-bottom:10px}
 .amts.wide span{font-size:15px;line-height:1.45;color:#bdbdbd;display:block}
-.abod summary{cursor:pointer;font:680 clamp(18px,1.76vw,24.64px)/1.2 var(--f);letter-spacing:-.01em;border-top:1.5px solid var(--hr);padding-top:18px;list-style:none}
-.abod summary::-webkit-details-marker{display:none}
-.abod[open] summary{margin-bottom:6px}
 .give .tix.big{width:100%;max-width:560px}
 @media (max-width:760px){
 .sp .ph{padding-top:24px;padding-bottom:0}
