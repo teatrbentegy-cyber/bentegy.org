@@ -13,7 +13,7 @@
   if (hd) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
 
   // світло вистав: тло сторінки бере колір розділу, який зараз на екрані
-  var lights = [].slice.call(document.querySelectorAll('main > [data-light]')), base = getComputedStyle(document.body).getPropertyValue('--k').trim(), heroLight = base, cur = '';
+  var lights = [].slice.call(document.querySelectorAll('main > [data-light], .slab[data-light], .prow[data-light]')), base = getComputedStyle(document.body).getPropertyValue('--k').trim(), heroLight = base, cur = '';
   var light = function () {
     var c = heroLight, h = window.innerHeight * 0.38;
     if (!lights.length) return;
@@ -55,7 +55,7 @@
   var stg = [].slice.call(document.querySelectorAll('.stg'));
   if (stg.length) {
     var R = null, act = null, plan = [], pi = 0, t0 = 0, times = 0, lastHtml = '', run = !reduce, woke = false, mode = '', stopB = document.querySelector('.mstop');
-    var KEY = { sidaie: 18, vkazuie: 2, kvytok: 2, klaniaietsia: 4, vitaietsia: 2 };
+    var KEY = { sidaie: 18, vkazuie: 2, kvytok: 2, klaniaietsia: 4, vitaietsia: 2, kvitka: 3, strybaie: 4, 'ne-znaie': 2, sumuie: 1 };
     var root = ('up' in document.documentElement.dataset ? document.documentElement.dataset.up : '/') + 'brand/personazh/ruh.json';
     var put = function (el, html) { if (html === lastHtml && el === act) return; el.firstElementChild.innerHTML = html; lastHtml = html; };
     var seq = function (n, o) { o = o || {}; var f = R[n].map(function (x) { return [x[0], o.fast ? Math.max(1, Math.min(x[1], 3)) : x[1]]; }); return { f: o.back ? f.reverse() : f, times: o.times || 1, loop: !!o.loop }; };
