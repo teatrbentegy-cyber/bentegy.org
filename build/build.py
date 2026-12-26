@@ -771,10 +771,10 @@ def _hex(L_, C, H):
 def light_of(tone):
     """Світло сторінки з кольору вистави: (темне тло, світла пляма). Яскравість усюди однакова, міняється лише колір."""
     _, c, h = _oklch(tone or THEATRE)
-    return _hex(.15, min(c, .12) * .36, h), _hex(.345, min(c, .105), h)
+    return _hex(.125, min(c, .12) * .12, h), _hex(.40 if c > .05 else .34, min(c, .115), h)  # біле світло театру тихіше за світло вистав
 
 
-THEATRE = WARM = "#8a4413"  # колір самого театру: тепла темрява першого екрана; кольором світять вистави
+THEATRE = WARM = "#6a5c50"  # світло самого театру: тепле, майже біле, як прожектор; кольором світять лише вистави
 
 
 def lt(tone):
@@ -1283,7 +1283,7 @@ def page_home(lang):
 {tour_band(lang, '«Під уніформою» збирається в&nbsp;тур' if uk else 'Under the Uniform is ready to tour')}
 <section class="who2" {lt(THEATRE)}><p class="big">{e(L(ABOUT, 'lead', lang).split('. ')[0])}.</p><a class="ln" href="{url('about', lang)}">{'Хто ми' if uk else 'Who we are'}</a><div class="walk">{stage('ide')}</div></section>
 <section class="own two"><div class="bhd"><h2>{'Ми продюсуємо' if uk else 'We produce'}</h2></div>{theirs}<div class="prow">{prod_rows(prod, lang)}</div></section>
-<section class="blk" id="new" {lt("#1d5f96")}><div class="bhd"><h2>{'Що нового' if uk else 'What’s new'}</h2><a class="ln" href="{url('media', lang)}">{'Усі новини' if uk else 'All news'}</a></div><div class="news2">{lead}<ul>{items}</ul></div>{pq_h}</section>
+<section class="blk" id="new" {lt(THEATRE)}><div class="bhd"><h2>{'Що нового' if uk else 'What’s new'}</h2><a class="ln" href="{url('media', lang)}">{'Усі новини' if uk else 'All news'}</a></div><div class="news2">{lead}<ul>{items}</ul></div>{pq_h}</section>
 <section class="blk pavlo" {lt(WARM)}><div class="f">{img(PRODUCER.get('photo'), L(PRODUCER, 'name', lang), '(max-width:760px) 100vw, 42vw')}</div><div><h2>{'Павло пише' if uk else 'Pavlo writes'}</h2><p class="mu"><a href="{url('producer', lang)}">{L(PRODUCER, 'name', lang)}</a>, {'засновник і продюсер театру.' if uk else 'founder and producer.'}</p><div class="tlist2">{pk_rows}</div>{stage("chytaie", "spv")}</div></section>
 {mstop(lang)}
 """

@@ -232,3 +232,20 @@ time{color:var(--mu);font-size:16px;display:block}time .fr{color:var(--w);font-w
 :root{--mu:#ffffffbf;--hr:#ffffff3d}
 @media(max-width:760px){.tim{margin-left:calc(var(--m)*-1);margin-right:calc(var(--m)*-1);-webkit-mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000),linear-gradient(#0000,#000 32%,#000 66%,#0000);mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000),linear-gradient(#0000,#000 32%,#000 66%,#0000)}.pavlo .f{-webkit-mask-image:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000),linear-gradient(#0000,#000 26%,#000 72%,#0000);mask-image:linear-gradient(90deg,#0000,#000 24%,#000 76%,#0000),linear-gradient(#0000,#000 26%,#000 72%,#0000)}}
 @media(max-width:760px){.slab.ch .spt{margin-left:-2vw;width:54vw}}
+
+/* СВІТЛО 2: темна зала й один прожектор. Колір лише там, де вистава; фото в природному кольорі, з чіткими краями, тане тільки бік біля тексту */
+.svitlo{background:var(--k)}
+.svitlo i{width:104vmax;height:104vmax;margin:-52vmax 0 0 -52vmax;background:radial-gradient(closest-side,var(--g),color-mix(in oklab,var(--g) 66%,#0000) 26%,color-mix(in oklab,var(--g) 26%,#0000) 56%,color-mix(in oklab,var(--g) 7%,#0000) 80%,#0000)}
+.slab,.slab.r{margin-top:0}
+.slab .pf{-webkit-mask:linear-gradient(90deg,#000 66%,#0000);mask:linear-gradient(90deg,#000 66%,#0000)}
+.slab.r .pf{-webkit-mask:linear-gradient(270deg,#000 66%,#0000);mask:linear-gradient(270deg,#000 66%,#0000)}
+.tim,.pavlo .f{background:none;-webkit-mask:none!important;mask:none!important}.tim{margin-top:clamp(20px,2.4vw,44px)}
+.tim img,.pavlo .f img{mix-blend-mode:normal;filter:none}
+.news2 .lead .f{-webkit-mask:none;mask:none}
+.own.two{padding-top:clamp(30px,3vw,56px)}.join.end{margin-top:clamp(40px,4vw,80px)}
+@media(min-width:761px){.hero2{--hl:59vw}.hero2:not(.one) .hst0{left:calc(var(--hl) - var(--mw)*.207)}.hero2:not(.one) .bm{left:var(--hl)}}
+@media(max-width:760px){.slab .pf,.slab.r .pf{-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}.slab.ch .pf{-webkit-mask:linear-gradient(90deg,#0000,#000 40%);mask:linear-gradient(90deg,#0000,#000 40%)}.svitlo i{width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax}}
+.nlr .tix{border:1.5px solid #fff}.nlr .tix:hover{background:#fff;color:#08080a}
+.who2 .walk{margin-top:0;height:clamp(160px,19vw,300px)}@media(max-width:760px){.who2 .walk{height:44vw}}
+/* на вкладках вистав перший екран тримає саме фото; персонаж стоїть у прожекторі на вкладці «Театр» */
+.hero2:not(.one) .hst0,.hero2:not(.one) .bm{transition:opacity .4s}.hero2:not(.one):has(.hs:not(:first-child).on) .hst0,.hero2:not(.one):has(.hs:not(:first-child).on) .bm.on{opacity:0}.hero2.live:has(.hs:not(:first-child).on)~.mstop{display:none}
