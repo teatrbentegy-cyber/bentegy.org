@@ -1018,9 +1018,9 @@ def big_mark():
 MARK_IN = re.sub(r"^.*?<svg[^>]*>|</svg>\s*$", "", MARK, flags=re.S)
 
 
-def stage(act, cls=""):
+def stage(act, cls="", side="r"):
     """Місце, де може з'явитися персонаж. На екрані він завжди один; рухом керує site.js, малюнки в /brand/personazh/ruh.json."""
-    return f'<div class="stg {cls}" data-a="{act}" aria-hidden="true"><svg viewBox="-160 -60 960 890">{MARK_IN if act == "kinets" else ""}</svg></div>'
+    return f'<div class="stg {cls}" data-a="{act}" data-side="{side}" aria-hidden="true"><svg viewBox="-160 -60 960 890">{MARK_IN if act == "kinets" else ""}</svg></div>'
 
 
 def mstop(lang):
@@ -1040,7 +1040,7 @@ def ticket_band(lang):
     uk = lang == "uk"
     p = BY_SLUG.get(ev.get("production"), {})
     when = f'{ev["date"].day}\u00a0{MONTHS[lang][ev["date"].month - 1]}' + (f', {ev["time"]}' if ev.get("time") else "")
-    return f"""<section class="blk tkb">{stage("kvytok", "stk")}<div><h2>{e(L(p, "title", lang) or L(ev, "title", lang))}</h2><p>{e(when)}<br>{e(L(ev, "venue", lang))}, {e(L(ev, "city", lang))}</p><a class="tix big" href="{e(ev["ticket_url"])}" target="_blank" rel="noopener" data-provider="{provider(ev["ticket_url"])}" data-show="{e(ev.get("production") or "")}">{"Купити квиток" if uk else "Buy a ticket"}</a></div></section>"""
+    return f"""<section class="blk tkb">{stage("kvytok", "stk", "l")}<div><h2>{e(L(p, "title", lang) or L(ev, "title", lang))}</h2><p>{e(when)}<br>{e(L(ev, "venue", lang))}, {e(L(ev, "city", lang))}</p><a class="tix big" href="{e(ev["ticket_url"])}" target="_blank" rel="noopener" data-provider="{provider(ev["ticket_url"])}" data-show="{e(ev.get("production") or "")}">{"Купити квиток" if uk else "Buy a ticket"}</a></div></section>"""
 
 
 def hero_slide(h, lang, eager=False):
@@ -1051,7 +1051,7 @@ def hero_slide(h, lang, eager=False):
         stem, made, _ = IMG_DONE[tel]
         src = f'<source media="(max-width:760px)" type="image/webp" srcset="{", ".join(f"/img/{stem}-{k}.webp {z[0]}w" for k, z in made)}" sizes="80vw">'
     pic = img(h["image"], L(p, "title", lang), "(max-width:760px) 90vw, 66vw", eager=eager).replace("<picture>", "<picture>" + src)
-    return f'<div class="hs{" on" if eager else ""}" data-tone="{e(p.get("tone") or "")}" data-act="{e(h.get("act") or "")}" style="--p:{e(h.get("pos") or "50% 50%")};--pt:{e(h.get("pos_tel") or h.get("pos") or "50% 50%")}">{pic}</div>'
+    return f'<div class="hs{" on" if eager else ""}" data-tone="{e(p.get("tone") or "")}" data-dark="{e(p.get("light") or "")}" data-act="{e(h.get("act") or "")}" style="--p:{e(h.get("pos") or "50% 50%")};--pt:{e(h.get("pos_tel") or h.get("pos") or "50% 50%")}">{pic}</div>'
 
 
 def hero_status(h, lang):
@@ -1198,7 +1198,8 @@ def page_home(lang):
     slides = "".join(hero_slide(h, lang, False) for h in hero)
     th = SETTINGS.get("theatre") or {}
     th["act"] = "vitaietsia"
-    slides = hero_slide(th, lang, True) + slides
+    alt = "".join(f'<div class="q{n}">{img(f, "", "100vw")}</div>' for n, f in ((1, "/uploads/promova-2026-01.jpg"), (3, "/uploads/utu-premiera-03.jpg")))
+    slides = hero_slide(th, lang, True).replace("</div>", alt + "</div>", 1) + slides
     ev0 = EVENTS[0] if EVENTS else None
     th_st = (f'{"Найближчий показ" if uk else "Next performance"}: {ev0["date"].day}\u00a0{MONTHS[lang][ev0["date"].month - 1]}, {L(BY_SLUG.get(ev0.get("production")) or ev0, "title", lang)}' if ev0 else "")
     texts = f"""<div class="ht st on"><h1>{e(L(th, "title", lang))}</h1><div class="hr"><p class="hk">{e(L(th, "text", lang))}</p><p class="hst">{e(th_st)}</p><a class="btn" href="{url('afisha', lang) if ev0 else '#shows'}">{("Квитки" if ev0 else "Наші вистави") if uk else ("Tickets" if ev0 else "Our productions")}</a></div></div>"""
@@ -1229,7 +1230,7 @@ def page_home(lang):
             continue
         ch = bool(x.get("act")) and p["slug"] not in NO_CH
         pic = img(x["image"], "", "(max-width:760px) 130vw, 66vw")
-        slabs[p["slug"]] = f"""<article class="slab{' r' if x.get('side') == 'right' else ''}{' ch' if ch else ''}"{' data-bez' if p['slug'] in NO_CH else ''} data-light="{e(p.get('light') or '')}" style="--t:{e(p.get('tone') or '#730302')}"><a class="pf" href="{show_url(p['slug'], lang)}" tabindex="-1" aria-hidden="true" style="--p:{e(x.get('pos') or '50% 50%')};--pt:{e(x.get('pos_tel') or x.get('pos') or '50% 50%')}">{pic}</a>{stage(x['act'], 'spt') if ch else ''}<div class="sx"><h3><a href="{show_url(p['slug'], lang)}">{e(glue(L(p, 'title', lang)))}</a></h3><p>{e(L(p, 'summary', lang))}</p><p class="g">{e(L(p, 'genre', lang))}</p><a class="ln" href="{show_url(p['slug'], lang)}">{'Про виставу' if uk else 'About the show'}</a></div></article>"""
+        slabs[p["slug"]] = f"""<article class="slab{' r' if x.get('side') == 'right' else ''}{' ch' if ch else ''}"{' data-bez' if p['slug'] in NO_CH else ''} data-light="{e(p.get('light') or '')}" style="--t:{e(p.get('tone') or '#730302')}"><a class="pf" href="{show_url(p['slug'], lang)}" tabindex="-1" aria-hidden="true" style="--p:{e(x.get('pos') or '50% 50%')};--pt:{e(x.get('pos_tel') or x.get('pos') or '50% 50%')}">{pic}</a>{stage(x['act'], 'spt', 'l' if x.get('side') == 'right' else 'r') if ch else ''}<div class="sx"><h3><a href="{show_url(p['slug'], lang)}">{e(glue(L(p, 'title', lang)))}</a></h3><p>{e(L(p, 'summary', lang))}</p><p class="g">{e(L(p, 'genre', lang))}</p><a class="ln" href="{show_url(p['slug'], lang)}">{'Про виставу' if uk else 'About the show'}</a></div></article>"""
     ours = "".join(v for k, v in slabs.items() if BY_SLUG[k].get("status") != "produced")
     theirs = "".join(v for k, v in slabs.items() if BY_SLUG[k].get("status") == "produced")
     pq = next((q for q in (BY_SLUG.get("under-the-uniform") or {}).get("quotes") or [] if q.get("author") == "Lina Wölfel"), None)
@@ -1240,7 +1241,7 @@ def page_home(lang):
     pk = by_author("pavlo-koval")
     pk_rows = "".join(f'<a href="{media_url(m["slug"], lang)}">{news_when(m, lang).split(", ")[0].replace("</time>", "") + "</time>"}<h3>{e(glue(L(m, "title", lang)))}</h3></a>' for m in pk[:4])
     body = f"""
-<section class="hero2" style="--t:#730302" aria-label="{t['shows'] if t.get('shows') else t['nav']['shows']}">{slides}<div class="bm on lg">{MARK}</div>{stage("hero", "hst0")}<div class="hts">{texts}</div><div class="hx" role="group" aria-label="{t['nav']['shows']}">{tabs}</div></section>
+<section class="hero2" data-s="0" style="--t:#730302" aria-label="{t['shows'] if t.get('shows') else t['nav']['shows']}">{slides}<div class="bm on lg">{MARK}</div>{stage("hero", "hst0")}<div class="hts">{texts}</div><div class="hx" role="group" aria-label="{t['nav']['shows']}">{tabs}</div></section>
 {now}
 {ticket_band(lang)}
 {dates}
