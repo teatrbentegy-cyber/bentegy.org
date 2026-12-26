@@ -1,55 +1,59 @@
-# Слайди на головній: лише кадри, яких немає на сторінках вистав (обкладинки й галереї). Фото «Коней за вікном» — до кінця 2026.
+# Перший екран головної: чотири вистави. Назва й підпис беруться зі сторінки вистави (production).
+# image: горизонтальне фото; image_tel: вертикальне для телефона; pos / pos_tel: яку частину кадру тримати.
+# status: один рядок про те, що з виставою зараз. Коли є дата показу, замість нього сайт сам напише дату.
+# Перший кадр (theatre) про сам театр. У вистав act: vkazuie означає, що персонаж показує на фото; без act стоїть нерухомий логотип
+# (так на «Під уніформою» і «Між світом і душею»).
+theatre:
+  image: /uploads/h-teatr.jpg
+  image_tel: /uploads/h-teatr-tel.jpg
+  pos: 50% 40%
+  pos_tel: 50% 30%
+  title_uk: Чесний, майже голий діалог
+  title_en: Honest, almost naked dialogue
+  text_uk: Ми незалежний театр у Києві. Граємо для глядача, якому не байдуже.
+  text_en: We are an independent theatre in Kyiv, playing for an audience that cares.
 hero:
-  - image: /uploads/utu-promo-hero.jpg
-    caption_uk: Під уніформою
-    caption_en: Under the Uniform
-    link: /vystavy/under-the-uniform/
-    pos: 50% 30%
-  - image: /uploads/msid-show-1.jpg
-    caption_uk: Між світом і душею
-    caption_en: Between the World and the Soul
-    link: /vystavy/mizh-svitom-i-dusheyu/
-    pos: 45% 50%
-  - image: /uploads/kinets-zminy-2026-03.jpg
-    caption_uk: Кінець зміни
-    caption_en: End of Shift
-    link: /vystavy/kinets-zminy/
+  - production: under-the-uniform
+    image: /uploads/h-uniforma.jpg
+    image_tel: /uploads/h-uniforma-tel.jpg
+    pos: 50% 12%
+    pos_tel: 50% 0%
+    status_uk: Прем’єру зіграли 11 і 12 грудня. Готуємося до туру
+    status_en: Premiered on 11 and 12 December. Now getting ready to tour
+  - production: promova
+    act: vkazuie
+    image: /uploads/h-promova.jpg
+    image_tel: /uploads/h-promova-tel.jpg
+    pos: 60% 30%
+    pos_tel: 50% 20%
+    status_uk: Прем’єра була 22 вересня 2026
+    status_en: Premiered on 22 September 2026
+  - production: kinets-zminy
+    act: vkazuie
+    image: /uploads/h-kinets.jpg
+    image_tel: /uploads/h-kinets-tel.jpg
     pos: 50% 40%
-  - image: /uploads/promova-2026-13.jpg
-    caption_uk: Промова 2.0
-    caption_en: The Speech 2.0
-    link: /vystavy/promova/
-    pos: 45% 40%
-  - image: /uploads/koni-10.jpg
-    caption_uk: Коні за вікном
-    caption_en: Horses Outside the Window
-    link: /vystavy/koni-za-viknom/
-    pos: 50% 35%
-  - image: /uploads/inferior-play-wip-2.jpg
-    caption_uk: The Inferior Play
-    caption_en: The Inferior Play
-    link: /vystavy/the-inferior-play/
-    pos: 55% 50%
-  - image: /uploads/kinets-zminy-hands.jpg
-    caption_uk: Кінець зміни
-    caption_en: End of Shift
-    link: /vystavy/kinets-zminy/
-    pos: 45% 50%
-  - image: /uploads/msid-show-2.jpg
-    caption_uk: Між світом і душею
-    caption_en: Between the World and the Soul
-    link: /vystavy/mizh-svitom-i-dusheyu/
-    pos: 72% 50%
-  - image: /uploads/promova-2026-09.jpg
-    caption_uk: Промова 2.0
-    caption_en: The Speech 2.0
-    link: /vystavy/promova/
-    pos: 50% 45%
-  - image: /uploads/koni-07.jpg
-    caption_uk: Коні за вікном
-    caption_en: Horses Outside the Window
-    link: /vystavy/koni-za-viknom/
-    pos: 58% 40%
+    pos_tel: 50% 20%
+    status_uk: Прем’єра була 2 вересня 2026
+    status_en: Premiered on 2 September 2026
+  - production: mizh-svitom-i-dusheyu
+    image: /uploads/h-msid.jpg
+    image_tel: /uploads/h-msid-tel.jpg
+    pos: 50% 62%
+    pos_tel: 50% 100%
+    status_uk: Готуємо нову версію, 15 сцен
+    status_en: A new version of 15 scenes is in the works
+# «Зараз у Бентегах»: три короткі рядки під першим екраном
+now:
+  - { k_uk: Зараз, k_en: Now, t_uk: "Розширюємо «Між світом і душею» до 15 сцен", t_en: "Expanding Between the World and the Soul to 15 scenes", link: /vystavy/mizh-svitom-i-dusheyu/ }
+  - { k_uk: Далі, k_en: Next, t_uk: "«Під уніформою» збирається в тур", t_en: "Under the Uniform gets ready to tour", link: /vystavy/under-the-uniform/ }
+  - { k_uk: "2027", k_en: "2027", t_uk: "Прем’єра «Маленької дівчинки» в Києві", t_en: "Little Girl premieres in Kyiv", link: /vystavy/malenka-divchynka/ }
+# «Наші вистави» на головній: великі кадри, інші, ніж на першому екрані
+panels:
+  - { production: promova, act: vkazuie, image: /uploads/promova-2026-11.jpg, pos: 50% 40%, pos_tel: 60% 40% }
+  - { production: mizh-svitom-i-dusheyu, side: right, image: /uploads/msid-show-1.jpg, pos: 42% 50% }
+  - { production: under-the-uniform, image: /uploads/utu-pokaz-09.jpg, pos: 55% 20% }
+  - { production: kinets-zminy, act: vkazuie, side: right, image: /uploads/h-kinets.jpg, pos: 50% 45%, pos_tel: 32% 45% }
 tagline_uk: Незалежна театральна компанія. Київ
 tagline_en: An independent theatre company in Kyiv
 contacts:

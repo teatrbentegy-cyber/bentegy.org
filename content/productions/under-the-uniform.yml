@@ -270,3 +270,6 @@ presenters:
   pack_en: /press/under-the-uniform-tour-pack.pdf
   note_en: Full technical rider, video and fees on request.
   email: pavlo@bentegy.org
+# кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
+tone: "#a30f08"
+light: "#2c0906"

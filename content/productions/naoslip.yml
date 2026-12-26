@@ -96,3 +96,6 @@ gallery:
 - image: /uploads/naoslip-p05.jpg
 - image: /uploads/naoslip-p04.jpg
 photo_credit: Анастасія Правік / Anastasiia Pravik
+# кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
+tone: "#5e5347"
+light: "#25211c"

@@ -1,31 +1,158 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // home: the ruled header slides in once the hero has scrolled away
   var hd = document.getElementById('hd');
-  var hero = document.querySelector('.hero');
-  if (document.body.classList.contains('home') && hd && hero) {
-    var onScroll = function () { hd.classList.toggle('show', window.scrollY > hero.offsetHeight - 80); };
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // шапка: ховається, коли читають униз, повертається, коли гортають угору
+  var y0 = 0;
+  var hero = document.querySelector('.hero2');
+  var onScroll = function () {
+    var y = window.scrollY, k = hero ? 60 : 40;
+    hd.classList.toggle('s', y > k);
+    if (Math.abs(y - y0) > 4) { hd.classList.toggle('h', y > (hero ? 24 : k) && y > y0); y0 = y; }
+  };
+  if (hd) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  // світло вистав: тло сторінки бере колір розділу, який зараз на екрані
+  var lights = [].slice.call(document.querySelectorAll('main > [data-light], .slab[data-light], .prow[data-light]')), base = getComputedStyle(document.body).getPropertyValue('--k').trim(), heroLight = base, cur = '';
+  var light = function () {
+    var c = heroLight, h = window.innerHeight * 0.38;
+    if (!lights.length) return;
+    lights.forEach(function (l) { if (l.getBoundingClientRect().top < h) c = l.getAttribute('data-light') || c; });
+    if (c !== cur) { cur = c; document.body.style.setProperty('--k', c); }
+  };
+  window.addEventListener('scroll', light, { passive: true });
+
+  // перший екран: вистави міняє людина, сам він не гортається
+  var hs = document.querySelectorAll('.hero2:not(.one) .hs'), ht = document.querySelectorAll('.hero2:not(.one) .ht'), hb = document.querySelectorAll('.hx button');
+  if (hs.length > 1) {
+    var c = 0;
+    var go = function (i) {
+      c = (i + hs.length) % hs.length;
+      [hs, ht].forEach(function (l) { [].forEach.call(l, function (el, j) { el.classList.toggle('on', j === c); }); });
+      [].forEach.call(hb, function (el, j) { el.setAttribute('aria-current', j === c); });
+      hero.style.setProperty('--t', hs[c].getAttribute('data-tone') || '#a30f08'); document.dispatchEvent(new CustomEvent('bentegy:slide'));
+      var b = hb[c]; if (b && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - 18, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    [].forEach.call(hb, function (b, i) { b.addEventListener('click', function () { go(i); }); });
+    var x0 = 0, y00 = 0;
+    hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y00 = e.touches[0].clientY; }, { passive: true });
+    hero.addEventListener('touchend', function (e) { if (e.target.closest('.hx')) return; var t = e.changedTouches[0], d = t.clientX - x0; if (Math.abs(d) > 45 && Math.abs(d) > Math.abs(t.clientY - y00)) go(c + (d < 0 ? 1 : -1)); });
+    // решта кадрів вантажиться, коли сторінка вже готова
+    window.addEventListener('load', function () { setTimeout(function () { [].forEach.call(document.querySelectorAll('.hero2 img[loading]'), function (m) { m.loading = 'eager'; }); }, 600); });
+  }
+  light();
+
+  // персонаж стежить за курсором, на телефоні за гортанням
+  var pups = [].slice.call(document.querySelectorAll('.pup'));
+  if (pups.length && !reduce) {
+    var look = function (x, y) { pups.forEach(function (pup) { var r = pup.getBoundingClientRect(), a = x - (r.left + r.width / 2), b = y - (r.top + r.height / 2), d = Math.hypot(a, b) || 1, k = Math.min(1, d / 160); pup.style.transform = 'translate(' + (a / d * 9 * k).toFixed(1) + 'px,' + (b / d * 6 * k).toFixed(1) + 'px)'; }); };
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') look(e.clientX, e.clientY); }, { passive: true });
+    if (window.matchMedia('(hover: none)').matches) window.addEventListener('scroll', function () { var f = document.querySelector('.nlr'), r = f && f.getBoundingClientRect(); if (r) look(r.left + r.width / 2 + Math.sin(window.scrollY / 60) * 140, r.top < window.innerHeight ? r.top : window.innerHeight); }, { passive: true });
   }
 
-  // hero slideshow with caption and ticks
-  var slides = document.querySelectorAll('.hero .slide');
-  if (slides.length > 1) {
-    var i = 0, n = slides.length;
-    var capB = document.querySelector('#cap b');
-    var capA = document.getElementById('cap');
-    var ticks = document.querySelectorAll('.hero .ticks i');
-    var show = function (k) {
-      slides[i].classList.remove('on'); if (ticks[i]) ticks[i].classList.remove('on');
-      i = k;
-      slides[i].classList.add('on'); if (ticks[i]) ticks[i].classList.add('on');
-      if (capB) capB.textContent = slides[i].getAttribute('data-cap') || '';
-      var h = slides[i].getAttribute('data-href');
-      if (capA && h) capA.setAttribute('href', h);
+  // ПЕРСОНАЖ. Логотип устає, вітається, веде сторінкою, наприкінці кланяється й знову стає логотипом.
+  // Малюнки: /brand/personazh/ruh.json (робить Графдизайн, тут їх не міняємо). На екрані він завжди один.
+  var stg = [].slice.call(document.querySelectorAll('.stg'));
+  if (stg.length) {
+    var R = null, act = null, plan = [], pi = 0, t0 = 0, times = 0, lastHtml = '', run = !reduce, woke = false, mode = '', stopB = document.querySelector('.mstop');
+    var KEY = { sidaie: 18, vkazuie: 2, kvytok: 2, klaniaietsia: 4, vitaietsia: 2, kvitka: 3, strybaie: 4, 'ne-znaie': 2, sumuie: 1 };
+    var root = ('up' in document.documentElement.dataset ? document.documentElement.dataset.up : '/') + 'brand/personazh/ruh.json';
+    var put = function (el, html) { if (html === lastHtml && el === act) return; el.firstElementChild.innerHTML = html; lastHtml = html; };
+    var seq = function (n, o) { o = o || {}; var f = R[n].map(function (x) { return [x[0], o.fast ? Math.max(1, Math.min(x[1], 3)) : x[1]]; }); return { f: o.back ? f.reverse() : f, times: o.times || 1, loop: !!o.loop }; };
+    var set = function (p) { plan = p; pi = 0; times = 0; t0 = performance.now(); };
+    var bez = [].slice.call(document.querySelectorAll('[data-bez]'));
+    // що він робить на цьому місці
+    var plans = function (a) {
+      if (a === 'hero') {
+        var sl = document.querySelector('.hero2 .hs.on'), d = sl ? sl.getAttribute('data-act') : '';
+        if (!d) { var p0 = woke ? [seq('sidaie', { fast: 1 })] : []; woke = false; return p0.concat([{ f: [R.sidaie[18]], loop: true }]); }
+        var up = woke ? [] : [{ f: [[R.sidaie[18][0], 10]], times: 1 }, seq('sidaie', { back: 1, fast: 1 })]; woke = true;
+        return up.concat(d === 'vkazuie' ? [seq('vkazuie', { times: 2 }), seq('ozyraietsia', { loop: 1 })] : [seq('vitaietsia', { times: 4 }), seq('ozyraietsia', { loop: 1 })]);
+      }
+      if (a === 'kinets') return [seq('klaniaietsia'), seq('sidaie'), { f: [R.sidaie[18]], loop: true }];
+      return [seq(a, { loop: 1 })];
     };
-    if (!reduce) setInterval(function () { show((i + 1) % n); }, 7000);
+    var stillPose = function (a) { return a === 'hero' || a === 'kinets' ? R.sidaie[18][0] : a === 'ide' ? '' : R[a][KEY[a] || 0][0]; };
+    var pick = function () {
+      var H = window.innerHeight, best = null, bs = 0;
+      stg.forEach(function (s) { var r = s.getBoundingClientRect(), v = Math.min(r.bottom, H) - Math.max(r.top, 0), k = v / Math.min(r.height || 1, H); if (k > 0.3 && k > bs + 0.001) { bs = k; best = s; } });
+      // поруч із «Під уніформою» й «Між світом і душею» його немає
+      if (best && !best.classList.contains('hst0') && best.getAttribute('data-a') !== 'kinets' && bez.some(function (b) { var r = b.getBoundingClientRect(); return Math.min(r.bottom, H) - Math.max(r.top, 0) > H * 0.3; })) return null;
+      return best;
+    };
+    var wx = -1e9, wt = 0, came = false;
+    var frameAt = function (f, ms) { var N = f.reduce(function (m, x) { return m + x[1]; }, 0), n = ms / 1000 * 12 % N, k = 0; while (n >= f[k][1]) { n -= f[k][1]; k++; } return f[k][0]; };
+    var draw = function () {
+      if (!R) return;
+      var s = pick();
+      if (s !== act) {
+        if (act) { act.firstElementChild.innerHTML = ''; }
+        act = s; lastHtml = ''; mode = ''; wx = -1e9;
+        // кнопка є лише там, де рух триває: у фіналі він сам зупиняється, а кнопка закривала б суми внесків
+        if (stopB) stopB.hidden = reduce || !s || s.getAttribute('data-a') === 'kinets';
+        if (hero) hero.classList.toggle('live', !!s && s.classList.contains('hst0'));
+      }
+      if (!act) return;
+      var a = act.getAttribute('data-a');
+      if (a === 'ide') {
+        var w = act.parentNode, r = w.getBoundingClientRect(), W = w.offsetWidth, fw = act.offsetWidth, bk = w.classList.contains('bk');
+        var q = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height * 0.4))), x = -fw * 0.2 + (W - fw * 0.75) * q, st = 2 * 96 * 2 * fw / 960;
+        if (reduce || !run) { put(act, R.stoit[0][0]); if (reduce) { act.style.transform = 'translateX(' + (bk ? W - fw : 0) + 'px)'; return; } }
+        else if (Math.abs(x - wx) > 0.5) { wx = x; wt = performance.now(); put(act, R.ide[Math.floor(Math.abs(x) / st * 8) % 8][0]); }
+        else if (performance.now() - wt > 650) put(act, frameAt(R.ozyraietsia, performance.now() - wt - 650)); // людина спинилася: він теж, і озирається
+        act.style.transform = bk ? 'translateX(' + (W - fw - x).toFixed(1) + 'px) scaleX(-1)' : 'translateX(' + x.toFixed(1) + 'px)';
+        return;
+      }
+      if (reduce) { put(act, stillPose(a)); return; }
+      if (!run) return;
+      if (a === 'kinets' && !came) {
+        var kr = act.getBoundingClientRect(), kq = Math.max(0, Math.min(1, (window.innerHeight - kr.top - kr.height * 0.3) / (kr.height * 0.55))), kx = -(1 - kq) * (act.offsetWidth + 40);
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) kq = 1;
+        if (kq < 1) { act.style.transform = 'translateX(' + kx.toFixed(1) + 'px)'; put(act, R.ide[Math.floor(-kx / (2 * 96 * 2 * act.offsetWidth / 960) * 8) % 8][0]); return; }
+        came = true; act.style.transform = '';
+      }
+      if (mode !== a) { mode = a; set(plans(a)); }
+      for (var g = 0; g < 9; g++) {
+        var p = plan[pi], n = (performance.now() - t0) / 1000 * 12, N = p.f.reduce(function (m, f) { return m + f[1]; }, 0);
+        if (p.loop) n %= N;
+        if (n < N) { var k = 0; while (n >= p.f[k][1]) { n -= p.f[k][1]; k++; } put(act, p.f[k][0]); return; }
+        t0 += N / 12 * 1000; if (++times >= p.times) { times = 0; pi = Math.min(pi + 1, plan.length - 1); }
+      }
+    };
+    document.addEventListener('bentegy:slide', function () { mode = ''; draw(); });
+    var startP = function () {
+      fetch(root).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        R = d; stg.forEach(function (x) { x.firstElementChild.innerHTML = ''; }); draw();
+        window.addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true }); window.addEventListener('resize', draw);
+        if (!reduce) { setInterval(function () { if (!document.hidden) draw(); }, 1000 / 24); }
+      }).catch(function () { document.documentElement.classList.add('bezruhu'); });
+    };
+    if (document.readyState === 'complete') setTimeout(startP, 300); else window.addEventListener('load', function () { setTimeout(startP, 300); });
+    if (stopB) stopB.addEventListener('click', function () {
+      run = !run; stopB.setAttribute('aria-pressed', String(!run)); stopB.textContent = stopB.getAttribute(run ? 'data-off' : 'data-on'); mode = '';
+      if (!run && act && act.getAttribute('data-a') !== 'ide') { put(act, stillPose(act.getAttribute('data-a'))); if (act.getAttribute('data-a') === 'hero') woke = false; }
+    });
   }
+
+  // меню телефона: Escape закриває, сторінка під ним недоступна з клавіатури
+  var bg = document.querySelector('.burger');
+  if (bg) {
+    bg.addEventListener('toggle', function () { ['main', 'footer'].forEach(function (q) { var el = document.querySelector(q); if (el) el.inert = bg.open; }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bg.open) { bg.open = false; bg.querySelector('summary').focus(); } });
+  }
+
+  // «Нове»: усе, що з'явилося після попереднього дня, коли людина заходила (зберігається лише в її браузері)
+  try {
+    var today = new Date().toISOString().slice(0, 10), v = JSON.parse(localStorage.getItem('bentegy-visit') || '{}');
+    if (v.last !== today) { v = { prev: v.last || '', last: today }; localStorage.setItem('bentegy-visit', JSON.stringify(v)); }
+    if (v.prev) [].forEach.call(document.querySelectorAll('time[data-new]'), function (t) {
+      if (t.getAttribute('datetime') > v.prev) { var b = document.createElement('span'); b.className = 'fr'; b.textContent = t.getAttribute('data-new') + ', '; t.insertBefore(b, t.firstChild); }
+    });
+  } catch (e) {}
+
+  // «Підтримати»: сума, обрана внизу іншої сторінки
+  var m = /[?&]sum=(\d+)/.exec(location.search), chip = m && document.querySelector('.give .amc[data-v="' + m[1] + '"]');
+  if (chip) chip.click();
 
   // close mobile menu on navigation
   document.querySelectorAll('.burger .panel a').forEach(function (a) {
@@ -72,7 +199,13 @@ document.addEventListener('click', function (ev) {
   if (!box) return;
   var get = function () { try { return localStorage.getItem('bentegy-consent'); } catch (e) { return null; } };
   var set = function (v) { try { localStorage.setItem('bentegy-consent', v); } catch (e) {} };
-  if (!get()) box.hidden = false;
+  // показуємо після першого гортання (або за 12 секунд), щоб плашка не закривала перший екран
+  if (!get()) {
+    var open = function () { window.removeEventListener('scroll', onS); clearTimeout(tm); if (!get()) box.hidden = false; };
+    var onS = function () { if (window.scrollY > 160) open(); };
+    var tm = setTimeout(open, 12000);
+    window.addEventListener('scroll', onS, { passive: true });
+  }
   box.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-consent]');
     if (!b) return;
@@ -85,97 +218,6 @@ document.addEventListener('click', function (ev) {
   document.querySelectorAll('a[href="#cookie"]').forEach(function (a) {
     a.addEventListener('click', function (ev) { ev.preventDefault(); box.hidden = false; });
   });
-})();
-
-// поява блоків і відблиск заголовків під час прокрутки
-(function () {
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var root = document.documentElement;
-  root.classList.add('rv-on');
-  var sel = '.rep .c, .gal figure';
-  var els = document.querySelectorAll(sel);
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  var groups = new Map();
-  els.forEach(function (el) {
-    if (el.closest('.hero')) return;
-    el.classList.add('rv');
-    var p = el.parentElement, k = groups.get(p) || 0;
-    if (/(^| )(c|tc|it|mi|case)( |$)/.test(el.className) || el.tagName === 'FIGURE') { el.style.setProperty('--d', Math.min(k, 5) * 0.08 + 's'); groups.set(p, k + 1); }
-    io.observe(el);
-  });
-  // все, що вже на екрані, — одразу
-  requestAnimationFrame(function () {
-    els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('is-in'); });
-  });
-})();
-
-// колір проступає плямами, як фарба з лінориту: ч/б → колір при наведенні (на телефоні — коли фото на екрані)
-(function () {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var NS = 'http://www.w3.org/2000/svg';
-  var sel = '.cover, .rep .im, .pw .im, .gal figure, .pc .im, .pp, .series .im, .feat .im, .mf .im, .tc .im, .mn .im, .proc figure, .prog';
-  var hover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
-  var uid = 0;
-  function setup(box) {
-    var im = box.querySelector('img');
-    if (!im || box.__ink) return null;
-    var r = im.getBoundingClientRect();
-    var br = box.getBoundingClientRect();
-    if (!r.width || !r.height) return null;
-    var w = Math.round(r.width), h = Math.round(r.height), id = 'ink' + (++uid);
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'ink'); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.setAttribute('aria-hidden', 'true');
-    svg.style.left = (r.left - br.left) + 'px'; svg.style.top = (r.top - br.top) + 'px';
-    svg.style.width = w + 'px'; svg.style.height = h + 'px';
-    var seed = Math.floor(Math.random() * 90) + 1;
-    svg.innerHTML = '<defs><filter id="' + id + 'f" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="' + (12 / Math.max(w, 300)).toFixed(4) + '" numOctaves="3" seed="' + seed + '" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="' + Math.round(Math.max(w, h) * 0.08) + '" xChannelSelector="R" yChannelSelector="G"/></filter>' +
-      '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="0" y="0" width="' + w + '" height="' + h + '"><g filter="url(#' + id + 'f)" fill="#fff"></g></mask></defs>' +
-      '<image href="' + (im.currentSrc || im.src) + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid slice" mask="url(#' + id + 'm)"/>';
-    var g = svg.querySelector('g');
-    var blobs = [], n = 7 + Math.floor(Math.random() * 6), D = Math.hypot(w, h);
-    for (var i = 0; i < n; i++) {
-      var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', Math.random() * w); c.setAttribute('cy', Math.random() * h); c.setAttribute('r', 0);
-      g.appendChild(c);
-      blobs.push({ c: c, delay: Math.random() * 1.1, speed: D * (0.12 + Math.random() * 0.16), max: D * (0.3 + Math.random() * 0.3), r: 0 });
-    }
-    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-    box.appendChild(svg); box.classList.add('ink-on');
-    var st = { t: 0, dir: 0, raf: 0, last: 0 };
-    function frame(ts) {
-      var dt = st.last ? (ts - st.last) / 1000 : 0; st.last = ts;
-      st.t = Math.max(0, st.t + dt * (st.dir > 0 ? 1 : -1.6));
-      var alive = false;
-      blobs.forEach(function (b) {
-        var k = Math.max(0, st.t - b.delay);
-        b.r = Math.min(b.max, k * b.speed); b.c.setAttribute('r', b.r.toFixed(1));
-        if (st.dir > 0 ? b.r < b.max : b.r > 0) alive = true;
-      });
-      if (alive) st.raf = requestAnimationFrame(frame); else { st.raf = 0; st.last = 0; }
-    }
-    box.__ink = function (dir) { st.dir = dir; if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(frame); } };
-    return box.__ink;
-  }
-  var boxes = document.querySelectorAll(sel);
-  if (hover) {
-    boxes.forEach(function (box) {
-      var host = box.closest('a') || box;
-      host.addEventListener('mouseenter', function () { var f = box.__ink || setup(box); if (f) f(1); });
-      host.addEventListener('mouseleave', function () { if (box.__ink) box.__ink(-1); });
-    });
-  } else if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        var box = en.target;
-        if (en.isIntersecting && en.intersectionRatio > 0.55) { var f = box.__ink || setup(box); if (f) f(1); }
-        else if (!en.isIntersecting && box.__ink) box.__ink(-1);
-      });
-    }, { threshold: [0, 0.6] });
-    boxes.forEach(function (b) { io.observe(b); });
-  }
 })();
 
 // text pages: silent clips play only while they are on screen; with reduced motion they get controls instead
@@ -207,14 +249,16 @@ document.addEventListener('click', function (ev) {
       if (!inp.checkValidity()) { if (inp.reportValidity) inp.reportValidity(); return; }
       if (hp && hp.value) return;
       b.disabled = true;
-      fetch(f.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) }).then(function () {
-        m.textContent = m.getAttribute('data-ok'); m.className = 'nlm ok'; m.hidden = false;
-        f.querySelector('.nlr').hidden = true;
-        f.querySelector('.nln').hidden = true;
+      // Brevo відповідає, чи прийнято адресу. Якщо відповідь прочитати не можна, форма йде звичайним шляхом: результат покаже сама Brevo.
+      fetch(f.action + (f.action.indexOf('?') < 0 ? '?' : '&') + 'isAjax=1', { method: 'POST', body: new FormData(f) }).then(function (r) {
+        return r.json().catch(function () { return { success: r.ok }; });
+      }).then(function (d) {
+        b.disabled = false; m.hidden = false; m.tabIndex = -1;
+        if (!d || !d.success) { m.textContent = m.getAttribute('data-err'); m.className = 'nlm err'; m.focus(); return; }
+        m.textContent = m.getAttribute('data-ok'); m.className = 'nlm ok';
+        f.querySelector('.nlr').hidden = true; f.querySelector('.nln').hidden = true; m.focus();
         if (typeof window.gtag === 'function') gtag('event', 'newsletter_signup', { language: f.getAttribute('data-lang') || '' });
-      }).catch(function () {
-        m.textContent = m.getAttribute('data-err'); m.className = 'nlm err'; m.hidden = false; b.disabled = false;
-      });
+      }).catch(function () { b.disabled = false; f.submit(); });
     });
   });
 })();

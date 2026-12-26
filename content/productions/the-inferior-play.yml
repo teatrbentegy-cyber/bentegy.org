@@ -68,3 +68,6 @@ gallery:
   - image: /uploads/inferior-play-2905-02.jpg
   - image: /uploads/inferior-play-2905-03.jpg
 photo_credit: Анастасія Правік / Anastasiia Pravik
+# кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
+tone: "#2f6b52"
+light: "#10292a"

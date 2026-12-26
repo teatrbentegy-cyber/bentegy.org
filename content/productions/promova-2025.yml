@@ -63,3 +63,6 @@ gallery:
 - image: /uploads/promova-8.jpg
 - image: /uploads/promova-6.jpg
 photo_credit: Богдан Свінціцький / Bohdan Svintsitskyi
+# кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
+tone: "#5e5347"
+light: "#1b1815"

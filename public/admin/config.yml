@@ -107,6 +107,8 @@ collections:
       - { name: order, label: Порядок у списку, widget: number, value_type: int, default: 10 }
       - { name: year, label: "Рік (для архіву)", widget: string, required: false }
       - { name: cover, label: Головне фото (горизонтальне), widget: image, required: false }
+      - { name: tone, label: "Колір вистави, яскравий (перший екран), напр. #a30f08", widget: string, required: false }
+      - { name: light, label: "Колір вистави, темний (тло сторінки)", widget: string, required: false }
       - { name: cover_pos, label: "Кадрування обкладинки, напр. 50% 80% (вниз) або 50% 20% (вгору)", widget: string, required: false }
       - { name: summary_uk, label: Коротко, одне речення (UA), widget: text }
       - { name: summary_en, label: Коротко, одне речення (EN), widget: text }
@@ -391,9 +393,42 @@ collections:
             label: Слайди на головній
             widget: list
             fields:
-              - { name: image, label: Фото (горизонтальне, найкраще 2400 px і більше), widget: image }
-              - { name: caption_uk, label: Підпис (UA), widget: string }
-              - { name: caption_en, label: Підпис (EN), widget: string }
+              - { name: production, label: "Вистава (адреса, напр. promova)", widget: string }
+              - { name: image, label: "Фото (горизонтальне, від 2400 px, темний верх під назву)", widget: image }
+              - { name: image_tel, label: "Фото для телефона (вертикальне)", widget: image, required: false }
+              - { name: pos, label: "Яку частину кадру тримати, напр. 50% 40%", widget: string, required: false }
+              - { name: pos_tel, label: "Те саме для телефона", widget: string, required: false }
+              - { name: act, label: "Рух персонажа (vkazuie) або порожньо: нерухомий логотип", widget: string, required: false }
+              - { name: status_uk, label: "Що з виставою зараз (UA)", widget: string, required: false }
+              - { name: status_en, label: "Що з виставою зараз (EN)", widget: string, required: false }
+          - name: theatre
+            label: Перший кадр про театр
+            widget: object
+            fields:
+              - { name: image, label: Фото, widget: image }
+              - { name: image_tel, label: "Фото для телефона", widget: image, required: false }
+              - { name: pos, label: "Яку частину кадру тримати", widget: string, required: false }
+              - { name: pos_tel, label: "Те саме для телефона", widget: string, required: false }
+              - { name: title_uk, label: "Заголовок (UA)", widget: string }
+              - { name: title_en, label: "Заголовок (EN)", widget: string }
+              - { name: text_uk, label: "Текст (UA)", widget: string }
+              - { name: text_en, label: "Текст (EN)", widget: string }
+          - name: now
+            label: «Зараз у Бентегах» (три рядки)
+            widget: list
+            fields:
+              - { name: k_uk, label: "Коли (UA)", widget: string }
+              - { name: k_en, label: "Коли (EN)", widget: string }
+              - { name: t_uk, label: "Що (UA)", widget: string }
+              - { name: t_en, label: "Що (EN)", widget: string }
+              - { name: link, label: "Куди веде", widget: string, required: false }
+          - name: panels
+            label: «Наші вистави» на головній
+            widget: list
+            fields:
+              - { name: production, label: "Вистава (адреса)", widget: string }
+              - { name: image, label: Фото, widget: image }
+              - { name: pos, label: "Яку частину кадру тримати", widget: string, required: false }
           - { name: tagline_uk, label: Гасло під лого (UA), widget: text }
           - { name: tagline_en, label: Гасло під лого (EN), widget: text }
           - { name: media_enabled, label: Показувати розділ «Медіа», widget: boolean, default: false, required: false }

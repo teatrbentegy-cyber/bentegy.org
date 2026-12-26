@@ -87,3 +87,6 @@ gallery:
   - image: /uploads/msid-promo-05.jpg
   - image: /uploads/msid-promo-06.jpg
 photo_credit: Анастасія Правік / Anastasiia Pravik
+# кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
+tone: "#0b666c"
+light: "#0a2e35"
