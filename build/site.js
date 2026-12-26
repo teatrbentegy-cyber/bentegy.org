@@ -14,22 +14,121 @@
   };
   if (hd) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
 
-  // перший екран: чотири вистави
+  // світло вистав: тло сторінки бере колір розділу, який зараз на екрані
+  var lights = [].slice.call(document.querySelectorAll('main > [data-light], .pan[data-light], .prow[data-light]')), base = getComputedStyle(document.body).getPropertyValue('--k').trim(), heroLight = base, cur = '';
+  var light = function () {
+    var c = heroLight, h = window.innerHeight * 0.38;
+    if (!lights.length) return;
+    lights.forEach(function (l) { if (l.getBoundingClientRect().top < h) c = l.getAttribute('data-light') || c; });
+    if (c !== cur) { cur = c; document.body.style.setProperty('--k', c); }
+  };
+  window.addEventListener('scroll', light, { passive: true });
+
+  // перший екран: вистави міняє людина, сам він не гортається
   var hs = document.querySelectorAll('.hero2:not(.one) .hs'), ht = document.querySelectorAll('.hero2:not(.one) .ht'), hb = document.querySelectorAll('.hx button');
   if (hs.length > 1) {
-    var c = 0, tm, box = document.querySelector('.hx');
-    var go = function (i, hold) {
+    var c = 0;
+    var go = function (i) {
       c = (i + hs.length) % hs.length;
       [hs, ht].forEach(function (l) { [].forEach.call(l, function (el, j) { el.classList.toggle('on', j === c); }); });
       [].forEach.call(hb, function (el, j) { el.setAttribute('aria-current', j === c); });
-      clearTimeout(tm); box.style.setProperty('--d8', hold ? '0s' : '8s');
-      if (!hold && !reduce) tm = setTimeout(function () { go(c + 1); }, 8000);
+      hero.style.setProperty('--t', hs[c].getAttribute('data-tone') || '#a30f08'); document.dispatchEvent(new CustomEvent('bentegy:slide'));
+      var b = hb[c]; if (b && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - 18, behavior: reduce ? 'auto' : 'smooth' });
     };
-    [].forEach.call(hb, function (b, i) { b.addEventListener('click', function () { go(i, 1); }); });
-    var x0 = 0;
-    hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    hero.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) go(c + (d < 0 ? 1 : -1), 1); });
-    go(0);
+    [].forEach.call(hb, function (b, i) { b.addEventListener('click', function () { go(i); }); });
+    var x0 = 0, y00 = 0;
+    hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y00 = e.touches[0].clientY; }, { passive: true });
+    hero.addEventListener('touchend', function (e) { if (e.target.closest('.hx')) return; var t = e.changedTouches[0], d = t.clientX - x0; if (Math.abs(d) > 45 && Math.abs(d) > Math.abs(t.clientY - y00)) go(c + (d < 0 ? 1 : -1)); });
+    // решта кадрів вантажиться, коли сторінка вже готова
+    window.addEventListener('load', function () { setTimeout(function () { [].forEach.call(document.querySelectorAll('.hero2 img[loading]'), function (m) { m.loading = 'eager'; }); }, 600); });
+  }
+  light();
+
+  // персонаж стежить за курсором, на телефоні за гортанням
+  var pups = [].slice.call(document.querySelectorAll('.pup'));
+  if (pups.length && !reduce) {
+    var look = function (x, y) { pups.forEach(function (pup) { var r = pup.getBoundingClientRect(), a = x - (r.left + r.width / 2), b = y - (r.top + r.height / 2), d = Math.hypot(a, b) || 1, k = Math.min(1, d / 160); pup.style.transform = 'translate(' + (a / d * 9 * k).toFixed(1) + 'px,' + (b / d * 6 * k).toFixed(1) + 'px)'; }); };
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') look(e.clientX, e.clientY); }, { passive: true });
+    if (window.matchMedia('(hover: none)').matches) window.addEventListener('scroll', function () { var f = document.querySelector('.nlr'), r = f && f.getBoundingClientRect(); if (r) look(r.left + r.width / 2 + Math.sin(window.scrollY / 60) * 140, r.top < window.innerHeight ? r.top : window.innerHeight); }, { passive: true });
+  }
+
+  // ПЕРСОНАЖ. Логотип устає, вітається, веде сторінкою, наприкінці кланяється й знову стає логотипом.
+  // Малюнки: /brand/personazh/ruh.json (робить Графдизайн, тут їх не міняємо). На екрані він завжди один.
+  var stg = [].slice.call(document.querySelectorAll('.stg'));
+  if (stg.length) {
+    var R = null, act = null, plan = [], pi = 0, t0 = 0, times = 0, lastHtml = '', run = !reduce, woke = false, mode = '', stopB = document.querySelector('.mstop');
+    var KEY = { sidaie: 18, vkazuie: 2, klaniaietsia: 4, vitaietsia: 2 };
+    var root = ('up' in document.documentElement.dataset ? document.documentElement.dataset.up : '/') + 'brand/personazh/ruh.json';
+    var put = function (el, html) { if (html === lastHtml && el === act) return; el.firstElementChild.innerHTML = html; lastHtml = html; };
+    var seq = function (n, o) { o = o || {}; var f = R[n].map(function (x) { return [x[0], o.fast ? Math.max(1, Math.min(x[1], 3)) : x[1]]; }); return { f: o.back ? f.reverse() : f, times: o.times || 1, loop: !!o.loop }; };
+    var set = function (p) { plan = p; pi = 0; times = 0; t0 = performance.now(); };
+    // що він робить на цьому місці
+    var plans = function (a) {
+      if (a === 'hero') {
+        var sl = document.querySelector('.hero2 .hs.on'), d = sl ? sl.getAttribute('data-act') : '';
+        if (!d) { var p0 = woke ? [seq('sidaie', { fast: 1 })] : []; woke = false; return p0.concat([{ f: [R.sidaie[18]], loop: true }]); }
+        var up = woke ? [] : [{ f: [[R.sidaie[18][0], 10]], times: 1 }, seq('sidaie', { back: 1, fast: 1 })]; woke = true;
+        return up.concat(d === 'vkazuie' ? [seq('vkazuie', { times: 2 }), seq('stoit', { loop: 1 })] : [seq('vitaietsia', { times: 4 }), seq('stoit', { loop: 1 })]);
+      }
+      if (a === 'kinets') return [seq('klaniaietsia'), seq('sidaie'), { f: [R.sidaie[18]], loop: true }];
+      return [seq(a, { loop: 1 })];
+    };
+    var stillPose = function (a) { return a === 'hero' || a === 'kinets' ? R.sidaie[18][0] : a === 'ide' ? '' : R[a][KEY[a] || 0][0]; };
+    var pick = function () {
+      var H = window.innerHeight, best = null, bs = 0;
+      stg.forEach(function (s) { var r = s.getBoundingClientRect(), v = Math.min(r.bottom, H) - Math.max(r.top, 0), k = v / Math.min(r.height || 1, H); if (k > 0.3 && k > bs + 0.001) { bs = k; best = s; } });
+      return best;
+    };
+    var draw = function () {
+      if (!R) return;
+      var s = pick();
+      if (s !== act) {
+        if (act) { act.firstElementChild.innerHTML = ''; }
+        act = s; lastHtml = ''; mode = '';
+        // кнопка є лише там, де рух триває: у фіналі він сам зупиняється, а кнопка закривала б суми внесків
+        if (stopB) stopB.hidden = reduce || !s || s.getAttribute('data-a') === 'kinets';
+        if (hero) hero.classList.toggle('live', !!s && s.classList.contains('hst0'));
+      }
+      if (!act) return;
+      var a = act.getAttribute('data-a');
+      if (a === 'ide') {
+        var w = act.parentNode, r = w.getBoundingClientRect(), W = w.offsetWidth, fw = act.offsetWidth, bk = w.classList.contains('bk');
+        var q = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height * 0.4))), x = -fw * 0.2 + (W - fw * 0.75) * q, st = 2 * 96 * 2 * fw / 960;
+        if (reduce || !run) { put(act, reduce ? '' : R.stoit[0][0]); if (reduce) return; }
+        else put(act, R.ide[Math.floor(Math.abs(x) / st * 8) % 8][0]);
+        act.style.transform = bk ? 'translateX(' + (W - fw - x).toFixed(1) + 'px) scaleX(-1)' : 'translateX(' + x.toFixed(1) + 'px)';
+        return;
+      }
+      if (reduce) { put(act, stillPose(a)); return; }
+      if (!run) return;
+      if (mode !== a) { mode = a; set(plans(a)); }
+      for (var g = 0; g < 9; g++) {
+        var p = plan[pi], n = (performance.now() - t0) / 1000 * 12, N = p.f.reduce(function (m, f) { return m + f[1]; }, 0);
+        if (p.loop) n %= N;
+        if (n < N) { var k = 0; while (n >= p.f[k][1]) { n -= p.f[k][1]; k++; } put(act, p.f[k][0]); return; }
+        t0 += N / 12 * 1000; if (++times >= p.times) { times = 0; pi = Math.min(pi + 1, plan.length - 1); }
+      }
+    };
+    document.addEventListener('bentegy:slide', function () { mode = ''; draw(); });
+    var startP = function () {
+      fetch(root).then(function (r) { return r.json(); }).then(function (d) {
+        R = d; draw();
+        window.addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true }); window.addEventListener('resize', draw);
+        if (!reduce) { setInterval(function () { if (!document.hidden) draw(); }, 1000 / 24); }
+      }).catch(function () {});
+    };
+    if (document.readyState === 'complete') setTimeout(startP, 300); else window.addEventListener('load', function () { setTimeout(startP, 300); });
+    if (stopB) stopB.addEventListener('click', function () {
+      run = !run; stopB.setAttribute('aria-pressed', String(!run)); stopB.textContent = stopB.getAttribute(run ? 'data-off' : 'data-on'); mode = '';
+      if (!run && act && act.getAttribute('data-a') !== 'ide') { put(act, stillPose(act.getAttribute('data-a'))); if (act.getAttribute('data-a') === 'hero') woke = false; }
+    });
+  }
+
+  // меню телефона: Escape закриває, сторінка під ним недоступна з клавіатури
+  var bg = document.querySelector('.burger');
+  if (bg) {
+    bg.addEventListener('toggle', function () { ['main', 'footer'].forEach(function (q) { var el = document.querySelector(q); if (el) el.inert = bg.open; }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bg.open) { bg.open = false; bg.querySelector('summary').focus(); } });
   }
 
   // «Нове»: усе, що з'явилося після попереднього дня, коли людина заходила (зберігається лише в її браузері)
@@ -90,7 +189,13 @@ document.addEventListener('click', function (ev) {
   if (!box) return;
   var get = function () { try { return localStorage.getItem('bentegy-consent'); } catch (e) { return null; } };
   var set = function (v) { try { localStorage.setItem('bentegy-consent', v); } catch (e) {} };
-  if (!get()) box.hidden = false;
+  // показуємо після першого гортання (або за 12 секунд), щоб плашка не закривала перший екран
+  if (!get()) {
+    var open = function () { window.removeEventListener('scroll', onS); clearTimeout(tm); if (!get()) box.hidden = false; };
+    var onS = function () { if (window.scrollY > 160) open(); };
+    var tm = setTimeout(open, 12000);
+    window.addEventListener('scroll', onS, { passive: true });
+  }
   box.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-consent]');
     if (!b) return;
@@ -134,14 +239,16 @@ document.addEventListener('click', function (ev) {
       if (!inp.checkValidity()) { if (inp.reportValidity) inp.reportValidity(); return; }
       if (hp && hp.value) return;
       b.disabled = true;
-      fetch(f.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) }).then(function () {
-        m.textContent = m.getAttribute('data-ok'); m.className = 'nlm ok'; m.hidden = false;
-        f.querySelector('.nlr').hidden = true;
-        f.querySelector('.nln').hidden = true;
+      // Brevo відповідає, чи прийнято адресу. Якщо відповідь прочитати не можна, форма йде звичайним шляхом: результат покаже сама Brevo.
+      fetch(f.action + (f.action.indexOf('?') < 0 ? '?' : '&') + 'isAjax=1', { method: 'POST', body: new FormData(f) }).then(function (r) {
+        return r.json().catch(function () { return { success: r.ok }; });
+      }).then(function (d) {
+        b.disabled = false; m.hidden = false; m.tabIndex = -1;
+        if (!d || !d.success) { m.textContent = m.getAttribute('data-err'); m.className = 'nlm err'; m.focus(); return; }
+        m.textContent = m.getAttribute('data-ok'); m.className = 'nlm ok';
+        f.querySelector('.nlr').hidden = true; f.querySelector('.nln').hidden = true; m.focus();
         if (typeof window.gtag === 'function') gtag('event', 'newsletter_signup', { language: f.getAttribute('data-lang') || '' });
-      }).catch(function () {
-        m.textContent = m.getAttribute('data-err'); m.className = 'nlm err'; m.hidden = false; b.disabled = false;
-      });
+      }).catch(function () { b.disabled = false; f.submit(); });
     });
   });
 })();

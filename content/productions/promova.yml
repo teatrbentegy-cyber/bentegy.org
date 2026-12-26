@@ -66,3 +66,6 @@ gallery:
 - image: /uploads/promova-2026-08.jpg
 - image: /uploads/promova-2026-14.jpg
 photo_credit: Ангеліна Краснобай / Anhelina Krasnobai
+# кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
+tone: "#a84f08"
+light: "#351904"

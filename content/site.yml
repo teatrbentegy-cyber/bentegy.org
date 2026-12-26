@@ -1,26 +1,58 @@
 # Перший екран головної: чотири вистави. Назва й підпис беруться зі сторінки вистави (production).
-# image: горизонтальне фото; image_tel: окреме вертикальне для телефона (необов'язково); pos / pos_tel: яку частину кадру тримати.
+# image: горизонтальне фото; image_tel: вертикальне для телефона; pos / pos_tel: яку частину кадру тримати.
+# status: один рядок про те, що з виставою зараз. Коли є дата показу, замість нього сайт сам напише дату.
+# Перший кадр (theatre) про сам театр. У вистав act: vkazuie означає, що персонаж показує на фото; без act стоїть нерухомий логотип
+# (так на «Під уніформою» і «Між світом і душею»).
+theatre:
+  image: /uploads/h-teatr.jpg
+  image_tel: /uploads/h-teatr-tel.jpg
+  pos: 50% 40%
+  pos_tel: 50% 30%
+  title_uk: Чесний, майже голий діалог
+  title_en: Honest, almost naked dialogue
+  text_uk: Ми незалежний театр у Києві. Граємо для глядача, якому не байдуже.
+  text_en: We are an independent theatre in Kyiv, playing for an audience that cares.
 hero:
-  - production: mizh-svitom-i-dusheyu
-    image: /uploads/h-msid.jpg
-    pos: 50% 50%
-    pos_tel: 72% 50%
-  - production: promova
-    image: /uploads/h-promova.jpg
-    pos: 50% 40%
-    pos_tel: 38% 50%
-    zoom: right
-  - production: kinets-zminy
-    image: /uploads/h-kinets.jpg
-    image_tel: /uploads/h-kinets-tel.jpg
-    pos: 50% 50%
-    pos_tel: 74% 50%
-    zoom: down
   - production: under-the-uniform
     image: /uploads/h-uniforma.jpg
     image_tel: /uploads/h-uniforma-tel.jpg
-    pos: 50% 34%
+    pos: 50% 12%
+    pos_tel: 50% 0%
+    status_uk: Прем’єру зіграли 11 і 12 грудня. Готуємося до туру
+    status_en: Premiered on 11 and 12 December. Now getting ready to tour
+  - production: promova
+    act: vkazuie
+    image: /uploads/h-promova.jpg
+    image_tel: /uploads/h-promova-tel.jpg
+    pos: 60% 30%
+    pos_tel: 50% 20%
+    status_uk: Прем’єра була 22 вересня 2026
+    status_en: Premiered on 22 September 2026
+  - production: kinets-zminy
+    act: vkazuie
+    image: /uploads/h-kinets.jpg
+    image_tel: /uploads/h-kinets-tel.jpg
+    pos: 50% 40%
+    pos_tel: 50% 20%
+    status_uk: Прем’єра була 2 вересня 2026
+    status_en: Premiered on 2 September 2026
+  - production: mizh-svitom-i-dusheyu
+    image: /uploads/h-msid.jpg
+    image_tel: /uploads/h-msid-tel.jpg
+    pos: 50% 62%
     pos_tel: 50% 100%
+    status_uk: Готуємо нову версію, 15 сцен
+    status_en: A new version of 15 scenes is in the works
+# «Зараз у Бентегах»: три короткі рядки під першим екраном
+now:
+  - { k_uk: Зараз, k_en: Now, t_uk: "Розширюємо «Між світом і душею» до 15 сцен", t_en: "Expanding Between the World and the Soul to 15 scenes", link: /vystavy/mizh-svitom-i-dusheyu/ }
+  - { k_uk: Далі, k_en: Next, t_uk: "«Під уніформою» збирається в тур", t_en: "Under the Uniform gets ready to tour", link: /vystavy/under-the-uniform/ }
+  - { k_uk: "2027", k_en: "2027", t_uk: "Прем’єра «Маленької дівчинки» в Києві", t_en: "Little Girl premieres in Kyiv", link: /vystavy/malenka-divchynka/ }
+# «Наші вистави» на головній: великі кадри, інші, ніж на першому екрані
+panels:
+  - { production: promova, image: /uploads/promova-2026-11.jpg, pos: 50% 40% }
+  - { production: under-the-uniform, image: /uploads/utu-pokaz-09.jpg, pos: 55% 20% }
+  - { production: mizh-svitom-i-dusheyu, image: /uploads/msid-show-1.jpg, pos: 42% 50% }
 tagline_uk: Незалежна театральна компанія. Київ
 tagline_en: An independent theatre company in Kyiv
 contacts:

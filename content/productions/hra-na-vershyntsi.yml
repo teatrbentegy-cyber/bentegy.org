@@ -64,3 +64,6 @@ gallery:
 - image: /uploads/vershynka-13.jpg
 - image: /uploads/vershynka-07.jpg
 photo_credit: Анастасія Правік / Anastasiia Pravik
+# кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
+tone: "#3f7a1f"
+light: "#1a2c12"

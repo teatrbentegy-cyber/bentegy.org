@@ -748,7 +748,7 @@ def lang_switch(lang, other_href):
     return f'<div class="lsw" role="group" aria-label="Мова / Language">{"".join(items)}</div>'
 
 
-def head(lang, key, title, desc, paths, body_cls="", og="", ld=None, noindex=False, tix=None):
+def head(lang, key, title, desc, paths, body_cls="", og="", ld=None, noindex=False, tix=None, light=""):
     t = T[lang]
     # header «Квитки»: on a show page with tickets on sale it leads straight to the ticket page (counted as ticket_click)
     tix_a = f'<a class="tix" href="{e(tix["ticket_url"])}" target="_blank" rel="noopener" data-provider="{provider(tix["ticket_url"])}" data-show="{e(tix.get("production") or "")}">{t["tickets"]}</a>' if tix else f'<a class="tix" href="{url("afisha", lang)}">{t["tickets"]}</a>'
@@ -791,10 +791,10 @@ def head(lang, key, title, desc, paths, body_cls="", og="", ld=None, noindex=Fal
 <link rel="preload" href="/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS_INLINE}</style>
 </head>
-<body class="{body_cls}">
+<body class="{body_cls}"{f' style="--k:{light}"' if light else ""}>
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top" id="hd">
-  <a class="logo" href="{url('home', lang)}" aria-label="{t['name']}"><img id="mk" src="/brand/ch/znak.svg" alt="" width="55" height="54"></a>
+  <a class="logo" href="{url('home', lang)}" aria-label="{t['name']}"><img id="mk" src="/brand/ch/znak.svg" alt="" width="55" height="54"><span>{t['name']}<i>{"Київ" if lang == "uk" else "Kyiv"}</i></span></a>
   <nav aria-label="{'Головне меню' if lang == 'uk' else 'Main menu'}">{top_nav(lang, key)}</nav>
   <a class="lang" href="{paths[1]}" hreflang="{o}" lang="{o}" title="{'English' if lang == 'uk' else 'Українською'}"><span class="lf">{'English' if lang == 'uk' else 'Українською'}</span><span class="ls" aria-hidden="true">{'EN' if lang == 'uk' else 'UA'}</span></a>
   {tix_a}
@@ -805,8 +805,8 @@ def head(lang, key, title, desc, paths, body_cls="", og="", ld=None, noindex=Fal
 """
 
 
-def foot(lang, extra="", ch=True, give=True):
-    """extra: що стоїть перед підпискою; ch: чи показувати персонажа з квитком (біля «Під уніформою» і «Між світом і душею» ні)."""
+def foot(lang, extra="", ch=False, give=True):
+    """ch: персонаж, що звисає над підпискою (головна, новини, афіша, контакти; на сторінках вистав його немає)."""
     t = T[lang]
     c = SETTINGS["contacts"]
     o = SETTINGS["organization"]
@@ -814,7 +814,7 @@ def foot(lang, extra="", ch=True, give=True):
     yt_li = f'<li><a href="{c["youtube"]}">YouTube</a></li>' if c.get("youtube") else ""
     return f"""{extra}{join_block(lang, ch, give)}</main>
 <footer class="ft gut max">
-  <div class="cols"><div class="fl"><img src="/brand/ch/znak.svg" alt="" width="112" height="110" loading="lazy"><b>{t['name']}</b></div>
+  <div class="cols"><div class="fl"><b>{t['name']}</b><a class="ln" href="{'/en/' if lang == 'uk' else '/'}" hreflang="{other(lang)}" lang="{other(lang)}">{'English' if lang == 'uk' else 'Українською'}</a></div>
     <div><h2>{t['sections']}</h2><ul>{links}</ul></div>
     <div><h2>{t['connect']}</h2><ul>
       <li><small>{'Театр' if lang == 'uk' else 'Theatre'}</small><a href="mailto:{c.get('theatre') or c['team']}">{c.get('theatre') or c['team']}</a></li>
@@ -839,17 +839,18 @@ def foot(lang, extra="", ch=True, give=True):
 """
 
 
-def join_block(lang, ch=True, give=True):
-    """Кінець кожної сторінки: запис на нові дати й підтримка."""
+HANG = open(f"{ROOT}/static/brand/ch/zhyvyi.svg", encoding="utf-8").read().replace('role="img"', 'class="hang" aria-hidden="true"')
+HANG = re.sub(r' aria-label="[^"]*"', "", HANG)
+
+
+def join_block(lang, ch=False, give=True):
+    """Фінал кожної сторінки: запис на нові дати, під ним рядок підтримки."""
     uk = lang == "uk"
-    pic = '<img src="/brand/ch/kvytok.svg" alt="" width="322" height="250" loading="lazy">' if ch else ""
     cur = "uah" if uk else "eur"
     q = SUPPORT.get(f"quick_{cur}") or []
-    amts = "".join(f'<a href="{url("support", lang)}?sum={v}">{f"{v} ₴" if uk else f"€{v}"}</a>' for v in q[:4])
-    if not give:  # на «Підтримати» вибір суми вже є вгорі
-        return f'<section class="join"><div class="jn">{pic}{newsletter_form(lang)}</div></section>'
-    return f"""<section class="join"><div class="jn">{pic}{newsletter_form(lang)}</div>
-<div class="js"><h2>{'Підтримати театр' if uk else 'Support the theatre'}</h2><p>{'Мета на 2027 рік: гастролі Європою й нові прем’єри в Києві. Внесок іде просто в роботу.' if uk else 'Our goal for 2027: a European tour and new premieres in Kyiv. Your gift goes straight into the work.'}</p><div class="sum">{amts}</div></div></section>"""
+    amts = "".join(f'<a href="{url("support", lang)}?sum={v}">{f"{v:,} ₴".replace(",", " ") if uk else f"€{v}"}</a>' for v in q[:4])
+    sup = f"""<div class="js"><h2>{'Підтримати театр' if uk else 'Support the theatre'}</h2><p>{'Внесок іде просто в роботу: тур 2027 і нові прем’єри в Києві.' if uk else 'Your gift goes straight into the work: the 2027 tour and new premieres in Kyiv.'}</p><div class="sum">{amts}</div></div>""" if give else ""
+    return f"""<section class="join{' end' if ch == "end" else ' ch' if ch else ''}"><div class="jn">{newsletter_form(lang)}</div>{stage("kinets", "send") if ch == "end" else HANG if ch else ''}{sup}</section>"""
 
 
 def newsletter_form(lang, sid="nl"):
@@ -879,7 +880,7 @@ def consent_banner(lang):
     if not (SETTINGS.get("ga4") or "").strip():
         return ""
     uk = lang == "uk"
-    return f"""<div class="cookie" id="cookie" hidden role="dialog" aria-label="{'Згода на аналітику' if uk else 'Analytics consent'}"><p>{'Ми рахуємо відвідування через Google Analytics і вимірюємо ефективність реклами через Google Ads, щоб краще планувати покази. Дані знеособлені.' if uk else 'We count visits with Google Analytics and measure our ads with Google Ads to plan our performances better. We only see aggregated statistics.'} <a href="{url('privacy', lang)}">{'Детальніше' if uk else 'Details'}</a></p>
+    return f"""<div class="cookie" id="cookie" hidden role="dialog" aria-label="{'Згода на аналітику' if uk else 'Analytics consent'}"><p>{'Google Analytics і Google Ads допомагають нам рахувати відвідування. Дані знеособлені.' if uk else 'Google Analytics and Google Ads help us count visits. We only see aggregated data.'} <a href="{url('privacy', lang)}">{'Детальніше' if uk else 'Details'}</a></p>
 <div><button type="button" class="tix" data-consent="yes">{'Погоджуюсь' if uk else 'Accept'}</button><button type="button" class="tbo" data-consent="no">{'Лише необхідне' if uk else 'Essential only'}</button></div></div>"""
 
 
@@ -941,6 +942,26 @@ def schedule(events, lang, group=True):
     return "\n".join(out)
 
 
+def past_shows(lang, slug=""):
+    """«Уже зіграли»: минулі покази з content/events; у загальному списку ще й прем'єри вистав, для яких окремих показів немає."""
+    uk = lang == "uk"
+    rows = [(ev["date"], f'{ev["date"].day} {MONTHS[lang][ev["date"].month - 1]} {ev["date"].year}', ev.get("production"), ", ".join(x for x in (L(ev, "venue", lang), L(ev, "city", lang), "робоча версія" if lang == "uk" and "робоча" in L(ev, "label", lang) else "work in progress" if "work in progress" in L(ev, "label", lang) else "") if x))
+            for ev in ALL_EVENTS if ev["date"] < TODAY and not ev.get("date_note_uk") and (not slug or ev.get("production") == slug)]
+    if not slug:
+        have = {x[2] for x in rows}
+        for p in PRODUCTIONS:
+            d = premiere_date(p)
+            if d and d < TODAY and p["slug"] not in have and p.get("status") in ("repertoire", "produced", "event"):
+                b = re.sub(r"^\d{1,2}:\d{2}, |, \d+ \S+$", "", L(p, "premiere", lang).partition(", ")[2])
+                rows.append((d, f"{d.day} {MONTHS[lang][d.month - 1]} {d.year}", p["slug"], b))
+    rows.sort(key=lambda x: x[0], reverse=True)
+    out = [(b, c, d) for _, b, c, d in rows]
+    if not out:
+        return ""
+    li = "".join(f"""<li><span>{e(a)}</span><b>{f'<a href="{show_url(c, lang)}">{e(L(BY_SLUG[c], "title", lang))}</a>' if not slug and c in BY_SLUG else e(b)}</b>{f'<em>{e(b)}</em>' if not slug else ''}</li>""" for a, c, b in out)
+    return f'<section class="blk past"><div class="bhd"><h2>{"Уже зіграли" if uk else "Already played"}</h2></div><ul>{li}</ul></section>'
+
+
 def upcoming_tag(p, lang):
     """"Прем'єра 11 грудня" once a date is set, otherwise the generic "Прем'єра скоро"."""
     nxt = [ev for ev in EVENTS if ev.get("production") == p.get("slug")]
@@ -982,20 +1003,51 @@ def prod_rows(items, lang):
 
 def tour_band(lang, title):
     uk = lang == "uk"
-    m = SETTINGS["contacts"]["team"]
-    return f"""<section class="tour"><h2>{title}</h2><div><p>{'Відкриті до запрошень на 2027 рік. Вистава легко подорожує, а ми відповідаємо на листи особисто.' if uk else 'Available for touring in 2027. The show travels light, and we answer every email in person.'}</p><p class="tl"><a href="mailto:{m}">{'Запросити виставу' if uk else 'Invite the show'}</a><a href="/press/under-the-uniform-tour-pack.pdf" download>{'Тур-пакет, PDF англійською' if uk else 'Tour pack, PDF'}</a></p></div>
+    m = SETTINGS["contacts"]["producer"]  # та сама адреса, що в тур-пакеті
+    return f"""<section class="tour" data-light="#050506"><h2>{title}</h2><div><p>{'Відкриті до запрошень на 2027 рік. Вистава легко подорожує, а ми відповідаємо на листи особисто.' if uk else 'Available for touring in 2027. The show travels light, and we answer every email in person.'}</p><p class="tl"><a class="btn dk" href="mailto:{m}?subject={urllib.parse.quote("Under the Uniform: запрошення" if uk else "Under the Uniform: invitation")}">{'Запросити виставу' if uk else 'Invite the show'}</a><a href="/press/under-the-uniform-tour-pack.pdf" download>{'Тур-пакет, PDF англійською' if uk else 'Tour pack, PDF'}</a></p></div>
 <div class="tim">{img('/uploads/utu-promo-hero.jpg', 'Чотири актори вистави «Під уніформою»' if uk else 'The four actors of Under the Uniform', '100vw')}</div></section>"""
 
 
+MARK = open(f"{ROOT}/static/brand/personazh/logo.svg", encoding="utf-8").read().replace('viewBox="-160 -60 960 890"', 'viewBox="-36 222 605 590" aria-hidden="true"')
+
+
+def big_mark():
+    """Великий офіційний логотип на перших екранах внутрішніх сторінок."""
+    return f'<div class="bm on">{MARK}</div>'
+
+
+def stage(act, cls=""):
+    """Місце, де може з'явитися персонаж. На екрані він завжди один; рухом керує site.js, малюнки в /brand/personazh/ruh.json."""
+    return f'<div class="stg {cls}" data-a="{act}" aria-hidden="true"><svg viewBox="-160 -60 960 890"></svg></div>'
+
+
+def walk(back=False):
+    """Доріжка між розділами: він іде, поки людина гортає."""
+    return f'<div class="walk{" bk" if back else ""}">{stage("ide")}</div>'
+
+
+def spot(act):
+    """Окреме місце на внутрішній сторінці (афіша без дат, 404, квиток куплено): готовий скрипт personazh.js."""
+    return f'<div class="personazh spot" data-ruh="{act}" data-raz aria-hidden="true"></div><script src="/brand/personazh/personazh.js" defer></script>'
+
+
 def hero_slide(h, lang, eager=False):
-    p = BY_SLUG[h["production"]]
+    p = BY_SLUG.get(h.get("production")) or {"title_uk": "Глядачка сміється в залі", "title_en": "An audience member laughing", "tone": "#730302"}
     tel = h.get("image_tel") if h.get("image_tel") in IMG_DONE else ""
     src = ""
     if tel:
         stem, made, _ = IMG_DONE[tel]
-        src = f'<source media="(max-width:760px)" type="image/webp" srcset="{", ".join(f"/img/{stem}-{k}.webp {z[0]}w" for k, z in made)}" sizes="100vw">'
-    pic = img(h["image"], L(p, "title", lang), "100vw", eager=eager).replace("<picture>", "<picture>" + src)
-    return f'<div class="hs{" z-" + h["zoom"] if h.get("zoom") else ""}{" on" if eager else ""}" style="--p:{e(h.get("pos") or "50% 50%")};--pt:{e(h.get("pos_tel") or h.get("pos") or "50% 50%")}">{pic}</div>'
+        src = f'<source media="(max-width:760px)" type="image/webp" srcset="{", ".join(f"/img/{stem}-{k}.webp {z[0]}w" for k, z in made)}" sizes="80vw">'
+    pic = img(h["image"], L(p, "title", lang), "(max-width:760px) 90vw, 66vw", eager=eager).replace("<picture>", "<picture>" + src)
+    return f'<div class="hs{" on" if eager else ""}" data-tone="{e(p.get("tone") or "")}" data-act="{e(h.get("act") or "")}" style="--p:{e(h.get("pos") or "50% 50%")};--pt:{e(h.get("pos_tel") or h.get("pos") or "50% 50%")}">{pic}</div>'
+
+
+def hero_status(h, lang):
+    """Рядок стану: найближча дата, якщо вона є, інакше status із site.yml."""
+    ev = next((x for x in EVENTS if x.get("production") == h["production"] and not x.get("date_note_uk")), None)
+    if ev:
+        return f'{"Найближчий показ" if lang == "uk" else "Next performance"}: {ev["date"].day} {MONTHS[lang][ev["date"].month - 1]}, {L(ev, "venue", lang).split(",")[0]}'
+    return L(h, "status", lang)
 
 
 def hero_title(p, lang):
@@ -1121,7 +1173,7 @@ def news_title(m, lang):
 
 def news_feed():
     """Усе живе одним потоком: новини, тексти, вибрані публікації, пресрелізи й нотатки процесу, від найсвіжішого."""
-    return sorted([m for m in MEDIA if not m.get("listing")] + PROCESS, key=lambda m: m["date"], reverse=True)
+    return sorted(MEDIA + PROCESS, key=lambda m: m["date"], reverse=True)
 
 
 def page_home(lang):
@@ -1131,42 +1183,57 @@ def page_home(lang):
     hero = [h for h in (SETTINGS.get("hero") or []) if h.get("production") in BY_SLUG and h.get("image") in IMG_DONE]
     _next = {ev.get("production"): i for i, ev in reversed(list(enumerate(EVENTS)))}
     hero.sort(key=lambda h: _next.get(h["production"], 99))  # є дати: першою стоїть вистава, яку грають найближче
-    slides = "".join(hero_slide(h, lang, i == 0) for i, h in enumerate(hero))
-    texts, tabs = "", ""
+    slides = "".join(hero_slide(h, lang, False) for h in hero)
+    th = SETTINGS.get("theatre") or {}
+    th["act"] = "vitaietsia"
+    slides = hero_slide(th, lang, True) + slides
+    ev0 = EVENTS[0] if EVENTS else None
+    th_st = (f'{"Найближчий показ" if uk else "Next performance"}: {ev0["date"].day}\u00a0{MONTHS[lang][ev0["date"].month - 1]}, {L(BY_SLUG.get(ev0.get("production")) or ev0, "title", lang)}' if ev0 else "")
+    texts = f"""<div class="ht st on"><h1>{e(L(th, "title", lang))}</h1><div class="hr"><p class="hk">{e(L(th, "text", lang))}</p><p class="hst">{e(th_st)}</p><a class="btn" href="{url('afisha', lang) if ev0 else '#shows'}">{("Квитки" if ev0 else "Наші вистави") if uk else ("Tickets" if ev0 else "Our productions")}</a></div></div>"""
+    tabs = f'<button type="button" aria-current="true">{"Театр" if uk else "Theatre"}</button>'
     for i, h in enumerate(hero):
         p = BY_SLUG[h["production"]]
-        ev = next((x for x in EVENTS if x.get("production") == p["slug"] and not x.get("date_note_uk")), None)
-        go = (f'<a class="ln" href="{show_url(p["slug"], lang)}">{("Квитки на " if uk else "Tickets, ") + str(ev["date"].day) + " " + MONTHS[lang][ev["date"].month - 1]}</a>' if ev
-              else f'<a class="ln" href="{show_url(p["slug"], lang)}">{"Про виставу" if uk else "About the show"}</a>')
-        texts += f'<div class="ht{" on" if i == 0 else ""}"><h2>{hero_title(p, lang)}</h2><p>{e(L(p, "hook", lang) or L(p, "summary", lang))}</p>{go}</div>'
-        tabs += f'<button type="button" aria-current="{"true" if i == 0 else "false"}" aria-label="{e(L(p, "title", lang))}">{e(L(p, "title", lang))}</button>'
+        on = any(x.get("production") == p["slug"] and not x.get("date_note_uk") for x in EVENTS)
+        texts += f"""<div class="ht"><h2>{e(L(p, "title", lang))}</h2><div class="hr"><p class="hk">{e(L(p, "hook", lang) or L(p, "summary", lang))}</p><p class="hst">{e(hero_status(h, lang))}</p><a class="btn" href="{show_url(p["slug"], lang)}">{("Квитки" if on else "Про виставу") if uk else ("Tickets" if on else "About the show")}</a></div></div>"""
+        tabs += f'<button type="button" aria-current="false">{e(L(p, "title", lang))}</button>'
     feed = [m for m in news_feed() if m.get("type") in ("news", "text", "release", "article") or m.get("image")]
     top = next((m for m in feed if m.get("type") in ("news", "text") and news_img(m)), None)
     rest, seen_p = [], set()
     for m in feed:  # різні історії: не більше однієї нотатки процесу про ту саму виставу
         k = (m.get("production"), bool(m.get("type")))
-        if m is top or not news_img(m) or (not m.get("type") and k in seen_p):
+        if m is top or m.get("listing") or not news_img(m) or (not m.get("type") and k in seen_p):
             continue
         seen_p.add(k)
         rest.append(m)
     lead = f"""<a class="lead" {news_href(top, lang)}><span class="f">{img(news_img(top), "", "(max-width:760px) 100vw, 58vw")}</span>{news_when(top, lang)}<h3>{e(glue(news_title(top, lang)))}</h3><p>{e(L(top, "lead", lang))}</p></a>""" if top else ""
     items = "".join(f"""<li><a {news_href(m, lang)}><div>{news_when(m, lang)}<h3>{e(glue(news_title(m, lang)))}</h3></div><span class="f">{img(news_img(m), "", "(max-width:760px) 34vw, 14vw")}</span></a></li>""" for m in rest[:4])
+    now = "".join(f'<a href="{e(loc_href(n.get("link") or "/", lang))}"><span>{e(L(n, "k", lang))}</span><b>{e(glue(L(n, "t", lang)))}</b></a>' for n in SETTINGS.get("now") or [])
+    now = f'<nav class="nowb" data-light="#050506" aria-label="{"Зараз у Бентегах" if uk else "Now at Bentegy"}">{now}</nav>' if now else ""
+    cov = [m for m in MEDIA if m["type"] == "article" and m not in rest[:4]][:3]
+    cov_h = f"""<div class="covs"><div class="bhd"><h3>{'Про нас пишуть' if uk else 'What others write'}</h3><a class="ln" href="{mtype_url('article', lang)}">{'Усі публікації' if uk else 'All coverage'}</a></div><div class="cov3">{"".join(f'<a {news_href(m, lang)}>{news_when(m, lang)}<b>{e(glue(L(m, "title", lang)))}</b></a>' for m in cov)}</div></div>""" if cov else ""
     dates = f"""<section class="blk dates"><div class="bhd"><h2>{t['next']}</h2><a class="ln" href="{url('afisha', lang)}">{t['all_dates']}</a></div>{schedule(EVENTS[:5], lang, group=False)}</section>""" if EVENTS else ""
-    own = [BY_SLUG[k] for k in ("under-the-uniform", "mizh-svitom-i-dusheyu", "promova") if k in BY_SLUG]
+    own = ""
+    for i, x in enumerate(SETTINGS.get("panels") or []):
+        p = BY_SLUG.get(x.get("production"))
+        if not p or x.get("image") not in IMG_DONE:
+            continue
+        own += f"""<article class="pan{' r' if i % 2 else ''}" data-light="{e(p.get('light') or '')}"><a class="pf" href="{show_url(p['slug'], lang)}" tabindex="-1" aria-hidden="true" style="--p:{e(x.get('pos') or '50% 50%')}">{img(x['image'], '', '(max-width:760px) 130vw, 66vw')}</a><div><h3><a href="{show_url(p['slug'], lang)}">{e(glue(L(p, 'title', lang)))}</a></h3><p>{e(L(p, 'summary', lang))}</p><p class="mu">{e(L(p, 'genre', lang))}</p><a class="ln" href="{show_url(p['slug'], lang)}">{'Про виставу' if uk else 'About the show'}</a></div></article>"""
     prod = [p for p in PRODUCTIONS if p.get("status") in ("produced", "development") and p["slug"] != "koni-za-viknom"]
     pk = by_author("pavlo-koval")
     pk_rows = "".join(f'<a href="{media_url(m["slug"], lang)}">{news_when(m, lang).split(", ")[0].replace("</time>", "") + "</time>"}<h3>{e(glue(L(m, "title", lang)))}</h3></a>' for m in pk[:4])
     body = f"""
-<h1 class="vh">{t['name']}</h1>
-<section class="hero2" aria-label="{t['shows'] if t.get('shows') else t['nav']['shows']}">{slides}<div class="hts">{texts}</div><div class="hx" role="group" aria-label="{t['nav']['shows']}">{tabs}</div></section>
+<section class="hero2" style="--t:#730302" aria-label="{t['shows'] if t.get('shows') else t['nav']['shows']}">{slides}<div class="bm on lg">{MARK}</div>{stage("hero", "hst0")}<div class="hts">{texts}</div><div class="hx" role="group" aria-label="{t['nav']['shows']}">{tabs}</div></section>
+{now}
 {dates}
-<section class="blk" id="new" data-mk="z-chytaie"><div class="bhd"><h2>{'Що нового' if uk else 'What’s new'}</h2><a class="ln" href="{url('media', lang)}">{'Усі новини' if uk else 'All news'}</a></div><div class="news2">{lead}<ul>{items}</ul></div></section>
-<section class="blk who" data-mk="znak"><p class="big">{'Бентеги: незалежний театр у Києві. Ми ведемо чесний, майже голий діалог із&nbsp;глядачем, якому не&nbsp;байдуже.' if uk else 'Bentegy is an independent theatre in Kyiv. We hold an honest, almost naked conversation with an audience that cares.'}</p><a class="ln" href="{url('about', lang)}">{'Хто ми' if uk else 'Who we are'}</a>
-  <img class="riad" src="/brand/ch/riad.svg" alt="" width="1370" height="501" loading="lazy"></section>
-<section class="blk" data-mk="znak"><div class="bhd"><h2>{'Наші вистави' if uk else 'Our productions'}</h2><a class="ln" href="{url('shows', lang)}">{t['all_shows']}</a></div><div class="rep">{''.join(card(p, lang) for p in own)}</div>
-  <div class="prow"><h3>{'Ми продюсуємо' if uk else 'We produce'}</h3>{prod_rows(prod, lang)}</div></section>
+<section class="blk" id="new" data-mk="z-chytaie" data-light="#050506"><div class="bhd"><h2>{'Що нового' if uk else 'What’s new'}</h2><a class="ln" href="{url('media', lang)}">{'Усі новини' if uk else 'All news'}</a></div><div class="news2">{lead}<ul>{items}</ul></div>{cov_h}</section>
+{walk()}
+<section class="blk who" data-mk="znak" data-light="#050506"><div><p class="big">{e(L(ABOUT, 'lead', lang).split('. ')[0])}.</p><a class="ln" href="{url('about', lang)}">{'Хто ми' if uk else 'Who we are'}</a></div>{stage('stoit', 'swho')}</section>
+<section class="blk own" id="shows" data-mk="znak"><div class="bhd"><h2>{'Наші вистави' if uk else 'Our productions'}</h2><a class="ln" href="{url('shows', lang)}">{t['all_shows']}</a></div>{own}
+  <div class="prow" data-light="#050506"><h3>{'Ми продюсуємо' if uk else 'We produce'}</h3>{prod_rows(prod, lang)}</div></section>
 {tour_band(lang, '«Під уніформою» збирається в&nbsp;тур' if uk else 'Under the Uniform is ready to tour')}
 <section class="blk pavlo" data-mk="z-chytaie"><div class="f">{img(PRODUCER.get('photo'), L(PRODUCER, 'name', lang), '(max-width:760px) 100vw, 42vw')}</div><div><h2>{'Павло пише' if uk else 'Pavlo writes'}</h2><p class="mu"><a href="{url('producer', lang)}">{L(PRODUCER, 'name', lang)}</a>, {'засновник і продюсер театру.' if uk else 'founder and producer.'}</p><div class="tlist2">{pk_rows}</div></div></section>
+{walk(True)}
+<button type="button" class="mstop" data-on="{'Пустити рух' if uk else 'Start motion'}" data-off="{'Зупинити рух' if uk else 'Stop motion'}" hidden>{'Зупинити рух' if uk else 'Stop motion'}</button>
 """
     hd = L(ABOUT, "lead", lang)
     o = other(lang)
@@ -1174,7 +1241,7 @@ def page_home(lang):
     if _np:  # home page gets its own search snippet: what is on next (the full company lead stays on "Про театр")
         hd = (f"Незалежна театральна компанія з Києва. Найближче: «{L(_np, 'title', lang)}», {upcoming_tag(_np, lang)}. Афіша, вистави й квитки." if lang == "uk"
               else f"An independent theatre company from Kyiv. Coming up: {L(_np, 'title', lang)}, {upcoming_tag(_np, lang)}. Programme, productions and tickets.")
-    return head(lang, "home", "", hd, (url("home", lang), url("home", o)), "home", ld=[ld_org(lang)] + ld_events(EVENTS, lang)) + body + foot(lang)
+    return head(lang, "home", "", hd, (url("home", lang), url("home", o)), "home", ld=[ld_org(lang)] + ld_events(EVENTS, lang), light="") + body + foot(lang, ch="end")
 
 
 def page_afisha(lang):
@@ -1182,7 +1249,13 @@ def page_afisha(lang):
     intro = ("Усі найближчі покази Театру Бентеги та вистав, які ми продюсуємо. Квитки продаються через різних операторів, кнопка біля кожної дати веде на потрібний сайт. Кошти від квитків ідуть на статутну діяльність неприбуткової ГО «В РЕСУРСІ»: нові вистави, гонорари команди й покази."
              if lang == "uk" else
              "All upcoming performances by Bentegy Theatre and the productions we produce. Tickets are sold through different operators; the button next to each date takes you to the right one. Ticket income supports the work of our non-profit, In the Resource: new productions, fair pay for the team, and performances.")
-    body = page_head(t["nav"]["afisha"], intro) + f'<section class="gut max" style="padding-bottom:clamp(40px,6vw,80px)">{schedule(EVENTS, lang)}</section>'
+    if EVENTS:
+        body = page_head(t["nav"]["afisha"], intro) + f'<section class="gut max">{schedule(EVENTS, lang)}</section>'
+    else:
+        body = page_head(t["nav"]["afisha"], "Нові дати ще попереду. Залиште пошту внизу, і ми покличемо вас першими." if lang == "uk" else "New dates are on their way. Leave your email below and we will call you first.")
+    if not EVENTS:
+        body += f'<div class="gut">{spot("sumuie")}</div>'
+    body += past_shows(lang)
     return head(lang, "afisha", t["nav"]["afisha"], intro, (url("afisha", lang), url("afisha", other(lang))), ld=ld_events(EVENTS, lang) or None) + body + foot(lang)
 
 
@@ -1226,12 +1299,14 @@ def page_show(p, lang):
     hs = next((h for h in (SETTINGS.get("hero") or []) if h.get("production") == p["slug"] and h.get("image") in IMG_DONE), None)
     _on = any(ev.get("production") == p["slug"] for ev in EVENTS)
     call = "" if _on or p.get("status") in ("event", "archive") else f'<a class="ln" href="#nl">{"Покличте мене на показ" if lang == "uk" else "Tell me when it plays"}</a>'
-    htx = f'<div class="hts one"><div class="ht on"><h1>{hero_title(p, lang)}</h1><p>{e(L(p, "hook", lang) or L(p, "summary", lang))}</p>{call}</div></div>'
+    btn = (f'<a class="btn" href="#tickets">{t["tickets"]}</a>' if _on else "") if _on or p.get("status") in ("event", "archive") else f'<a class="btn" href="#nl">{"Покличте мене на показ" if lang == "uk" else "Tell me when it plays"}</a>'
+    _st = hero_status(hs, lang) if hs else ""
+    tone = e(p.get("tone") or "#a30f08")
+    htx = f'<div class="hts one"><div class="ht on"><h1>{e(title)}</h1><div class="hr"><p class="hk">{e(L(p, "hook", lang) or L(p, "summary", lang))}</p>{f"<p class=hst>{e(_st)}</p>" if _st else ""}{btn}</div></div></div>'
     if hs:
-        top = f'<section class="hero2 one">{hero_slide(hs, lang, True)}{htx}</section>'
+        top = f'<section class="hero2 one" style="--t:{tone}">{hero_slide(hs, lang, True)}{big_mark()}{htx}</section>'
     elif cover and cover in IMG_DONE:
-        _w, _h = IMG_DONE[cover][2]
-        top = f'<section class="hero2 one cov{" port" if _h > _w else ""}"><div class="hs on" style="--p:{e(p.get("cover_pos") or "50% 50%")};--pt:{e(p.get("cover_pos") or "50% 50%")}">{img(cover, title, "100vw", eager=True)}</div>{htx}</section>'
+        top = f'<section class="hero2 one" style="--t:{tone}">{big_mark()}<div class="hs on" style="--p:{e(p.get("cover_pos") or "50% 50%")};--pt:{e(p.get("cover_pos") or "50% 50%")}">{img(cover, title, "100vw", eager=True)}</div>{htx}</section>'
     else:
         top = f'<header class="ph gut max"><div class="phr"><h1>{e(title)}</h1></div><div class="lead"><p>{e(L(p, "hook", lang) or L(p, "summary", lang))}</p></div></header>'
     nxt = [ev for ev in EVENTS if ev.get("production") == p["slug"] and not ev.get(f"date_note_{lang}")]
@@ -1262,10 +1337,10 @@ def page_show(p, lang):
         def _nph(n):
             if not uk_: return f"{n} photo" + ("" if n == 1 else "s")
             return f"{n} фото"
-        chips = "".join(f'<a href="#foto-{e(c["id"])}">{e(c["title"])}<small>{len(c["items"])}</small></a>' for c in chapters)
-        gal_html = f'<nav class="gnav" aria-label="{"Розділи фото" if uk_ else "Photo chapters"}">{chips}</nav>' + "".join(
-            f'<div class="gch" id="foto-{e(c["id"])}"><div class="gch-h"><h3>{e(c["title"])}</h3><p>{e(c["meta"]) if c["meta"] else ""}</p><span>{_nph(len(c["items"]))}</span></div><div class="gal">{"".join(c["items"])}</div></div>'
-            for c in chapters)
+        def _ch(c):
+            return f'<div class="gch" id="foto-{e(c["id"])}"><div class="gch-h"><h3>{e(c["title"])}</h3><p>{e(c["meta"]) if c["meta"] else ""}</p><span>{_nph(len(c["items"]))}</span></div><div class="gal" tabindex="0" role="region" aria-label="{e(c["title"])}">{"".join(c["items"])}</div></div>'
+        _n = sum(len(c["items"]) for c in chapters)
+        gal_html = _ch(chapters[0]) + (f'<details class="gmore"><summary class="btn">{"Усі фото" if uk_ else "All photos"}: {_n}</summary>{"".join(_ch(c) for c in chapters[1:])}</details>' if len(chapters) > 1 else "")
     else:
         gal_html = f'<div class="gal">{"".join(gal_items)}</div>'
     pc = f'<p class="credit-line">{"Фото" if lang == "uk" else "Photo"}: {e(bi(p.get("photo_credit"), lang))}</p>' if p.get("photo_credit") else ""
@@ -1274,12 +1349,13 @@ def page_show(p, lang):
 <div class="gut max"><dl class="facts">{facts_h}</dl></div>
 <section class="blk about2"><div class="prose">{mdh(L(p, 'description', lang))}</div>{clips_html(p, lang)}</section>
 {f'<section class="sec gut max" id="visit" style="padding-top:0"><div class="sh"><h2>{"Перед візитом" if lang == "uk" else "Before you go"}</h2></div><div class="two"><span></span><div class="prose">{mdh(L(p, "visit", lang))}</div></div></section>' if L(p, "visit", lang) and nxt else ''}
+{show_quotes(p, lang)}
 {f'<section class="sec gut max" id="foto" style="padding-top:0"><div class="sh"><h2>{t["photos"]}</h2></div>{gal_html}{pc}</section>' if gal_items else ''}
 {support_box(p, lang)}
 {f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{"Історія проєкту" if lang == "uk" else "The story so far"}</h2></div><div class="two"><span></span><div class="prose">{mdh(L(p, "history", lang))}</div></div></section>' if L(p, "history", lang) else ''}
-{show_quotes(p, lang)}
 {'' if not evs else f"""<section class="sec gut max" id="dates" style="padding-top:0"><div class="sh"><h2>{t['dates']}</h2><a class="more" href="{url('afisha', lang)}">{t['all_dates']}</a></div>{schedule(evs, lang, group=False)}</section>"""}
 {f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{("Учасники й команда" if lang == "uk" else "Participants and team") if is_ev else t["credits"]}</h2></div><dl class="credits" style="margin-top:28px">{credits}</dl></section>' if credits else ''}
+{past_shows(lang, p["slug"])}
 {funding_box(p, lang)}
 {media_strip(sorted([m for m in MEDIA if m.get("production") == p["slug"]], key=lambda m: (not m.get("featured"), -m["date"].toordinal())), lang, 'Новини вистави' if lang == 'uk' else 'News about the show', url('media', lang), 'Усі новини' if lang == 'uk' else 'All news', top0=True)}
 {presenters_box(p, lang)}
@@ -1315,7 +1391,7 @@ def page_show(p, lang):
         nx = up[0]
         desc = desc.rstrip(".") + ". " + (f"Найближчий показ — {nx['date'].day} {MONTHS[lang][nx['date'].month - 1]}, {L(nx, 'city', lang)}." if uk else f"Next performance: {nx['date'].day} {MONTHS[lang][nx['date'].month - 1]}, {L(nx, 'city', lang)}.")
     sale = [x for x in up if x.get("ticket_url") and (x.get("status") or "soon") not in ("sold_out", "free", "info")]
-    return head(lang, "shows", seo_title, desc, paths, og=OG_DONE.get(f"{p['slug']}-{lang}"), ld=ld_production(p, [x for x in ALL_EVENTS if x.get("production") == p["slug"]], lang), tix=sale[0] if sale else None) + body + foot(lang, ch=p["slug"] not in ("under-the-uniform", "mizh-svitom-i-dusheyu"))
+    return head(lang, "shows", seo_title, desc, paths, og=OG_DONE.get(f"{p['slug']}-{lang}"), ld=ld_production(p, [x for x in ALL_EVENTS if x.get("production") == p["slug"]], lang), tix=sale[0] if sale else None, light=p.get("light") or "") + body + foot(lang)
 
 
 def support_box(p, lang):
@@ -1416,9 +1492,9 @@ def ticket_box(ev, p, lang, count, evs=None):
                 b_ = cta(x, lang)
             lab_h = f'<p class="tbl">{e(lab)}</p>' if lab else ""
             rows.append(f'<div class="tbr"><div class="tbw">{lab_h}<p class="tbd">{e(xw)}</p></div><div class="tbb">{b_}</div></div>')
-        return f"""<section class="tbox gut max" aria-label="{T[lang]['tickets']}"><div class="tbi tbm">
+        return f"""<section class="tbox gut max" id="tickets" aria-label="{T[lang]['tickets']}"><div class="tbi tbm">
   <div class="tbh"><p class="tbv">{e(L(ev, 'venue', lang))}</p>{price}</div>{''.join(rows)}</div></section>"""
-    return f"""<section class="tbox gut max" aria-label="{T[lang]['tickets']}"><div class="tbi">
+    return f"""<section class="tbox gut max" id="tickets" aria-label="{T[lang]['tickets']}"><div class="tbi">
   <div class="tbw"><p class="tbl">{"Найближчий показ" if uk else "Next performance"}</p><p class="tbd">{e(when)}</p><p class="tbv">{e(L(ev, 'venue', lang))}</p></div>
   {price}<div class="tbb">{''.join(btns)}{more}</div></div></section>"""
 
@@ -1559,7 +1635,9 @@ def page_about(lang):
         nao_h = f"""<section class="sec gut max grp"><div class="sh"><h2>{'Подія сезону' if uk else 'Season highlight'}</h2></div>
   <a class="feat" href="{show_url('naoslip', lang)}"><div class="im">{img(nao.get('cover'), L(nao, 'title', lang), "(max-width:860px) 100vw, 55vw")}</div>
   <div class="tx"><p class="k">{'7 серпня 2026 | КультМотив, Київ' if uk else '7 August 2026 | KultMotyv, Kyiv'}</p><h3>{e(L(nao, 'title', lang))}</h3><p>{e(L(a, 'naoslip', lang))}</p><span class="go">{'Детальніше' if uk else 'Read more'} →</span></div></a></section>"""
-    body = page_head(t["nav"]["about"], L(a, "lead", lang)) + f"""
+    top = f"""<section class="hero2 one" style="--t:#a30f08">{big_mark()}<div class="hs on" style="--p:40% 28%;--pt:38% 30%">{img('/uploads/utu-pokaz-13.jpg', 'Поклін після показу «Під уніформою»' if uk else 'Curtain call after Under the Uniform', '(max-aspect-ratio:3/2) 150vh, 100vw', eager=True)}</div>
+<div class="hts one"><div class="ht on"><h1>{t["nav"]["about"]}</h1><div class="hr ab"><p class="hk">{e(L(a, "lead", lang))}</p></div></div></div></section>"""
+    body = top + f"""
 <section class="sec gut max grp"><div class="sh"><h2>{'Місія' if uk else 'Mission'}</h2></div><div class="two"><span></span><p class="big-lead">{e(L(a, 'mission', lang))}</p></div></section>
 {nao_h}
 <section class="sec gut max grp"><div class="sh"><h2>{'Міжнародна співпраця' if uk else 'International work'}</h2><span class="more">{'Пріоритет 2027' if uk else 'Priority for 2027'}</span></div><div class="two"><span></span><div class="prose">{mdh(L(a, 'intl', lang))}</div></div></section>
@@ -1568,7 +1646,7 @@ def page_about(lang):
 <section class="sec gut max grp"><div class="sh"><h2>{'Партнери' if uk else 'Partners'}</h2></div><div class="chips" style="margin-top:24px">{partners}</div></section>
 {org_block(lang)}
 """
-    return head(lang, "about", t["nav"]["about"], L(a, "lead", lang), (url("about", lang), url("about", other(lang))), ld=[ld_about(lang), ld_ngo(lang)]) + body + foot(lang)
+    return head(lang, "about", t["nav"]["about"], L(a, "lead", lang), (url("about", lang), url("about", other(lang))), ld=[ld_about(lang), ld_ngo(lang)], light="#2c0906") + body + foot(lang)
 
 
 def redirect_page(lang, to):
@@ -1650,7 +1728,7 @@ def page_contact(lang):
     g = "".join(f"<div class='cr'><small>{a}</small><a href='{h}'>{e(v)}</a><p>{e(p)}</p></div>" for a, h, v, p in items)
     lead = "Пишіть нам щодо співпраці, гастролей, продюсування чи медіа. Відповідаємо українською та англійською." if uk else "Get in touch about collaborations, touring, producing or press. We reply in English and Ukrainian."
     body = page_head(t["nav"]["contact"], lead) + f'<section class="gut max" style="padding-bottom:clamp(48px,6vw,96px)"><div class="cgrid cmp">{g}</div></section>'
-    return head(lang, "contact", t["nav"]["contact"], lead, (url("contact", lang), url("contact", other(lang)))) + body + foot(lang)
+    return head(lang, "contact", t["nav"]["contact"], lead, (url("contact", lang), url("contact", other(lang))), light="#730302") + body + foot(lang, ch=True)
 
 
 
@@ -1929,7 +2007,20 @@ def page_media_index(lang, tp=None):
     tabs_h += f'<a href="{url("press", lang)}#releases">{"Пресрелізи" if uk else "Press releases"} →</a>'
     fi = None if tp == "article" else next((m for m in items if m.get("type") in ("news", "text") and news_img(m)), None)
     feat = media_feature(fi, lang) if fi else ""
-    rest = "".join(media_item(m, lang) for m in items if m is not fi)
+    rest, months = "", []
+    for m in items:
+        if m is fi:
+            continue
+        k = (m["date"].year, m["date"].month)
+        if not months or months[-1][0] != k:
+            months.append((k, []))
+        months[-1][1].append(m)
+    for (y, mo), ms in months:
+        own_ = [m for m in ms if tp or not m.get("listing")]
+        cov_ = [m for m in ms if not tp and m.get("listing")]
+        cv = "".join(f'<a {news_href(m, lang)}>{news_when(m, lang)}<b>{e(glue(L(m, "title", lang)))}</b></a>' for m in cov_[:4])
+        more_ = f'<a class="ln" href="{mtype_url("article", lang)}">{"Усі публікації" if uk else "All coverage"}: {len([x for x in MEDIA if x["type"] == "article"])}</a>' if len(cov_) > 4 else ""
+        rest += f"""<section class="mon"><h2>{MONTHS_NOM[lang][mo - 1]}{f" {y}" if y != TODAY.year else ""}</h2><div>{"".join(media_item(m, lang) for m in own_)}{f'<div class="monc"><p class="mu">{"Про нас пишуть" if uk else "What others write"}</p><div class="cov3">{cv}</div>{more_}</div>' if cv else ""}</div></section>"""
     empty = "" if items else f'<p class="empty">{"Перші матеріали зʼявляться найближчим часом." if uk else "First pieces coming soon."}</p>'
     c = SETTINGS["contacts"]
     pitch = f'<aside class="pitch"><p>{"Хочете запропонувати текст про театр — рецензію, есей, інтервʼю?" if uk else "Want to pitch a piece on theatre — a review, an essay, an interview?"}</p><a href="mailto:{c["press"]}">{c["press"]}</a></aside>'
@@ -1939,7 +2030,7 @@ def page_media_index(lang, tp=None):
   {feat}<div class="mlist">{rest}</div>{empty}{pitch}</section>"""
     path = url("media", lang) if not tp else mtype_url(tp, lang)
     alt = url("media", other(lang)) if not tp else mtype_url(tp, other(lang))
-    return head(lang, "media", title, lead, (path, alt), ld=ld_coverage(items, lang) if tp == "article" else None) + body + foot(lang)
+    return head(lang, "media", title, lead, (path, alt), ld=ld_coverage(items, lang) if tp == "article" else None) + body + foot(lang, ch=True)
 
 
 
@@ -2119,7 +2210,7 @@ def page_privacy(lang):
 
 
 def page_404():
-    return head("uk", "home", "404", "Сторінку не знайдено / Page not found", ("/", "/en/"), noindex=True) + f"""<header class="ph gut max"><h1>404</h1>
+    return head("uk", "home", "404", "Сторінку не знайдено / Page not found", ("/", "/en/"), noindex=True) + f"""<header class="ph gut max"><div class="phr"><h1>404</h1>""" + spot("ne-znaie") + f"""</div>
 <div class="lead"><p>Схоже, адреса цієї сторінки змінилася. Почніть з <a href="/">головної</a> або <a href="/afisha/">афіші</a>.</p></div>
 <div class="lead"><p lang="en">This address has changed. Go to the <a href="/en/">home page</a> or the <a href="/en/schedule/">schedule</a>.</p></div></header>
 <section class="gut max" style="padding-bottom:clamp(60px,8vw,120px)"><div class="bact"><a class="tix big" href="/afisha/">Афіша</a><a class="go" href="/vystavy/">Вистави</a><a class="go" href="/en/">English</a></div></section>""" + foot("uk")
@@ -2142,7 +2233,7 @@ def page_thanks(lang):
     c = SETTINGS["contacts"]
     lead = ("Оплату отримано. Чекаємо вас на виставі. Квиток і підтвердження прийдуть на пошту, яку ви вказали під час оплати."
             if uk else "Your payment has been received. We look forward to seeing you. Your ticket and confirmation will arrive at the email you used for payment.")
-    body = page_head("Дякуємо" if uk else "Thank you", lead) + f"""
+    body = page_head("Дякуємо" if uk else "Thank you", lead) + f'<div class="gut">{spot("strybaie")}</div>' + f"""
 <section class="gut max thx"><div id="thx-show" class="tbox" hidden><div class="tbi">
   <div class="tbw"><p class="tbl">{"Ваша вистава" if uk else "Your performance"}</p><p class="tbd" id="thx-title"></p><p class="tbv" id="thx-when"></p><p class="tbv" id="thx-venue"></p></div>
   <div class="tbb"><a class="tix big" id="thx-gcal" target="_blank" rel="noopener" href="#">{"Додати в Google Календар" if uk else "Add to Google Calendar"}</a><a class="tbo" id="thx-ics" href="#" download="bentegy.ics">{"Додати в календар (.ics)" if uk else "Add to calendar (.ics)"} ↓</a></div></div></div>
@@ -2230,6 +2321,7 @@ GOALS = {
 def write(path, content):
     if path.startswith("/en/") and path.endswith("/"):  # English pages send buyers to Concert.ua's English interface
         content = content.replace("https://concert.ua/uk/", "https://concert.ua/en/")
+    content = re.sub(r"(?<=[А-Яа-яІіЇїЄєҐґ])(?:&#x27;|')(?=[А-Яа-яІіЇїЄєҐґ])", "’", content)
     full = os.path.join(OUT, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(OUT, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
