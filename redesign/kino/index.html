@@ -3,67 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Бентеги: перший екран</title>
-<meta name="claude:search" content="Перший екран сайту незалежного театру. Темне сценічне фото на весь екран, угорі велика назва вистави, внизу список чотирьох вистав, який перемикає фото.">
-<style>
-@font-face{font-family:FD;src:url(fonts/fd-cyrillic-400.woff2);font-weight:400;unicode-range:U+0301,U+0400-04FF,U+2116}
-@font-face{font-family:FD;src:url(fonts/fd-latin-400.woff2);font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:FD;src:url(fonts/fd-cyrillic-500.woff2);font-weight:500;unicode-range:U+0301,U+0400-04FF,U+2116}
-@font-face{font-family:FD;src:url(fonts/fd-latin-500.woff2);font-weight:500;unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:FT;src:url(fonts/ft-cyrillic-500.woff2);font-weight:500;unicode-range:U+0301,U+0400-04FF,U+2116}
-@font-face{font-family:FT;src:url(fonts/ft-latin-500.woff2);font-weight:500;unicode-range:U+0000-00FF,U+2000-206F}
-:root{color-scheme:dark;--m:clamp(20px,2.8vw,48px)}*{box-sizing:border-box;margin:0;min-width:0}
-body{background:#050506;color:#f3f1ec;font:500 17px/1.4 FT,system-ui,sans-serif;overflow:hidden}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-:focus-visible{outline:2px solid currentColor;outline-offset:5px}
-.ph{position:fixed;inset:0}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity 1.5s ease,transform 5s cubic-bezier(.2,.7,.2,1)}
-.ph .on{opacity:1;transform:none}
-header{position:fixed;inset:0 0 auto;padding:calc(var(--m)*.8) var(--m);display:flex;align-items:center;gap:34px}
-header .l{margin-right:auto}header .l img{height:38px;display:block}
-header a:not(.l),.go{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s;padding:4px 0}header a:not(.l):hover,.go:hover{background-size:100% 1px}
-#mn{display:none}
-.t{position:fixed;left:var(--m);right:var(--m);top:clamp(120px,15.5vh,170px)}
-.t>div{position:absolute;top:0;left:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
-.t>.on{opacity:1;visibility:visible;transition:opacity 1s .45s}
-h1,h2{font:400 clamp(60px,7vw,128px)/.98 FD,sans-serif;letter-spacing:-.022em;margin-left:-.045em}
-.t p{margin-top:1.5em;max-width:23em;font-size:clamp(17px,1.35vw,21px)}
-.go{display:inline-block;margin-top:1.1em;background-size:100% 1px;font-size:clamp(17px,1.35vw,21px)}
-@media(min-width:761px){.ph .s2{transform:scale(1.32);transform-origin:0 60%}.ph .s2.on{transform:scale(1.27)}.ph .s3{transform:scale(1.2);transform-origin:0 0}.ph .s3.on{transform:scale(1.16)}}
-.ph::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(#0000,#000b)}
-nav.x{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m)*.85);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.x button{padding:14px 0 0;opacity:.78;position:relative;transition:opacity .4s;min-height:44px}.x button::before,.x button::after{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:#f3f1ec55}
-.x button::after{background:#f3f1ec;transform:scaleX(0);transform-origin:0 0}.x button:hover,.x [aria-current=true]{opacity:1}
-.x [aria-current=true]::after{transform:none;animation:g var(--d,8s) linear}@keyframes g{from{transform:scaleX(0)}}
-@media(max-width:760px){
- header a:not(.l){display:none}#mn{display:block;min-height:44px}header{padding-top:14px}header .l img{height:36px}
- .t{top:96px}h1,h2{font-size:14.2vw;line-height:.98}.t{bottom:74px}.t>div{inset:0;display:flex;flex-direction:column;align-items:flex-start}.t p{margin-top:auto;max-width:18em}.t .go{margin-top:.7em}.ph::after{height:46%;background:linear-gradient(#0000,#000c 62%,#000d)}
- nav.x{gap:8px;bottom:22px}.x button{font-size:0;min-height:30px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
+<title>Бентеги: нова головна</title>
+<meta name="claude:search" content="Прототип головної сторінки незалежного театру. Чотири вистави на весь екран, свіжі новини, вистави власні й спродюсовані, гастролі 2027, тексти Павла Коваля, запис на покази та підтримка. Українською й англійською.">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="ph"></div>
-<header><a class="l" href="#"><img src="img/logo.png" alt="Бентеги"></a><a href="#">Вистави</a><a href="#">Новини</a><a href="#">Люди</a><a href="#">Підтримати</a><a href="#">English</a><button type="button" id="mn">Меню</button></header>
-<main class="t"></main>
-<nav class="x" aria-label="Вистави"></nav>
-<script>
-{
-const D=[['s1','Між світом<br>і душею','Між світом і душею','Стус, у якого забрали все, крім голосу.','Профіль актора в темряві','50% 50%','72% 50%'],
-['s2','Промова 2.0','Промова 2.0','Справжній бар, троє жінок і промова, яку кожна з них носила роками.','Акторка за барною стійкою сперлася чолом на руку','50% 40%','38% 50%'],
-['s3','Кінець зміни','Кінець зміни','Усе місто п’є нову воду. Одна людина відмовляється.','Темний силует дивиться на постаті у світлі','50% 50%','74% 50%','s6'],
-['s4','Під уніформою','Під уніформою','Один вечір, два шоу. Яке з них сталося насправді, вирішує кожен.','Актор на сцені з піднятим кулаком','50% 34%','50% 100%','s4p']];
-const q=s=>document.querySelector(s),ph=matchMedia('(max-width:760px)'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-q('.ph').innerHTML=D.map(d=>`<picture>${d[7]?`<source media="(max-width:760px)" srcset="img/${d[7]}.jpg">`:""}<img class="${d[0]}" src="img/${d[0]}.jpg" alt="${d[4]}"></picture>`).join('');
-q('.t').innerHTML=D.map((d,i)=>`<div><${i?'h2':'h1'}>${d[1]}</${i?'h2':'h1'}><p>${d[3]}</p><a class="go" href="#">Про виставу</a></div>`).join('');
-q('.x').innerHTML=D.map(d=>`<button type="button" aria-label="${d[2]}">${d[2]}</button>`).join('');
-const pos=()=>document.querySelectorAll('.ph img').forEach((m,i)=>m.style.objectPosition=D[i][ph.matches?6:5]);pos();ph.addEventListener('change',pos);
-let c=0,t;const go=(i,hold)=>{c=(i+D.length)%D.length;for(const s of ['.ph img','.t>div'])[...document.querySelectorAll(s)].forEach((e,j)=>{e.classList.toggle('on',j===c);e.toggleAttribute('aria-hidden',j!==c)});[...q('.x').children].forEach((e,j)=>e.setAttribute('aria-current',j===c));clearTimeout(t);q('.x').style.setProperty('--d',hold?'0s':'8s');if(!hold&&!still)t=setTimeout(()=>go(c+1),8000)};
-[...q('.x').children].forEach((b,i)=>b.onclick=()=>go(i,1));
-let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)go(c+(d<0?1:-1),1)});
-addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)go(c+d,1)});
-document.addEventListener('click',e=>e.target.closest('a')&&e.preventDefault());go(0);
-}
-</script>
-</body>
+<body><div id="app"></div><script src="app.js"></script></body>
 </html>
