@@ -6,7 +6,7 @@
 (() => {
   const src = document.currentScript.src, base = src.slice(0, src.lastIndexOf('/') + 1);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const KEY = {sidaie:18, vkazuie:2, 'ne-znaie':2, klaniaietsia:4, strybaie:4, vitaietsia:2, sumuie:1};
+  const KEY = {sidaie:18, vkazuie:2, 'ne-znaie':2, klaniaietsia:4, strybaie:4, kvytok:2, kvitka:3, vitaietsia:2, sumuie:1};
   const data = fetch(base + 'ruh.json').then(r => r.json());
   const NS = 'http://www.w3.org/2000/svg';
   function mount(el) {

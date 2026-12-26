@@ -2,15 +2,13 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hd = document.getElementById('hd');
 
-  // шапка: ховається, коли читають униз, повертається, коли гортають угору; знак змінюється разом із розділом
-  var mk = document.getElementById('mk'), zones = [].slice.call(document.querySelectorAll('[data-mk]')), y0 = 0;
+  // шапка: ховається, коли читають униз, повертається, коли гортають угору
+  var y0 = 0;
   var hero = document.querySelector('.hero2');
   var onScroll = function () {
-    var y = window.scrollY, k = hero ? window.innerHeight * 0.7 : 40, n = 'znak';
+    var y = window.scrollY, k = hero ? window.innerHeight * 0.7 : 40;
     hd.classList.toggle('s', y > k);
     if (Math.abs(y - y0) > 4) { hd.classList.toggle('h', y > k && y > y0); y0 = y; }
-    zones.forEach(function (z) { var r = z.getBoundingClientRect(); if (r.top < window.innerHeight * 0.45 && r.bottom > 60) n = z.getAttribute('data-mk'); });
-    if (mk && mk.getAttribute('src').indexOf('/' + n + '.svg') < 0) mk.src = '/brand/ch/' + n + '.svg';
   };
   if (hd) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
 
@@ -57,18 +55,19 @@
   var stg = [].slice.call(document.querySelectorAll('.stg'));
   if (stg.length) {
     var R = null, act = null, plan = [], pi = 0, t0 = 0, times = 0, lastHtml = '', run = !reduce, woke = false, mode = '', stopB = document.querySelector('.mstop');
-    var KEY = { sidaie: 18, vkazuie: 2, klaniaietsia: 4, vitaietsia: 2 };
+    var KEY = { sidaie: 18, vkazuie: 2, kvytok: 2, klaniaietsia: 4, vitaietsia: 2 };
     var root = ('up' in document.documentElement.dataset ? document.documentElement.dataset.up : '/') + 'brand/personazh/ruh.json';
     var put = function (el, html) { if (html === lastHtml && el === act) return; el.firstElementChild.innerHTML = html; lastHtml = html; };
     var seq = function (n, o) { o = o || {}; var f = R[n].map(function (x) { return [x[0], o.fast ? Math.max(1, Math.min(x[1], 3)) : x[1]]; }); return { f: o.back ? f.reverse() : f, times: o.times || 1, loop: !!o.loop }; };
     var set = function (p) { plan = p; pi = 0; times = 0; t0 = performance.now(); };
+    var bez = [].slice.call(document.querySelectorAll('[data-bez]'));
     // що він робить на цьому місці
     var plans = function (a) {
       if (a === 'hero') {
         var sl = document.querySelector('.hero2 .hs.on'), d = sl ? sl.getAttribute('data-act') : '';
         if (!d) { var p0 = woke ? [seq('sidaie', { fast: 1 })] : []; woke = false; return p0.concat([{ f: [R.sidaie[18]], loop: true }]); }
         var up = woke ? [] : [{ f: [[R.sidaie[18][0], 10]], times: 1 }, seq('sidaie', { back: 1, fast: 1 })]; woke = true;
-        return up.concat(d === 'vkazuie' ? [seq('vkazuie', { times: 2 }), seq('stoit', { loop: 1 })] : [seq('vitaietsia', { times: 4 }), seq('stoit', { loop: 1 })]);
+        return up.concat(d === 'vkazuie' ? [seq('vkazuie', { times: 2 }), seq('ozyraietsia', { loop: 1 })] : [seq('vitaietsia', { times: 4 }), seq('ozyraietsia', { loop: 1 })]);
       }
       if (a === 'kinets') return [seq('klaniaietsia'), seq('sidaie'), { f: [R.sidaie[18]], loop: true }];
       return [seq(a, { loop: 1 })];
@@ -77,6 +76,8 @@
     var pick = function () {
       var H = window.innerHeight, best = null, bs = 0;
       stg.forEach(function (s) { var r = s.getBoundingClientRect(), v = Math.min(r.bottom, H) - Math.max(r.top, 0), k = v / Math.min(r.height || 1, H); if (k > 0.3 && k > bs + 0.001) { bs = k; best = s; } });
+      // поруч із «Під уніформою» й «Між світом і душею» його немає
+      if (best && !best.classList.contains('hst0') && best.getAttribute('data-a') !== 'kinets' && bez.some(function (b) { var r = b.getBoundingClientRect(); return Math.min(r.bottom, H) - Math.max(r.top, 0) > H * 0.12; })) return null;
       return best;
     };
     var draw = function () {
@@ -94,7 +95,7 @@
       if (a === 'ide') {
         var w = act.parentNode, r = w.getBoundingClientRect(), W = w.offsetWidth, fw = act.offsetWidth, bk = w.classList.contains('bk');
         var q = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height * 0.4))), x = -fw * 0.2 + (W - fw * 0.75) * q, st = 2 * 96 * 2 * fw / 960;
-        if (reduce || !run) { put(act, reduce ? '' : R.stoit[0][0]); if (reduce) return; }
+        if (reduce || !run) { put(act, R.stoit[0][0]); if (reduce) { act.style.transform = 'translateX(' + (bk ? W - fw : 0) + 'px)'; return; } }
         else put(act, R.ide[Math.floor(Math.abs(x) / st * 8) % 8][0]);
         act.style.transform = bk ? 'translateX(' + (W - fw - x).toFixed(1) + 'px) scaleX(-1)' : 'translateX(' + x.toFixed(1) + 'px)';
         return;
@@ -111,11 +112,11 @@
     };
     document.addEventListener('bentegy:slide', function () { mode = ''; draw(); });
     var startP = function () {
-      fetch(root).then(function (r) { return r.json(); }).then(function (d) {
-        R = d; draw();
+      fetch(root).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        R = d; stg.forEach(function (x) { x.firstElementChild.innerHTML = ''; }); draw();
         window.addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true }); window.addEventListener('resize', draw);
         if (!reduce) { setInterval(function () { if (!document.hidden) draw(); }, 1000 / 24); }
-      }).catch(function () {});
+      }).catch(function () { document.documentElement.classList.add('bezruhu'); });
     };
     if (document.readyState === 'complete') setTimeout(startP, 300); else window.addEventListener('load', function () { setTimeout(startP, 300); });
     if (stopB) stopB.addEventListener('click', function () {
