@@ -6,14 +6,14 @@
   var y0 = 0;
   var hero = document.querySelector('.hero2');
   var onScroll = function () {
-    var y = window.scrollY, k = hero ? window.innerHeight * 0.7 : 40;
+    var y = window.scrollY, k = hero ? 60 : 40;
     hd.classList.toggle('s', y > k);
-    if (Math.abs(y - y0) > 4) { hd.classList.toggle('h', y > k && y > y0); y0 = y; }
+    if (Math.abs(y - y0) > 4) { hd.classList.toggle('h', y > (hero ? 24 : k) && y > y0); y0 = y; }
   };
   if (hd) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
 
   // світло вистав: тло сторінки бере колір розділу, який зараз на екрані
-  var lights = [].slice.call(document.querySelectorAll('main > [data-light], .pan[data-light], .prow[data-light]')), base = getComputedStyle(document.body).getPropertyValue('--k').trim(), heroLight = base, cur = '';
+  var lights = [].slice.call(document.querySelectorAll('main > [data-light]')), base = getComputedStyle(document.body).getPropertyValue('--k').trim(), heroLight = base, cur = '';
   var light = function () {
     var c = heroLight, h = window.innerHeight * 0.38;
     if (!lights.length) return;
@@ -77,15 +77,17 @@
       var H = window.innerHeight, best = null, bs = 0;
       stg.forEach(function (s) { var r = s.getBoundingClientRect(), v = Math.min(r.bottom, H) - Math.max(r.top, 0), k = v / Math.min(r.height || 1, H); if (k > 0.3 && k > bs + 0.001) { bs = k; best = s; } });
       // поруч із «Під уніформою» й «Між світом і душею» його немає
-      if (best && !best.classList.contains('hst0') && best.getAttribute('data-a') !== 'kinets' && bez.some(function (b) { var r = b.getBoundingClientRect(); return Math.min(r.bottom, H) - Math.max(r.top, 0) > H * 0.12; })) return null;
+      if (best && !best.classList.contains('hst0') && best.getAttribute('data-a') !== 'kinets' && bez.some(function (b) { var r = b.getBoundingClientRect(); return Math.min(r.bottom, H) - Math.max(r.top, 0) > H * 0.3; })) return null;
       return best;
     };
+    var wx = -1e9, wt = 0, came = false;
+    var frameAt = function (f, ms) { var N = f.reduce(function (m, x) { return m + x[1]; }, 0), n = ms / 1000 * 12 % N, k = 0; while (n >= f[k][1]) { n -= f[k][1]; k++; } return f[k][0]; };
     var draw = function () {
       if (!R) return;
       var s = pick();
       if (s !== act) {
         if (act) { act.firstElementChild.innerHTML = ''; }
-        act = s; lastHtml = ''; mode = '';
+        act = s; lastHtml = ''; mode = ''; wx = -1e9;
         // кнопка є лише там, де рух триває: у фіналі він сам зупиняється, а кнопка закривала б суми внесків
         if (stopB) stopB.hidden = reduce || !s || s.getAttribute('data-a') === 'kinets';
         if (hero) hero.classList.toggle('live', !!s && s.classList.contains('hst0'));
@@ -96,12 +98,19 @@
         var w = act.parentNode, r = w.getBoundingClientRect(), W = w.offsetWidth, fw = act.offsetWidth, bk = w.classList.contains('bk');
         var q = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height * 0.4))), x = -fw * 0.2 + (W - fw * 0.75) * q, st = 2 * 96 * 2 * fw / 960;
         if (reduce || !run) { put(act, R.stoit[0][0]); if (reduce) { act.style.transform = 'translateX(' + (bk ? W - fw : 0) + 'px)'; return; } }
-        else put(act, R.ide[Math.floor(Math.abs(x) / st * 8) % 8][0]);
+        else if (Math.abs(x - wx) > 0.5) { wx = x; wt = performance.now(); put(act, R.ide[Math.floor(Math.abs(x) / st * 8) % 8][0]); }
+        else if (performance.now() - wt > 650) put(act, frameAt(R.ozyraietsia, performance.now() - wt - 650)); // людина спинилася: він теж, і озирається
         act.style.transform = bk ? 'translateX(' + (W - fw - x).toFixed(1) + 'px) scaleX(-1)' : 'translateX(' + x.toFixed(1) + 'px)';
         return;
       }
       if (reduce) { put(act, stillPose(a)); return; }
       if (!run) return;
+      if (a === 'kinets' && !came) {
+        var kr = act.getBoundingClientRect(), kq = Math.max(0, Math.min(1, (window.innerHeight - kr.top - kr.height * 0.3) / (kr.height * 0.55))), kx = -(1 - kq) * (act.offsetWidth + 40);
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) kq = 1;
+        if (kq < 1) { act.style.transform = 'translateX(' + kx.toFixed(1) + 'px)'; put(act, R.ide[Math.floor(-kx / (2 * 96 * 2 * act.offsetWidth / 960) * 8) % 8][0]); return; }
+        came = true; act.style.transform = '';
+      }
       if (mode !== a) { mode = a; set(plans(a)); }
       for (var g = 0; g < 9; g++) {
         var p = plan[pi], n = (performance.now() - t0) / 1000 * 12, N = p.f.reduce(function (m, f) { return m + f[1]; }, 0);

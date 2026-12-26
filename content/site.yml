@@ -50,9 +50,10 @@ now:
   - { k_uk: "2027", k_en: "2027", t_uk: "Прем’єра «Маленької дівчинки» в Києві", t_en: "Little Girl premieres in Kyiv", link: /vystavy/malenka-divchynka/ }
 # «Наші вистави» на головній: великі кадри, інші, ніж на першому екрані
 panels:
-  - { production: promova, image: /uploads/promova-2026-11.jpg, pos: 50% 40% }
+  - { production: promova, act: vkazuie, image: /uploads/promova-2026-11.jpg, pos: 50% 40%, pos_tel: 60% 40% }
+  - { production: mizh-svitom-i-dusheyu, side: right, image: /uploads/msid-show-1.jpg, pos: 42% 50% }
   - { production: under-the-uniform, image: /uploads/utu-pokaz-09.jpg, pos: 55% 20% }
-  - { production: mizh-svitom-i-dusheyu, image: /uploads/msid-show-1.jpg, pos: 42% 50% }
+  - { production: kinets-zminy, act: vkazuie, side: right, image: /uploads/h-kinets.jpg, pos: 50% 45%, pos_tel: 32% 45% }
 tagline_uk: Незалежна театральна компанія. Київ
 tagline_en: An independent theatre company in Kyiv
 contacts:
