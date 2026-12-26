@@ -1,13 +1,12 @@
 # Перший екран головної: чотири вистави. Назва й підпис беруться зі сторінки вистави (production).
 # image: горизонтальне фото; image_tel: вертикальне для телефона; pos / pos_tel: яку частину кадру тримати.
 # status: один рядок про те, що з виставою зараз. Коли є дата показу, замість нього сайт сам напише дату.
-# Перший кадр (theatre) про сам театр. У вистав act: vkazuie означає, що персонаж показує на фото; без act стоїть нерухомий логотип
+# Перший кадр (theatre) про сам театр. У вистав act: рух персонажа на цій вкладці; без act стоїть нерухомий логотип
 # (так на «Під уніформою» і «Між світом і душею»).
 theatre:
-  image: /uploads/h-teatr.jpg
-  image_tel: /uploads/h-teatr-tel.jpg
-  pos: 50% 40%
-  pos_tel: 50% 30%
+  image: /uploads/promova-2026-01.jpg
+  pos: 50% 30%
+  pos_tel: 43% 30%
   title_uk: Чесний, майже голий діалог
   title_en: Honest, almost naked dialogue
   text_uk: Ми незалежний театр у Києві. Граємо для глядача, якому не байдуже.
@@ -21,7 +20,7 @@ hero:
     status_uk: Прем’єру зіграли 11 і 12 грудня. Готуємося до туру
     status_en: Premiered on 11 and 12 December. Now getting ready to tour
   - production: promova
-    act: vkazuie
+    act: sperechaietsia
     image: /uploads/h-promova.jpg
     image_tel: /uploads/h-promova-tel.jpg
     pos: 60% 30%
@@ -29,7 +28,7 @@ hero:
     status_uk: Прем’єра була 22 вересня 2026
     status_en: Premiered on 22 September 2026
   - production: kinets-zminy
-    act: vkazuie
+    act: strybaie
     image: /uploads/h-kinets.jpg
     image_tel: /uploads/h-kinets-tel.jpg
     pos: 50% 40%
@@ -50,10 +49,10 @@ now:
   - { k_uk: "2027", k_en: "2027", t_uk: "Прем’єра «Маленької дівчинки» в Києві", t_en: "Little Girl premieres in Kyiv", link: /vystavy/malenka-divchynka/ }
 # «Наші вистави» на головній: великі кадри, інші, ніж на першому екрані
 panels:
-  - { production: promova, act: vkazuie, image: /uploads/promova-2026-11.jpg, pos: 50% 40%, pos_tel: 60% 40% }
+  - { production: promova, act: promova, image: /uploads/promova-2026-11.jpg, pos: 50% 40%, pos_tel: 60% 40% }
   - { production: mizh-svitom-i-dusheyu, side: right, image: /uploads/msid-show-1.jpg, pos: 42% 50% }
   - { production: under-the-uniform, image: /uploads/utu-pokaz-09.jpg, pos: 55% 20% }
-  - { production: kinets-zminy, act: vkazuie, side: right, image: /uploads/h-kinets.jpg, pos: 50% 45%, pos_tel: 32% 45% }
+  - { production: kinets-zminy, act: tanets, side: right, image: /uploads/h-kinets.jpg, pos: 50% 45%, pos_tel: 32% 45% }
 tagline_uk: Незалежна театральна компанія. Київ
 tagline_en: An independent theatre company in Kyiv
 contacts:
