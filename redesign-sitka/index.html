@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бентеги: головна на сітці</title>
+<meta name="claude:search" content="Робочий макет головної сторінки театру. Перший екран: портрет із вистави «Під уніформою» на всю ширину, під ним назва й рядок фактів. Далі вистави, тур, новини, тексти й підписка на суворій сітці з чотирьох ліній.">
+<style>
+@font-face{font-family:G;font-weight:100 900;src:url(fonts/geologica-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:G;font-weight:100 900;src:url(fonts/geologica-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:G;font-weight:100 900;src:url(fonts/geologica-hryvnia.woff2) format("woff2");unicode-range:U+20B4}
+/* Каркас: 12 колонок, вміст починається лише з 1-ї, 4-ї, 7-ї або 10-ї. П'ять розмірів тексту, дві товщини. */
+:root{--m:40px;--g:24px;--v:clamp(72px,8.4vw,136px);--k:#0a0a0a;--w:#f2f1ee;--mu:#a3a19c;--hr:#ffffff2b;--xs:15px;--s:18px;--l:clamp(25px,2.2vw,34px);--xl:clamp(33px,3.6vw,56px);--xxl:clamp(43px,6.7vw,112px)}
+*{box-sizing:border-box;margin:0;min-width:0}html{scroll-behavior:smooth}
+body{background:var(--k);color:var(--w);font:400 var(--s)/1.5 G,system-ui,sans-serif;font-variation-settings:"SHRP" 0;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding-inline:var(--m)}
+.a{grid-column:1/4}.b{grid-column:4/-1}.b6{grid-column:4/10}.h1{grid-column:1/7}.h2{grid-column:7/-1}.q1{grid-column:1/4}.q2{grid-column:4/7}.q3{grid-column:7/10}.q4{grid-column:10/-1}
+h1,h2,h3,p{font-weight:400;text-wrap:pretty}h3{font-weight:500}h2.a{font-size:var(--s)}
+.xs{font-size:var(--xs);line-height:1.45}.mu{color:var(--mu)}.l{font-size:var(--l);line-height:1.25;letter-spacing:-.015em}.xl{font-size:var(--xl);line-height:1.12;letter-spacing:-.025em}.xxl{font-size:var(--xxl);line-height:.98;letter-spacing:-.035em}
+.u{border-bottom:1px solid currentColor;padding-bottom:2px}.u:hover{border-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--k);height:64px;align-items:center;font-size:var(--xs)}
+header .lg{display:flex;align-items:center;gap:12px;font-weight:500}header .lg img{width:34px;height:33px}header nav{display:flex;gap:28px}header .q4{text-align:right}header nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+.face{height:calc(100svh - 64px - 236px);min-height:380px;overflow:hidden}.face img{object-position:50% 38%}
+.top{align-items:end;padding-top:26px;padding-bottom:30px;min-height:236px;align-content:space-between;row-gap:22px}
+.top h1{grid-column:1/-1;margin-left:-.05em}.top .xs{align-self:end}
+.btn{display:inline-block;background:var(--w);color:var(--k);font-weight:500;font-size:var(--xs);line-height:1;padding:17px 22px;border:1px solid var(--w)}.btn:hover{background:none;color:var(--w)}
+section{padding-block:var(--v)}section+section{padding-top:0}
+.rule{grid-column:1/-1;border-top:1px solid var(--hr);margin-bottom:20px}
+.hd{display:contents}.hd h2{grid-column:1/7;font-size:var(--s);font-weight:500}.hd a{grid-column:10/-1;justify-self:end;font-size:var(--xs);align-self:start}
+.c{display:block}.c .f{overflow:hidden;aspect-ratio:3/2;margin-bottom:18px;background:#151515}.c .f img{transition:opacity .25s}.c:hover img{opacity:.82}.c h3{font-size:var(--l);font-weight:400;line-height:1.2;letter-spacing:-.015em}.c p{margin-top:8px}.c.sm h3{font-size:var(--s);font-weight:500;letter-spacing:0;line-height:1.35}.c.sm p{margin-top:4px}
+.gap{grid-column:1/-1;height:clamp(40px,4.2vw,68px)}.mt{margin-top:32px}.hdg{grid-column:1/-1;height:28px}
+.wide{aspect-ratio:2.1;overflow:hidden;margin-bottom:28px;grid-column:1/-1;margin-inline:calc(var(--m)*-1)}.wide img{object-position:50% 78%}
+.row{display:grid;grid-template-columns:subgrid;grid-column:4/-1;border-top:1px solid var(--hr);padding:20px 0}.row:last-child{border-bottom:1px solid var(--hr)}.row time{grid-column:span 3;color:var(--mu);font-size:var(--xs);padding-top:6px}.row span{grid-column:span 6;font-size:var(--l);line-height:1.2;letter-spacing:-.015em}.row:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+form{display:flex;border-bottom:1px solid var(--w);margin-top:28px}input{flex:1;background:none;border:0;color:var(--w);font:400 var(--l)/1.2 G;height:60px;padding:0;outline-offset:4px}input::placeholder{color:var(--mu)}form button{background:none;border:0;color:var(--w);font:500 var(--s) G;cursor:pointer;min-width:44px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border:1px solid var(--hr)}.sum a{height:60px;display:grid;place-items:center;border-left:1px solid var(--hr)}.sum a:first-child{border:0}.sum a:hover{background:var(--w);color:var(--k)}
+footer{border-top:1px solid var(--hr);padding-block:28px 40px;font-size:var(--xs);row-gap:32px}footer ul{list-style:none;padding:0}footer li{padding:3px 0}
+header .q4{white-space:nowrap}#novyny .sm .f{aspect-ratio:4/5}.tel{display:none}:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:900px){:root{--m:20px;--g:16px;--v:80px}
+.a,.b,.b6,.h1,.h2,.q1,.q2,.q3,.q4{grid-column:1/-1}.half1{grid-column:1/7}.half2{grid-column:7/-1}
+header{height:58px}header .q1{grid-column:1/8}header .q3{display:none}header .q4{grid-column:8/-1!important}.desk{display:none}.tel{display:inline}
+.face{height:calc(100svh - 58px - 262px);min-height:300px}.top{min-height:262px;padding-block:18px 20px;row-gap:14px}.top .xs.q3{display:none}.top .q4 .btn{width:100%;text-align:center}
+.hd h2{grid-column:1/8}.hd a{grid-column:8/-1}.a{margin-bottom:18px}.c.h1,.c.lead{margin-bottom:36px}.wide{aspect-ratio:1.35}.c.sm{margin-bottom:30px}
+.row{grid-column:1/-1}.row time,.row span{grid-column:1/-1}.h2.nx{margin-top:64px}.hdg{height:18px}#novyny .sm .f{aspect-ratio:1}#vystavy .c.h2{margin-bottom:40px}#tur .q3,#tur .q4{margin-top:22px}header{column-gap:8px}header nav{display:none}.sum a{height:54px}.gap{height:4px}footer .half1,footer .half2{margin:0}}
+</style></head><body>
+<header class="g"><a class="lg q1" href="#"><img src="img/znak.svg" alt="">Театр Бентеги</a><nav class="q3 b" style="grid-column:7/12"><a href="#vystavy">Вистави</a><a href="#novyny">Новини</a><a href="#pro">Про театр</a><a href="#pidtrymaty">Підтримати</a></nav><span class="q4" style="grid-column-start:auto"><a class="desk" href="#">EN</a><span class="tel">EN &nbsp;&nbsp;&nbsp; Меню</span></span></header>
+<main>
+<div class="face"><picture><source media="(max-width:900px)" srcset="img/face-tel.webp"><img src="img/face.webp" alt="Портрет актора вистави «Під уніформою» у гримі" fetchpriority="high"></picture></div>
+<div class="g top"><h1 class="xxl">Під уніформою</h1>
+<p class="xs q1">Один вечір, два шоу. Яке з них сталося насправді — вирішує кожен.</p>
+<p class="xs mu q2 desk">Постдокументальна вистава<br>Близько 1 год 40 хв | 18+</p>
+<p class="xs mu q3">Прем’єру зіграли 11 і 12 грудня.<br>Готуємося до туру</p>
+<p class="q4"><a class="btn" href="#tur">Про виставу</a></p></div>
+
+<section id="pro" class="g" style="padding-top:var(--v)"><div class="rule"></div><h2 class="a" style="font-weight:500">Про театр</h2><div class="b"><p class="xl">Бентеги — незалежна театральна компанія в Києві, що працює з критично різними формами — від сучасної драматургії до фізичного театру, хореографії, перформансу й ігрових практик.</p><p class="mt xs"><a class="u" href="#">Хто ми</a></p></div></section>
+
+<section id="tur" class="g"><div class="wide"><img src="img/utu-promo-hero-2400.webp" alt="Чотири актори вистави «Під уніформою»"></div>
+<h2 class="h1 xl">«Під уніформою»<br>збирається в тур</h2>
+<div class="q3"><p>Відкриті до запрошень на 2027 рік. Вистава легко подорожує, а ми відповідаємо на листи особисто.</p><p style="margin-top:22px"><a class="btn" href="#">Запросити виставу</a></p></div>
+<div class="q4 xs mu"><p>Копродукція з Qendra Multimedia, Приштина. Culture Helps Solidarity, програма Європейської культурної фундації, співфінансована ЄС.</p><p style="margin-top:14px;color:var(--w)"><a class="u" href="#">Тур-пакет, PDF</a></p></div></section>
+
+<section id="vystavy" class="g"><div class="rule"></div><div class="hd"><h2>Вистави</h2><a class="u" href="#">Усі вистави</a></div><div class="hdg"></div>
+<a class="c h1" href="#"><div class="f"><img loading="lazy" src="img/promova-2026-11-1200.webp" alt=""></div><h3>Промова 2.0</h3><p class="xs mu">Троє жінок шукають вихід з бару. Єдина умова простору — сказати промову.</p></a>
+<a class="c h2" href="#"><div class="f"><img loading="lazy" src="img/msid-show-1-1200.webp" alt=""></div><h3>Між світом і душею</h3><p class="xs mu">Памʼять, спротив і моральний вибір крізь постать поета Василя Стуса.</p></a>
+<div class="gap"></div>
+<a class="c sm q1 half1" href="#"><div class="f"><img loading="lazy" src="img/h-kinets-1200.webp" alt=""></div><h3>Кінець зміни</h3><p class="xs mu">Фізичний і танцювальний театр</p></a>
+<a class="c sm q2 half2" href="#"><div class="f"><img loading="lazy" src="img/inferior-play-1-800.webp" alt=""></div><h3>The Inferior Play</h3><p class="xs mu">Марічка Гавриш</p></a>
+<a class="c sm q3 half1" href="#"><div class="f"><img loading="lazy" src="img/vershynka-01-800.webp" alt=""></div><h3>Гра на Вершинці</h3><p class="xs mu">Перформанс-прогулянка</p></a>
+<a class="c sm q4 half2" href="#"><div class="f"><img loading="lazy" src="img/malenka-divchynka-karyna-800.webp" alt="" style="object-position:50% 16%"></div><h3>Маленька дівчинка</h3><p class="xs mu">Прем’єра 2027, Київ</p></a></section>
+
+<section class="g"><div class="rule"></div><h2 class="a" style="font-weight:500">Про нас пишуть</h2><div class="b"><p class="xl">Перформер Сашко Петрина досліджує, що лишається за кадром публічного визнання військової служби: право бути собою й любити поза уніформою.</p><p class="xs mu mt">Lina Wölfel, Theater der Zeit (Німеччина), про робочу версію «Під уніформою» в Призрені</p><p class="xs" style="margin-top:14px"><a class="u" href="#">Усі публікації</a></p></div></section>
+
+<section id="novyny" class="g"><div class="rule"></div><div class="hd"><h2>Новини</h2><a class="u" href="#">Усі новини</a></div><div class="hdg"></div>
+<a class="c h1 lead" href="#"><div class="f"><img loading="lazy" src="img/utu-pokaz-01-1200.webp" alt=""></div><p class="xs mu" style="margin:0 0 8px">14 грудня</p><h3>«Під уніформою» у Києві: два вечори на Сцені 6 і повний склад уперше разом</h3></a>
+<a class="c sm q3 half1" href="#"><div class="f"><img loading="lazy" src="img/utu-pokaz-09-1200.webp" alt=""></div><p class="xs mu" style="margin:0 0 4px">10 грудня</p><h3>Допрем’єрний показ: Під уніформою</h3></a>
+<a class="c sm q4 half2" href="#"><div class="f"><img loading="lazy" src="img/dunapart-ecstasy-katona-800.webp" alt=""></div><p class="xs mu" style="margin:0 0 4px">22 листопада</p><h3>Вихід назовні: dunaPart7 і «Екстазі»</h3></a></section>
+
+<section class="g"><h2 class="a" style="font-weight:500">Павло пише<br><span class="xs mu" style="font-weight:400">Павло Коваль, засновник і продюсер</span></h2>
+<a class="row" href="#"><time>22 листопада</time><span>Вихід назовні: dunaPart7 і «Екстазі»</span></a><a class="row" href="#"><time>19 серпня</time><span>Що ми скажемо світові після того, як він почув про нашу війну</span></a><a class="row" href="#"><time>18 серпня</time><span>Філософія бідності</span></a></section>
+
+<section id="pidtrymaty" class="g"><div class="rule"></div><div class="h1"><h2 class="xl">Покличемо, щойно будуть нові дати</h2><form onsubmit="event.preventDefault()"><input id="mail" type="email" placeholder="Ваша пошта" aria-label="Ваша пошта"><button>Підписатися</button></form></div>
+<div class="h2 nx"><h2 class="xl">Підтримати<br class="desk"> театр</h2><div class="sum"><a href="#">300 ₴</a><a href="#">800 ₴</a><a href="#">1 500 ₴</a><a href="#">5 000 ₴</a></div></div></section>
+</main>
+<footer class="g"><div class="q1"><b style="font-weight:500">Театр Бентеги</b><br>Київ</div><ul class="q2 half1"><li><a href="#">Вистави</a><li><a href="#">Афіша</a><li><a href="#">Новини</a><li><a href="#">Про театр</a><li><a href="#">Преса</a></ul><ul class="q3 half2"><li>theatre@bentegy.org<li>press@bentegy.org<li>team@bentegy.org<li>pavlo@bentegy.org</ul><p class="q4 mu">Фото: Varvara Barbados, Анастасія Правік, Ангеліна Краснобай, Богдан Свінціцький, Нікіта Делюков, Мая Максимова<br><br>ГО «В РЕСУРСІ», 44977435</p></footer>
+</body></html>
