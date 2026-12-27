@@ -1,0 +1,61 @@
+slug_hint: pislia
+title_uk: Після
+title_en: After
+status: development
+order: 11
+seo_kind_uk: вистава в розробці
+seo_kind_en: production in development
+genre_uk: Опера-ритуал для голосів
+genre_en: An opera-ritual for voices
+premiere_uk: Коли? Після.
+premiere_en: When? After.
+cover: /uploads/pislia-laboratoriia.jpg
+cover_pos: 30% 40%
+summary_uk: Опера-ритуал для голосів. Хто ми, коли помирає світ, який ми в усьому звинувачували?
+summary_en: An opera-ritual for voices. Who are we when the world we blamed for everything dies?
+hook_uk: Опера-ритуал для голосів. Коли? Після.
+hook_en: An opera-ritual for voices. When? After.
+# riddle: сторінка-загадка. Речення, яке розсипається рядок за рядком; останній порожній рядок лишається тишею.
+# Дат, сюжету й персонажів тут навмисно немає (рішення Павла 28.12.2026: «це загадка, це натяк»).
+riddle:
+  - Я не знаю, хто я.
+  - Non so chi sono.
+  - I don’t know who I am.
+  - Io не know, хто sono.
+  - Yo… no-zno… kvo yo…
+  - O - o - o y …
+riddle_breath_uk: ( подих )
+riddle_breath_en: ( breath )
+description_uk: |
+  Хто ми, коли помирає світ, який ми в усьому звинувачували?
+
+  Усе починається в залі. Хор уже сидить серед вас: той самий одяг, ті самі крісла. Спершу шепіт.
+
+  Мову розуміють усі. Пісня за піснею вона розсипається: слова стають складами, склади подихом. І лише один голос щоразу звучить ясніше.
+
+  Решту ви почуєте після.
+description_en: |
+  Who are we when the world we blamed for everything dies?
+
+  It begins in the auditorium. The chorus is already sitting among you: the same clothes, the same seats. First, a whisper.
+
+  Everyone understands the language. Song by song it comes apart: words turn into syllables, syllables into breath. And one voice alone grows clearer each time.
+
+  The rest you will hear after.
+photo_caption_uk: Лабораторія, Київ, 2026
+photo_caption_en: Laboratory, Kyiv, 2026
+credits:
+- role_uk: Автор і режисер
+  role_en: Writer and director
+  names: Павло Коваль
+  names_en: Pavlo Koval
+- role_uk: Композиторка
+  role_en: Composer
+  names: Валентина Левченко
+  names_en: Valentyna Levchenko
+- role_uk: Хореографка
+  role_en: Choreographer
+  names: Інна Матюшина
+  names_en: Inna Matiushyna
+tone: "#5b4a33"
+light: "#0a0a0a"

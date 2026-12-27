@@ -286,3 +286,18 @@ document.addEventListener('click', function (ev) {
     });
   });
 })();
+
+// сторінка-загадка («Після»): рядки з'являються по одному, потім тиша, потім усе спочатку. Без руху або без JS видно всі рядки.
+(function () {
+  var z = document.getElementById('zahadka');
+  if (!z || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var s = [].slice.call(z.querySelectorAll('span')), i = 0;
+  z.classList.add('zh');
+  (function step() {
+    if (i < s.length) { s[i++].classList.add('on'); setTimeout(step, i < 4 ? 1100 : 1700); return; }
+    setTimeout(function () {
+      s.forEach(function (x) { x.classList.remove('on'); });
+      i = 0; setTimeout(step, 3200);
+    }, 9000);
+  })();
+})();
