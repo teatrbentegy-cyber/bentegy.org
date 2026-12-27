@@ -390,45 +390,28 @@ collections:
         file: content/site.yml
         fields:
           - name: hero
-            label: Слайди на головній
+            label: Карусель на головній
             widget: list
             fields:
               - { name: production, label: "Вистава (адреса, напр. promova)", widget: string }
-              - { name: image, label: "Фото (горизонтальне, від 2400 px, темний верх під назву)", widget: image }
-              - { name: image_tel, label: "Фото для телефона (вертикальне)", widget: image, required: false }
+              - { name: image, label: "Фото (стане чорно-білим, колір під курсором)", widget: image }
               - { name: pos, label: "Яку частину кадру тримати, напр. 50% 40%", widget: string, required: false }
-              - { name: pos_tel, label: "Те саме для телефона", widget: string, required: false }
-              - { name: act, label: "Рух персонажа (vkazuie) або порожньо: нерухомий логотип", widget: string, required: false }
+              - { name: cut, label: "Людина, вирізана на світлому тлі", widget: boolean, required: false }
+              - { name: mul, label: "Тло фото біле: зливати зі сторінкою", widget: boolean, required: false }
               - { name: status_uk, label: "Що з виставою зараз (UA)", widget: string, required: false }
               - { name: status_en, label: "Що з виставою зараз (EN)", widget: string, required: false }
-          - name: theatre
-            label: Перший кадр про театр
-            widget: object
-            fields:
-              - { name: image, label: Фото, widget: image }
-              - { name: image_tel, label: "Фото для телефона", widget: image, required: false }
-              - { name: pos, label: "Яку частину кадру тримати", widget: string, required: false }
-              - { name: pos_tel, label: "Те саме для телефона", widget: string, required: false }
-              - { name: title_uk, label: "Заголовок (UA)", widget: string }
-              - { name: title_en, label: "Заголовок (EN)", widget: string }
-              - { name: text_uk, label: "Текст (UA)", widget: string }
-              - { name: text_en, label: "Текст (EN)", widget: string }
-          - name: now
-            label: «Зараз у Бентегах» (три рядки)
-            widget: list
-            fields:
-              - { name: k_uk, label: "Коли (UA)", widget: string }
-              - { name: k_en, label: "Коли (EN)", widget: string }
-              - { name: t_uk, label: "Що (UA)", widget: string }
-              - { name: t_en, label: "Що (EN)", widget: string }
-              - { name: link, label: "Куди веде", widget: string, required: false }
-          - name: panels
-            label: «Наші вистави» на головній
+          - name: shows_list
+            label: «Наші вистави» на головній (список)
             widget: list
             fields:
               - { name: production, label: "Вистава (адреса)", widget: string }
-              - { name: image, label: Фото, widget: image }
-              - { name: pos, label: "Яку частину кадру тримати", widget: string, required: false }
+              - { name: image, label: "Фото (квадратний кадр)", widget: image }
+              - { name: text_uk, label: "Один рядок (UA); порожньо: зі сторінки вистави", widget: string, required: false }
+              - { name: text_en, label: "Один рядок (EN)", widget: string, required: false }
+              - { name: status_uk, label: "Статус праворуч (UA)", widget: string, required: false }
+              - { name: status_en, label: "Статус праворуч (EN)", widget: string, required: false }
+              - { name: jump, label: "Персонаж стрибає (не для «Під уніформою» і «Між світом і душею»)", widget: boolean, required: false }
+              - { name: sit, label: "Персонаж сидить над цим рядком (лише в одному)", widget: boolean, required: false }
           - { name: tagline_uk, label: Гасло під лого (UA), widget: text }
           - { name: tagline_en, label: Гасло під лого (EN), widget: text }
           - { name: media_enabled, label: Показувати розділ «Медіа», widget: boolean, default: false, required: false }

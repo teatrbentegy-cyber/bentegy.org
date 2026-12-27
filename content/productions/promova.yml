@@ -69,3 +69,5 @@ photo_credit: Ангеліна Краснобай / Anhelina Krasnobai
 # кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
 tone: "#a84f08"
 light: "#351904"
+stage_image: /uploads/h-promova.jpg
+stage_pos: 60% 30%

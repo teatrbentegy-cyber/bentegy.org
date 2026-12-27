@@ -90,3 +90,6 @@ photo_credit: Анастасія Правік / Anastasiia Pravik
 # кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
 tone: "#0b666c"
 light: "#0a2e35"
+stage_image: /uploads/h-msid.jpg
+stage_pos: 50% 62%
+grid: [/uploads/msid-show-1.jpg, /uploads/msid-2026-07.jpg, /uploads/msid-2026-11.jpg, /uploads/msid-reh-03.jpg, /uploads/msid-reh-05.jpg]

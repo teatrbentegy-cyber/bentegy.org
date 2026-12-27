@@ -1,141 +1,165 @@
 (function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hd = document.getElementById('hd');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tel = window.matchMedia('(max-width: 900px)'), hover = window.matchMedia('(hover: hover)').matches;
+  var $ = function (i) { return document.getElementById(i); }, all = function (q, r) { return [].slice.call((r || document).querySelectorAll(q)); };
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var seen = function (el, f, th, rm) { if (!el) return; var o = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { o.disconnect(); f(); } }, { threshold: th || 0, rootMargin: rm || '0px' }); o.observe(el); };
 
-  // шапка: ховається, коли читають униз, повертається, коли гортають угору
-  var y0 = 0;
-  var hero = document.querySelector('.hero2');
-  var onScroll = function () {
-    var y = window.scrollY, k = hero ? 60 : 40;
-    hd.classList.toggle('s', y > k);
-    if (Math.abs(y - y0) > 4) { hd.classList.toggle('h', y > (hero ? 24 : k) && y > y0); y0 = y; }
-  };
-  if (hd) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
-
-  // світло вистав: тло сторінки бере колір розділу, який зараз на екрані
-  var lights = [].slice.call(document.querySelectorAll('main > [data-light], .slab[data-light], .prow[data-light]')), base = getComputedStyle(document.body).getPropertyValue('--k').trim(), heroLight = base, cur = '';
-  var light = function () {
-    var c = heroLight, h = window.innerHeight * 0.38;
-    if (!lights.length) return;
-    lights.forEach(function (l) { if (l.getBoundingClientRect().top < h) c = l.getAttribute('data-light') || c; });
-    if (c !== cur) { cur = c; document.body.style.setProperty('--k', c); }
-  };
-  window.addEventListener('scroll', light, { passive: true });
-
-  // перший екран: вистави міняє людина, сам він не гортається
-  var hs = document.querySelectorAll('.hero2:not(.one) .hs'), ht = document.querySelectorAll('.hero2:not(.one) .ht'), hb = document.querySelectorAll('.hx button');
-  if (hs.length > 1) {
-    var c = 0;
-    var go = function (i) {
-      c = (i + hs.length) % hs.length;
-      [hs, ht].forEach(function (l) { [].forEach.call(l, function (el, j) { el.classList.toggle('on', j === c); }); });
-      [].forEach.call(hb, function (el, j) { el.setAttribute('aria-current', j === c); });
-      hero.style.setProperty('--t', hs[c].getAttribute('data-tone') || '#a30f08'); document.dispatchEvent(new CustomEvent('bentegy:slide'));
-      var b = hb[c]; if (b && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - 18, behavior: reduce ? 'auto' : 'smooth' });
+  // Шапка бере колір розділу, над яким стоїть (клас lt: папір).
+  var hd = $('hd');
+  if (hd) {
+    var lts = all('main .lt'), tk = 0;
+    var tone = function () {
+      tk = 0; var y = hd.offsetHeight, c = false, b = document.querySelector('.nbur');
+      lts.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.height && r.top <= y + 1 && r.bottom > y / 2) c = true; });
+      if (b && b.open) c = true;
+      hd.style.setProperty('--hbg', c ? '#f4f0ec' : '#0a0a0a'); hd.style.setProperty('--hfg', c ? '#0a0a0a' : '#f2f1ee');
     };
-    [].forEach.call(hb, function (b, i) { b.addEventListener('click', function () { go(i); }); });
-    var x0 = 0, y00 = 0;
-    hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y00 = e.touches[0].clientY; }, { passive: true });
-    hero.addEventListener('touchend', function (e) { if (e.target.closest('.hx')) return; var t = e.changedTouches[0], d = t.clientX - x0; if (Math.abs(d) > 45 && Math.abs(d) > Math.abs(t.clientY - y00)) go(c + (d < 0 ? 1 : -1)); });
-    // решта кадрів вантажиться, коли сторінка вже готова
-    window.addEventListener('load', function () { setTimeout(function () { [].forEach.call(document.querySelectorAll('.hero2 img[loading]'), function (m) { m.loading = 'eager'; }); }, 600); });
-  }
-  light();
-
-  // персонаж стежить за курсором, на телефоні за гортанням
-  var pups = [].slice.call(document.querySelectorAll('.pup'));
-  if (pups.length && !reduce) {
-    var look = function (x, y) { pups.forEach(function (pup) { var r = pup.getBoundingClientRect(), a = x - (r.left + r.width / 2), b = y - (r.top + r.height / 2), d = Math.hypot(a, b) || 1, k = Math.min(1, d / 160); pup.style.transform = 'translate(' + (a / d * 9 * k).toFixed(1) + 'px,' + (b / d * 6 * k).toFixed(1) + 'px)'; }); };
-    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') look(e.clientX, e.clientY); }, { passive: true });
-    if (window.matchMedia('(hover: none)').matches) window.addEventListener('scroll', function () { var f = document.querySelector('.nlr'), r = f && f.getBoundingClientRect(); if (r) look(r.left + r.width / 2 + Math.sin(window.scrollY / 60) * 140, r.top < window.innerHeight ? r.top : window.innerHeight); }, { passive: true });
+    window.addEventListener('scroll', function () { tk = tk || requestAnimationFrame(tone); }, { passive: true }); window.addEventListener('resize', tone);
+    all('.nbur').forEach(function (b) { b.addEventListener('toggle', tone); }); tone();
   }
 
-  // ПЕРСОНАЖ. Логотип устає, вітається, веде сторінкою, наприкінці кланяється й знову стає логотипом.
-  // Малюнки: /brand/personazh/ruh.json (робить Графдизайн, тут їх не міняємо). На екрані він завжди один.
-  var stg = [].slice.call(document.querySelectorAll('.stg'));
-  if (stg.length) {
-    var R = null, act = null, plan = [], pi = 0, t0 = 0, times = 0, lastHtml = '', run = !reduce, woke = false, mode = '', stopB = document.querySelector('.mstop');
-    var KEY = { sidaie: 18, vkazuie: 2, kvytok: 2, klaniaietsia: 4, vitaietsia: 2, kvitka: 3, strybaie: 4, 'ne-znaie': 2, sumuie: 1 };
-    var root = ('up' in document.documentElement.dataset ? document.documentElement.dataset.up : '/') + 'brand/personazh/ruh.json';
-    var put = function (el, html) { if (html === lastHtml && el === act) return; el.firstElementChild.innerHTML = html; lastHtml = html; };
-    var seq = function (n, o) { o = o || {}; var f = R[n].map(function (x) { return [x[0], o.fast ? Math.max(1, Math.min(x[1], 3)) : x[1]]; }); return { f: o.back ? f.reverse() : f, times: o.times || 1, loop: !!o.loop }; };
-    var set = function (p) { plan = p; pi = 0; times = 0; t0 = performance.now(); };
-    var bez = [].slice.call(document.querySelectorAll('[data-bez]'));
-    // що він робить на цьому місці
-    var plans = function (a) {
-      if (a === 'hero') {
-        var sl = document.querySelector('.hero2 .hs.on'), d = sl ? sl.getAttribute('data-act') : '';
-        if (!d) { var p0 = woke ? [seq('sidaie', { fast: 1 })] : []; woke = false; return p0.concat([{ f: [R.sidaie[18]], loop: true }]); }
-        var up = woke ? [] : [{ f: [[R.sidaie[18][0], 10]], times: 1 }, seq('sidaie', { back: 1, fast: 1 })]; woke = true;
-        return up.concat(d === 'vkazuie' ? [seq('vkazuie', { times: 2 }), seq('ozyraietsia', { loop: 1 })] : [seq('vitaietsia', { times: 4 }), seq('ozyraietsia', { loop: 1 })]);
-      }
-      if (a === 'kinets') return [seq('klaniaietsia'), seq('sidaie'), { f: [R.sidaie[18]], loop: true }];
-      return [seq(a, { loop: 1 })];
+  // Очі логотипа дивляться на курсор, а на телефоні за гортанням. Малюнок той самий, рухаються лише зіниці.
+  if (!calm) {
+    var ex = innerWidth / 2, ey = innerHeight / 2, et = 0, last = 0;
+    var look = function () {
+      et = 0; all('svg.ochi').forEach(function (s) {
+        var r = s.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+        var a = ex - (r.left + r.width * .42), b = ey - (r.top + r.height * .4), d = Math.hypot(a, b) || 1, k = Math.min(1, d / 160);
+        all('.oko', s).forEach(function (o) { o.setAttribute('transform', 'translate(' + (a / d * k * 14).toFixed(1) + ' ' + (b / d * k * 6).toFixed(1) + ')'); });
+      });
     };
-    var stillPose = function (a) { return a === 'hero' || a === 'kinets' ? R.sidaie[18][0] : a === 'ide' ? '' : R[a][KEY[a] || 0][0]; };
-    var pick = function () {
-      var H = window.innerHeight, best = null, bs = 0;
-      stg.forEach(function (s) { var r = s.getBoundingClientRect(), v = Math.min(r.bottom, H) - Math.max(r.top, 0), k = v / Math.min(r.height || 1, H); if (k > 0.3 && k > bs + 0.001) { bs = k; best = s; } });
-      // поруч із «Під уніформою» й «Між світом і душею» його немає
-      if (best && !best.classList.contains('hst0') && best.getAttribute('data-a') !== 'kinets' && bez.some(function (b) { var r = b.getBoundingClientRect(); return Math.min(r.bottom, H) - Math.max(r.top, 0) > H * 0.3; })) return null;
-      return best;
+    var ask = function () { et = et || requestAnimationFrame(look); };
+    addEventListener('pointermove', function (e) { ex = e.clientX; ey = e.clientY; ask(); }, { passive: true });
+    if (!hover) addEventListener('scroll', function () { ex = innerWidth / 2 + Math.sin(scrollY / 170) * 400; ey = scrollY > last ? innerHeight * 1.4 : -200; last = scrollY; ask(); }, { passive: true });
+  }
+
+  // ПЕРСОНАЖ. Рухи малює Графдизайн: /brand/personazh/ruh.json (тут їх не міняємо). Він відповідає на дію людини й завмирає.
+  var places = all('.stg, .vin');
+  if (places.length) {
+    var KEY = { kvytok: 2, kvitka: 3, klaniaietsia: 4, strybaie: 4, vitaietsia: 2, 'ne-znaie': 2, sumuie: 1, vkazuie: 2 };
+    var data = null, load = function () { return data = data || fetch('/brand/personazh/ruh.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }); };
+    var hour = new Date().getHours(), night = hour > 22 || hour < 6; // уночі за годинником відвідувача він дрімає
+    var actor = function (el) {
+      var s = el.querySelector('svg'), run = 0;
+      return {
+        play: function (name, o) {
+          o = o || {}; var id = ++run;
+          return load().then(async function (R) {
+            var f = R[name]; s.classList.remove('ochi'); if (o.back) f = f.slice().reverse();
+            if (calm) { s.innerHTML = f[KEY[name] || 0][0]; return true; }
+            for (var n = 0; n < (o.times || 1); n++) for (var q = 0; q < f.length; q++) { if (id !== run) return false; s.innerHTML = f[q][0]; await wait(f[q][1] * 1000 / 12); }
+            return id === run;
+          }).catch(function () { return false; });
+        },
+        still: function (name, i) { var id = ++run; return load().then(function (R) { if (id !== run) return; s.classList.remove('ochi'); s.innerHTML = R[name][i == null ? KEY[name] || 0 : i][0]; }).catch(function () {}); },
+        sit: function () { run++; s.innerHTML = MARK; s.classList.add('ochi'); }
+      };
     };
-    var wx = -1e9, wt = 0, came = false;
-    var frameAt = function (f, ms) { var N = f.reduce(function (m, x) { return m + x[1]; }, 0), n = ms / 1000 * 12 % N, k = 0; while (n >= f[k][1]) { n -= f[k][1]; k++; } return f[k][0]; };
-    var draw = function () {
-      if (!R) return;
-      var s = pick();
-      if (s !== act) {
-        if (act) { act.firstElementChild.innerHTML = ''; }
-        act = s; lastHtml = ''; mode = ''; wx = -1e9;
-        // кнопка є лише там, де рух триває: у фіналі він сам зупиняється, а кнопка закривала б суми внесків
-        if (stopB) stopB.hidden = reduce || !s || s.getAttribute('data-a') === 'kinets';
-        if (hero) hero.classList.toggle('live', !!s && s.classList.contains('hst0'));
-      }
-      if (!act) return;
-      var a = act.getAttribute('data-a');
-      if (a === 'ide') {
-        var w = act.parentNode, r = w.getBoundingClientRect(), W = w.offsetWidth, fw = act.offsetWidth, bk = w.classList.contains('bk');
-        var q = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height * 0.4))), x = -fw * 0.2 + (W - fw * 0.75) * q, st = 2 * 96 * 2 * fw / 960;
-        if (reduce || !run) { put(act, R.stoit[0][0]); if (reduce) { act.style.transform = 'translateX(' + (bk ? W - fw : 0) + 'px)'; return; } }
-        else if (Math.abs(x - wx) > 0.5) { wx = x; wt = performance.now(); put(act, R.ide[Math.floor(Math.abs(x) / st * 8) % 8][0]); }
-        else if (performance.now() - wt > 650) put(act, frameAt(R.ozyraietsia, performance.now() - wt - 650)); // людина спинилася: він теж, і озирається
-        act.style.transform = bk ? 'translateX(' + (W - fw - x).toFixed(1) + 'px) scaleX(-1)' : 'translateX(' + x.toFixed(1) + 'px)';
-        return;
-      }
-      if (reduce) { put(act, stillPose(a)); return; }
-      if (!run) return;
-      if (a === 'kinets' && !came) {
-        var kr = act.getBoundingClientRect(), kq = Math.max(0, Math.min(1, (window.innerHeight - kr.top - kr.height * 0.3) / (kr.height * 0.55))), kx = -(1 - kq) * (act.offsetWidth + 40);
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) kq = 1;
-        if (kq < 1) { act.style.transform = 'translateX(' + kx.toFixed(1) + 'px)'; put(act, R.ide[Math.floor(-kx / (2 * 96 * 2 * act.offsetWidth / 960) * 8) % 8][0]); return; }
-        came = true; act.style.transform = '';
-      }
-      if (mode !== a) { mode = a; set(plans(a)); }
-      for (var g = 0; g < 9; g++) {
-        var p = plan[pi], n = (performance.now() - t0) / 1000 * 12, N = p.f.reduce(function (m, f) { return m + f[1]; }, 0);
-        if (p.loop) n %= N;
-        if (n < N) { var k = 0; while (n >= p.f[k][1]) { n -= p.f[k][1]; k++; } put(act, p.f[k][0]); return; }
-        t0 += N / 12 * 1000; if (++times >= p.times) { times = 0; pi = Math.min(pi + 1, plan.length - 1); }
-      }
+    var lg = document.querySelector('.nlg svg'), MARK = lg ? lg.innerHTML : '';
+    var roles = {
+      // «Хто ми такі»: доходиш до нього, і він сідає в логотип; торкнешся: устає, відповідає, сідає
+      lohotyp: function (el, A) {
+        var acts = ['vitaietsia', 'ne-znaie', 'klaniaietsia', 'obert', 'strybaie'], n = 0, busy = true;
+        var rest = function () { return night ? A.still('sidaie', 10) : A.sit(); };
+        A.still(night ? 'sidaie' : 'stoit', night ? 10 : 0);
+        seen(el, async function () { if (!night && !calm) await A.play('sidaie'); rest(); busy = false; }, .6);
+        el.addEventListener('click', async function () { if (busy) return; busy = true; if (!calm) await A.play('sidaie', { back: true }); await A.play(acts[n++ % acts.length], { times: calm ? 1 : 2 }); if (calm) await wait(1200); else await A.play('sidaie'); rest(); busy = false; });
+      },
+      // список вистав: сидить на лінії, схоплюється, коли дивляться на сусідні рядки
+      spysok: function (el, A) {
+        var sit = function () { return A.still('sidaie', night ? 10 : 12); }; sit();
+        all('.nvy[data-skik]').forEach(function (v) { v.addEventListener('pointerenter', function () { A.play('strybaie', { times: 2 }).then(function (ok) { if (ok) sit(); }); }); });
+      },
+      // біля Павла: озирається, читає, поки людина обирає текст
+      chytach: function (el, A) {
+        var read = function () { return A.play('chytaie').then(function (ok) { if (ok) A.still('chytaie'); }); }; A.still('stoit');
+        seen(el, async function () { if (await A.play('ozyraietsia')) read(); }, .8);
+        all('.npk .nrw').forEach(function (r) { r.addEventListener('pointerenter', read); r.addEventListener('focus', read); });
+      },
+      kvytkar: function (el, A) { A.still('kvytok'); var g = function () { A.play('kvytok', { times: 2 }).then(function (ok) { if (ok) A.still('kvytok'); }); }; seen(el, g, .8); all('.npo').forEach(function (p) { p.addEventListener('pointerenter', g); }); },
+      // підтримати: перебігає на обрану суму й дякує по-своєму
+      dyakuie: function (el, A) {
+        var bs = all('.ndon button'), go = $('dali'), picked = null; A.still('stoit');
+        var place = function (b) { el.style.transform = 'translateX(' + Math.max(-24, Math.min(b.offsetLeft + b.offsetWidth / 2 - el.offsetWidth * .42, el.parentNode.offsetWidth - el.offsetWidth)) + 'px)'; };
+        var show = function (b) { place(b); var r = b.getAttribute('data-r'); A.play(r, { times: r === 'klaniaietsia' || r === 'kvitka' ? 1 : 3 }).then(function (ok) { if (ok) A.still(r); }); };
+        place(bs[0]); addEventListener('resize', function () { place(picked || bs[0]); });
+        bs.forEach(function (b) {
+          b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && b !== picked) show(b); });
+          b.addEventListener('click', function () { picked = b; bs.forEach(function (q) { q.setAttribute('aria-pressed', q === b); }); go.removeAttribute('aria-disabled'); go.href = go.getAttribute('data-h') + '?sum=' + b.getAttribute('data-v'); go.textContent = go.getAttribute('data-t') + ' ' + b.firstChild.textContent.trim(); show(b); });
+        });
+      },
+      // підписка прийнята: біжить записувати
+      bih: function (el, A) {
+        document.addEventListener('bentegy:signup', async function () {
+          if (calm) return; el.style.visibility = 'visible'; var on = true;
+          el.animate([{ transform: 'translateX(-180px)' }, { transform: 'translateX(' + innerWidth + 'px)' }], { duration: Math.max(2600, innerWidth * 2.6) }).onfinish = function () { on = false; el.style.visibility = 'hidden'; };
+          while (on) await A.play('bizhyt');
+        });
+      },
+      menu: function (el, A) { var d = el.closest('details'); d.addEventListener('toggle', function () { if (d.open) A.still('stoit').then(function () { return wait(400); }).then(function () { return A.play('ozyraietsia'); }).then(function (ok) { if (ok) A.still('stoit'); }); }); }
     };
-    document.addEventListener('bentegy:slide', function () { mode = ''; draw(); });
-    var startP = function () {
-      fetch(root).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-        R = d; stg.forEach(function (x) { x.firstElementChild.innerHTML = ''; }); draw();
-        window.addEventListener('scroll', function () { requestAnimationFrame(draw); }, { passive: true }); window.addEventListener('resize', draw);
-        if (!reduce) { setInterval(function () { if (!document.hidden) draw(); }, 1000 / 24); }
-      }).catch(function () { document.documentElement.classList.add('bezruhu'); });
-    };
-    if (document.readyState === 'complete') setTimeout(startP, 300); else window.addEventListener('load', function () { setTimeout(startP, 300); });
-    if (stopB) stopB.addEventListener('click', function () {
-      run = !run; stopB.setAttribute('aria-pressed', String(!run)); stopB.textContent = stopB.getAttribute(run ? 'data-off' : 'data-on'); mode = '';
-      if (!run && act && act.getAttribute('data-a') !== 'ide') { put(act, stillPose(act.getAttribute('data-a'))); if (act.getAttribute('data-a') === 'hero') woke = false; }
+    places.forEach(function (el) {
+      var a = el.getAttribute('data-a'), A = actor(el);
+      var start = function () { if (roles[a]) return roles[a](el, A);
+        A.still(a); seen(el, function () { A.play(a, { times: 3 }).then(function (ok) { if (ok) A.still(a); }); }, .5); };
+      if (a === 'menu' || a === 'bih') start(); else seen(el, start, 0, '500px'); // малюнки вантажаться, коли до нього недалеко
     });
   }
 
+  // Карусель: пальцем, стрілками, назвами; сама йде далі, доки людина не втрутилась
+  var car = $('car');
+  if (car) (function () {
+    var tabs = all('.ntb [data-i]'), N = tabs.length, pz = $('pauza'), i = 0, auto = !calm, over = false, t = 0;
+    var go = function (k) { i = (k + N) % N; car.scrollTo({ left: i * car.clientWidth, behavior: calm ? 'instant' : 'smooth' }); };
+    var mark = function () { i = Math.round(car.scrollLeft / car.clientWidth); tabs.forEach(function (b, q) { b.setAttribute('aria-current', q === i); if (q === i && tel.matches) b.parentNode.scrollTo({ left: b.offsetLeft - 20, behavior: calm ? 'instant' : 'smooth' }); }); };
+    var stop = function () { auto = false; pz.textContent = pz.getAttribute('data-on'); };
+    car.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 80); }, { passive: true });
+    tabs.forEach(function (b, k) { b.onclick = function () { stop(); go(k); }; }); $('nazad').onclick = function () { stop(); go(i - 1); }; $('vpered').onclick = function () { stop(); go(i + 1); };
+    pz.onclick = function () { if (auto) stop(); else { auto = true; pz.textContent = pz.getAttribute('data-off'); go(i + 1); } }; if (calm) stop();
+    car.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(i + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    car.addEventListener('pointerdown', stop); car.addEventListener('focusin', stop); car.addEventListener('pointerenter', function () { over = true; }); car.addEventListener('pointerleave', function () { over = false; });
+    addEventListener('resize', function () { car.scrollTo({ left: i * car.clientWidth, behavior: 'instant' }); });
+    addEventListener('load', function () { setTimeout(function () { all('img[loading]', car).forEach(function (m) { m.loading = 'eager'; }); }, 900); });
+    setInterval(function () { if (auto && !over && !document.hidden && scrollY < innerHeight * .5) go(i + 1); }, 6500);
+  })();
+
+  // Список вистав: ліворуч стоїть кадр тієї, на яку дивляться
+  var kadr = $('kadr');
+  if (kadr && hover) all('.nvy').forEach(function (v) {
+    var f = function () { var m = v.querySelector('.mini picture'), c = kadr.firstElementChild; if (!m || !c) return; var n = m.cloneNode(true), im = n.querySelector('img'); im.loading = 'eager'; [].forEach.call(n.querySelectorAll('[sizes]'), function (x) { x.setAttribute('sizes', '25vw'); }); kadr.replaceChildren(n); kadr.classList.add('kolir'); };
+    v.addEventListener('pointerenter', f); v.addEventListener('focus', f); v.addEventListener('pointerleave', function () { kadr.classList.remove('kolir'); });
+  });
+
+  // Телефон: кольоровим стає кадр посередині екрана
+  if (!hover) {
+    var mid = function (q, rm) { var o = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('kolir', e.isIntersecting); }); }, { rootMargin: rm }); all(q).forEach(function (e) { o.observe(e); }); };
+    mid('.nsl, div.nbw, a.nbw, .ld1, .por, .rep .c, .first, .pw .w, .feat, .proc3 .pc', '-38% 0px -38% 0px'); mid('.nvy, .ni', '-46% 0px -53.5% 0px');
+  }
+
+  // Кадр, на який натиснули, розгортається у сторінку вистави
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-kadr]'); if (!a || calm || e.metaKey || e.ctrlKey) return;
+    var h = a.closest('.nsl'), im = h ? h.querySelector('img') : a.matches('.nvy') ? (kadr && kadr.offsetWidth ? kadr.querySelector('img') : a.querySelector('img')) : a.querySelector('img');
+    if (im) { im.style.filter = 'none'; im.style.viewTransitionName = 'kadr'; }
+  });
+  addEventListener('pageshow', function (e) { if (e.persisted) all('img').forEach(function (m) { m.style.viewTransitionName = ''; m.style.filter = ''; }); });
+
+  // Два шоу: межу ведуть пальцем, мишею або стрілками; підписи можна поміняти місцями
+  var mz = $('mezha');
+  if (mz) (function () {
+    var inp = mz.querySelector('input'), touched = false, s = tel.matches ? 50 : 77;
+    var set = function (v) { v = Math.max(0, Math.min(100, v)); mz.style.setProperty('--x', v + '%'); inp.value = v; };
+    var at = function (e) { var r = mz.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+    mz.addEventListener('pointerdown', function (e) { touched = true; mz.setPointerCapture(e.pointerId); at(e); }); mz.addEventListener('pointermove', function (e) { if (mz.hasPointerCapture(e.pointerId)) at(e); });
+    inp.addEventListener('input', function () { touched = true; set(+inp.value); });
+    $('navpaky').onclick = function () { var a = $('livo'), b = $('pravo'), t = a.textContent; a.textContent = b.textContent; b.textContent = t; };
+    set(s);
+    if (!calm) seen(mz, function () { var t0 = performance.now(); (function f(t) { if (touched) return; var k = Math.max(0, Math.min(1, (t - t0) / 2600)); set(s + Math.sin(k * Math.PI * 2) * (1 - k * .4) * 14); if (k < 1) requestAnimationFrame(f); else set(s); })(t0); }, .6);
+  })();
+
   // меню телефона: Escape закриває, сторінка під ним недоступна з клавіатури
-  var bg = document.querySelector('.burger');
+  var bg = document.querySelector('.nbur');
   if (bg) {
     bg.addEventListener('toggle', function () { ['main', 'footer'].forEach(function (q) { var el = document.querySelector(q); if (el) el.inert = bg.open; }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bg.open) { bg.open = false; bg.querySelector('summary').focus(); } });
@@ -155,7 +179,7 @@
   if (chip) chip.click();
 
   // close mobile menu on navigation
-  document.querySelectorAll('.burger .panel a').forEach(function (a) {
+  document.querySelectorAll('.npan a').forEach(function (a) {
     a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.removeAttribute('open'); });
   });
 })();
@@ -256,7 +280,7 @@ document.addEventListener('click', function (ev) {
         b.disabled = false; m.hidden = false; m.tabIndex = -1;
         if (!d || !d.success) { m.textContent = m.getAttribute('data-err'); m.className = 'nlm err'; m.focus(); return; }
         m.textContent = m.getAttribute('data-ok'); m.className = 'nlm ok';
-        f.querySelector('.nlr').hidden = true; f.querySelector('.nln').hidden = true; m.focus();
+        document.dispatchEvent(new CustomEvent('bentegy:signup')); f.querySelector('.nlr').hidden = true; f.querySelector('.nln').hidden = true; m.focus();
         if (typeof window.gtag === 'function') gtag('event', 'newsletter_signup', { language: f.getAttribute('data-lang') || '' });
       }).catch(function () { b.disabled = false; f.submit(); });
     });

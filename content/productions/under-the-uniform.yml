@@ -25,9 +25,7 @@ description_uk: |
 
   **За один вечір ми покажемо вам два шоу: те, яке мало статися, і те, яке сталося насправді. Яке з них яке — вирішує кожен.**
 
-  Команда записала інтерв'ю з понад 25 ветеранами, ветеранками й чинними військовими, серед них — представники ЛГБТК+ спільноти, і зібрала з них художню історію. В її основі — закохана пара ветеранів. Це розмова про тих, кого суспільство шанує як героїв, і про ту частину їхнього життя, яку воно воліє лишати в тіні: їхнє право бути собою і любити. Герої вигадані, досвід справжній.
-
-  У статуті прописано навіть п'ятдесят сантиметрів між ліжками в казармі. Для двох чоловіків, які люблять одне одного, графи в законі досі немає — тому один герой каже про іншого: «Мені ніхто не скаже, де він. Я йому — ніхто». Половину вечора зала сміється; потім вистава забирає цей сміх назад.
+  Команда записала інтерв'ю з понад 25 ветеранами, ветеранками й чинними військовими, серед них — представники ЛГБТК+ спільноти, і зібрала з них художню історію. Це розмова про тих, кого суспільство шанує як героїв, і про ту частину їхнього життя, яку воно воліє лишати в тіні: їхнє право бути собою і любити. Герої вигадані, досвід справжній.
 description_en: |
   This country is defended by people it sees only in uniform.
 
@@ -37,9 +35,7 @@ description_en: |
 
   **In one evening, we present two shows: the one that was supposed to happen and the one that actually did. Which is which is up to each of you.**
 
-  The team recorded interviews with more than 25 veterans, both men and women, and active-duty service members, including members of the LGBTQ+ community, and shaped them into a work of fiction. At its heart are two veterans in love. It is a conversation about people society honours as heroes, and about the part of their lives it prefers to keep in the shadows: their right to be themselves and to love. The characters are invented; the experience is real.
-
-  Military regulations specify even the fifty centimetres between beds in a barracks. For two men who love each other, the law still makes no provision at all. So one character says of the other: “No one will tell me where he is. I’m nobody to him.” For half the evening the audience laughs; then the performance takes that laughter back.
+  The team recorded interviews with more than 25 veterans, both men and women, and active-duty service members, including members of the LGBTQ+ community, and shaped them into a work of fiction. It is a conversation about people society honours as heroes, and about the part of their lives it prefers to keep in the shadows: their right to be themselves and to love. The characters are invented; the experience is real.
 credits:
 - role_uk: Драматургія, режисура й продюсування
   role_en: Written, directed and produced by
@@ -49,7 +45,7 @@ credits:
   role_en: Cast
   names: Костянтин Шахман, Олександр Петрина, Давід Димченко, Олександр Колотій
   names_en: Kostiantyn Shakhman, Oleksandr Petryna, David Dymchenko, Oleksandr Kolotii
-- role_uk: Ко-продюсерка
+- role_uk: Копродюсерка
   role_en: Co-producer
   names: Романа Ізабела Соутус (Експериментальний театральний клуб «НАШі»)
   names_en: Romana Isabella Soutus (NASHi Experimental Theatre Club)
@@ -273,3 +269,26 @@ presenters:
 # кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
 tone: "#a30f08"
 light: "#2c0906"
+# перший екран сторінки: stage_image на всю ширину, назва стоїть на фото (title_on), бо ліворуч темно
+stage_image: /uploads/utu-pokaz-09.jpg
+stage_pos: 50% 22%
+stage_pos_tel: 62% 20%
+title_on: true
+# перші фото сторінки: одне на всю ширину, далі пари 8+4 і 4+8
+grid: [/uploads/utu-pokaz-01.jpg, /uploads/utu-pokaz-04.jpg, /uploads/utu-pokaz-05.jpg, /uploads/utu-pokaz-06.jpg, /uploads/utu-pokaz-08.jpg]
+lead_quote: Michael Blaha
+# «Два шоу»: межа між двома кадрами, яку ведуть пальцем. Обличчя на обох фото мають збігатися.
+two_shows:
+  left: /uploads/n-dva-grym.jpg
+  right: /uploads/utu-promo-hero.jpg
+  alt_left_uk: Актор на сцені в гримі, з мікрофоном
+  alt_left_en: An actor on stage in full make-up, with a microphone
+  alt_right_uk: Четверо акторів без гриму
+  alt_right_en: The four actors without make-up
+invite:
+  image: /uploads/n-chetvero.jpg
+  text_uk: Відкриті до запрошень на 2027 рік. Граємо в чорній залі, кабаре, клубі чи концертній залі. Монтаж і показ в один день.
+  text_en: Open to invitations for 2027. We play in a black box, a cabaret, a club or a concert hall, with fit-up and performance on the same day.
+  facts_uk: [У турі шестеро людей, 100–500 глядачів, Українською з англійськими субтитрами, "Монтаж 8 годин, демонтаж 1 година"]
+  facts_en: [Six people on tour, 100 to 500 seats, In Ukrainian with English surtitles, "Fit-up 8 hours, get-out 1 hour"]
+  pack: /press/under-the-uniform-tour-pack.pdf
