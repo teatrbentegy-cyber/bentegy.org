@@ -1302,7 +1302,27 @@ def page_shows(lang):
     return head(lang, "shows", t["nav"]["shows"], intro, (url("shows", lang), url("shows", other(lang)))) + body + foot(lang)
 
 
+def page_riddle(p, lang):
+    """Сторінка-загадка (riddle у файлі вистави): речення розсипається до подиху й тиші, жодних дат."""
+    uk = lang == "uk"
+    title = L(p, "title", lang)
+    lines = [*p["riddle"], L(p, "riddle_breath", lang)]
+    ln = "".join(f'<span style="--n:{i}">{e(x)}</span>' for i, x in enumerate(lines))
+    pic = p.get("cover")
+    cap = L(p, "photo_caption", lang)
+    cr = "".join(f"<div><dt>{e(L(c, 'role', lang))}</dt><dd>{e(c.get(f'names_{lang}') or c.get('names', ''))}</dd></div>" for c in p.get("credits") or [])
+    body = f"""<div class="nrd" id="zahadka"><p>{ln}</p></div>
+<div class="nto gx"><h1>{e(title)}</h1><p>{e(L(p, "genre", lang))}</p><p>{"В розробці" if uk else "In development"}</p><p>{e(L(p, "premiere", lang))}</p><p><a class="nbt" href="#nl">{"Покличте мене" if uk else "Let me know"}</a></p></div>
+<section class="nab gx ns"><div class="prose">{mdh(L(p, "description", lang))}</div></section>
+<section class="ngr gx"><figure class="fl1" style="--ps:{e(p.get("cover_pos") or "50% 40%")}">{img(pic, cap or title, "(max-width:900px) max(100vw, calc(80vw * {r})), 100vw")}</figure><p class="ncr">{e(cap)}</p></section>
+<section class="ns gx"><h2 class="ga nt1">{T[lang]["credits"]}</h2><div class="gb"><dl class="nkr">{cr}</dl></div></section>"""
+    paths = (show_url(p["slug"], lang), show_url(p["slug"], other(lang)))
+    return head(lang, "shows", title, L(p, "summary", lang), paths, og=OG_DONE.get(f"{p['slug']}-{lang}"), ld=ld_production(p, [], lang)) + body + foot(lang)
+
+
 def page_show(p, lang):
+    if p.get("riddle"):
+        return page_riddle(p, lang)
     t = T[lang]
     title = L(p, "title", lang)
     kick = []
@@ -1559,6 +1579,7 @@ def ticket_box(ev, p, lang, count, evs=None):
 PF_WORKS = [
     ("under-the-uniform", "2026", "Драматург, режисер, продюсер", "Playwright, director, producer"),
     ("malenka-divchynka", "2027", "Продюсер", "Producer"),
+    ("pislia", ("Після", "After"), "Автор, режисер, продюсер", "Writer, director, producer"),
     ("mizh-svitom-i-dusheyu", "2026", "Режисер, автор сценарію, продюсер", "Director, scriptwriter, producer"),
     ("promova", "2026", "Режисер", "Director"),
     (None, "2026", "Продюсер, продакшн-менеджер", "Producer, production manager", "Троянські жінки", "Trojan Women", "Експериментальний театральний клуб «НАШі» | La MaMa ETC", "NASHi Experimental Theatre Club | La MaMa ETC"),
@@ -1578,7 +1599,7 @@ def page_producer(lang):
     mail = SETTINGS["contacts"]["producer"]
 
     def work(w):
-        slug, yr = w[0], w[1]
+        slug, yr = w[0], w[1] if isinstance(w[1], str) else w[1][0 if uk else 1]
         role = w[2] if uk else w[3]
         if slug and slug in BY_SLUG:
             p = BY_SLUG[slug]
@@ -1593,7 +1614,7 @@ def page_producer(lang):
         return f'<a class="w" href="{href}">{inner}</a>' if href else f'<div class="w">{inner}</div>'
 
     def wrow(w):
-        slug, yr = w[0], w[1]
+        slug, yr = w[0], w[1] if isinstance(w[1], str) else w[1][0 if uk else 1]
         role = w[2] if uk else w[3]
         if slug and slug in BY_SLUG:
             p = BY_SLUG[slug]
@@ -1631,7 +1652,7 @@ def page_producer(lang):
 </section>
 {stats_html}
 {pfolio_html}
-{sec('Роботи' if uk else 'Work', f'<div class="pw">{"".join(work(w) for w in PF_WORKS if w[0] and w[0] not in ("promova-2025", "the-inferior-play") and BY_SLUG.get(w[0], {}).get("cover"))}</div><ul class="pwl">{"".join(wrow(w) for w in PF_WORKS if not (w[0] and w[0] not in ("promova-2025", "the-inferior-play") and BY_SLUG.get(w[0], {}).get("cover")))}</ul>')}
+{sec('Роботи' if uk else 'Work', f'<div class="pw">{"".join(work(w) for w in PF_WORKS if w[0] and w[0] not in ("the-inferior-play",) and BY_SLUG.get(w[0], {}).get("cover"))}</div><ul class="pwl">{"".join(wrow(w) for w in PF_WORKS if not (w[0] and w[0] not in ("the-inferior-play",) and BY_SLUG.get(w[0], {}).get("cover")))}</ul>')}
 {sec('Практика' if uk else 'Practice', f'<div class="vis">{vis}</div><ol class="prin pf2p">{prin}</ol>')}
 {sec('Біографія' if uk else 'Biography', f'<div class="pcv"><div><p class="kk">{"Позиції" if uk else "Roles"}</p><ul>{rows(now)}</ul></div><div><p class="kk">{"Програми, резиденції, освіта" if uk else "Programmes, residencies, education"}</p><ul>{rows(progs)}</ul></div></div>')}
 {sec('Голоси' if uk else 'Voices', f'<div class="voices">{voices}</div>', f'<span class="more">{e(L(pr, "voices_note", lang))}</span>')}

@@ -38,6 +38,7 @@ shows_list:
   - { production: hra-na-vershyntsi, image: /uploads/l-vershynka.jpg, sit: true, status_uk: Продюсували, status_en: Produced by us, jump: true }
   - { production: the-inferior-play, image: /uploads/l-inferior.jpg, text_uk: "Марічка Гавриш. Ми граємо. Всерйоз.", text_en: "Marichka Havrysh. We play. In earnest.", status_uk: Продюсували, status_en: Produced by us, jump: true }
   - { production: malenka-divchynka, image: /uploads/l-malenka.jpg, status_uk: Прем’єра 2027, status_en: Premieres in 2027 }
+  - { production: pislia, image: /uploads/l-pislia.jpg, text_uk: "Я не знаю, хто я.", text_en: "I don’t know who I am.", status_uk: "Коли? Після.", status_en: "When? After." }
 tagline_uk: Незалежна театральна компанія. Київ
 tagline_en: An independent theatre company in Kyiv
 contacts:
