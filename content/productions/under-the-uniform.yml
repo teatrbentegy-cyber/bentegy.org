@@ -175,9 +175,13 @@ gallery:
     image: /uploads/utu-premiera-02.jpg
     pos: 50% 45%
   - image: /uploads/utu-premiera-01.jpg
+  - image: /uploads/utu-vechir-01.jpg
   - image: /uploads/utu-premiera-03.jpg
+  - image: /uploads/utu-vechir-03.jpg
+  - image: /uploads/utu-vechir-02.jpg
   - image: /uploads/utu-premiera-08.jpg
     pos: 50% 25%
+  - image: /uploads/utu-vechir-04.jpg
   - chapter_id: kosovo
     chapter_uk: Kosovo Theatre Showcase
     chapter_en: Kosovo Theatre Showcase
@@ -221,6 +225,15 @@ gallery:
     caption_uk: Читка
     caption_en: Read-through
   - image: /uploads/utu-rehearsal-14.jpg
+  - image: /uploads/utu-zastil-02.jpg
+  - image: /uploads/utu-zastil-04.jpg
+  - image: /uploads/utu-zastil-01.jpg
+  - image: /uploads/utu-zastil-05.jpg
+  - image: /uploads/utu-zastil-03.jpg
+  - image: /uploads/utu-zastil-07.jpg
+  - image: /uploads/utu-zastil-08.jpg
+  - image: /uploads/utu-zastil-06.jpg
+  - image: /uploads/utu-zastil-09.jpg
   - image: /uploads/utu-rehearsal-07.jpg
   - chapter_id: promo
     chapter_uk: Промо-зйомка
@@ -234,6 +247,13 @@ gallery:
   - image: /uploads/utu-promo-07.jpg
     nw: true
   - image: /uploads/utu-promo-08.jpg
+  - image: /uploads/utu-studiia-01.jpg
+  - image: /uploads/utu-studiia-02.jpg
+  - image: /uploads/utu-studiia-03.jpg
+  - image: /uploads/utu-studiia-04.jpg
+  - image: /uploads/utu-studiia-05.jpg
+  - image: /uploads/utu-studiia-06.jpg
+  - image: /uploads/utu-studiia-07.jpg
 photo_credit: "Varvara Barbados (вистава, прем'єра, промо, афіша, репетиції) | Esad Duraki, Kosovo Theatre Showcase 2026 (Призрен) / Varvara Barbados (performance, premiere, promo, poster, rehearsals) | Esad Duraki, Kosovo Theatre Showcase 2026 (Prizren)"
 
 # Блок збору на прем'єру (з'являється одразу після опису вистави)

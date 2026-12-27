@@ -4,6 +4,7 @@ Run: python3 build/build.py   (needs: pyyaml, markdown, pillow)"""
 import datetime as dt
 import glob
 import html
+import io
 import os
 import sys
 import urllib.parse
@@ -12,7 +13,7 @@ import shutil
 
 import markdown as md
 import yaml
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageCms, ImageDraw, ImageFont, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "public")
@@ -243,8 +244,26 @@ def visible_nav():
 
 
 # ------------------------------------------------------------------ images
-SIZES = (800, 1200, 1600, 2400)
+SIZES = (800, 1200, 1600, 2400, 3200)
 IMG_DONE = {}
+
+
+def img_widths(w):
+    """Ширини для фото завширшки w: усі з SIZES, що влазять, плюс власна повна ширина (раніше вона губилась)."""
+    ws = [s for s in SIZES if s <= w] or [SIZES[0]]
+    return ws + [w] if ws[-1] * 1.04 < w < SIZES[-1] else ws
+
+
+def open_srgb(src):
+    """Фото у звичайному sRGB. Знімки з профілем ProPhoto чи Adobe RGB без перетворення виходять тьмяні й зеленкуваті."""
+    im = Image.open(src)
+    icc = im.info.get("icc_profile")
+    im = ImageOps.exif_transpose(im).convert("RGB")
+    if icc:
+        prof = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+        if "sRGB" not in ImageCms.getProfileDescription(prof):
+            im = ImageCms.profileToProfile(im, prof, ImageCms.createProfile("sRGB"))
+    return im
 
 
 def process_images():
@@ -253,15 +272,13 @@ def process_images():
         stem, ext = os.path.splitext(os.path.basename(src))
         if ext.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
             continue
-        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        im = open_srgb(src)
         w, h = im.size
         made = []
-        for s in SIZES:
-            if s > w and made:
-                break
+        for s in img_widths(w):
             r = im if w <= s else im.resize((s, round(h * s / w)), Image.LANCZOS)
-            r.save(f"{OUT}/img/{stem}-{s}.jpg", "JPEG", quality=85, optimize=True, progressive=True)
-            r.save(f"{OUT}/img/{stem}-{s}.webp", "WEBP", quality=80, method=6)  # швидкість (PageSpeed): WebP ~30% легший
+            r.save(f"{OUT}/img/{stem}-{s}.jpg", "JPEG", quality=88, optimize=True, progressive=True)
+            r.save(f"{OUT}/img/{stem}-{s}.webp", "WEBP", quality=87, method=6)  # швидкість (PageSpeed): WebP ~30% легший
             made.append((s, r.size))
         IMG_DONE[f"/uploads/{stem}{ext}"] = (stem, made, (w, h))
 
@@ -270,6 +287,7 @@ def img(path, alt="", sizes="100vw", cls="", eager=False):
     if not path or path not in IMG_DONE:
         return ""
     stem, made, (w, h) = IMG_DONE[path]
+    sizes = sizes.replace("{r}", f"{w / h:.3f}")  # фото обрізане рамкою: потрібна ширина залежить від висоти рамки й пропорцій кадру
     srcset = ", ".join(f"/img/{stem}-{s}.jpg {sz[0]}w" for s, sz in made)
     mid = made[min(1, len(made) - 1)][0]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
@@ -1179,7 +1197,7 @@ def slide(h, lang, first):
     else:
         st = f'<p class="nxs nmu">{e(L(h, "status", lang))}</p>'
         act = f'<a class="nbt" href="#nl">{"Покличте мене" if uk else "Let me know"}</a>' if p.get("status") == "repertoire" else ""
-    pic = img(h["image"], L(p, "title", lang), "(max-width:900px) 100vw, 45vw", eager=first)
+    pic = img(h["image"], L(p, "title", lang), "(max-width:900px) max(100vw, calc((100vh - 408px) * {r})), max(45vw, calc((100vh - 126px) * {r}))", eager=first)
     title = e(L(p, "title", lang))
     k = title.rfind(" ") if len(title.split()) < 4 else [m.start() for m in re.finditer(" ", title)][1 if uk else 1]
     title = title[:k] + "<br>" + title[k + 1:] if k > 0 else title
@@ -1317,7 +1335,7 @@ def page_show(p, lang):
         _tl = "<br>".join([_tl.rsplit(" ", 1)[0], _tl.rsplit(" ", 1)[1]])
     _meta = ", ".join(x for x in (L(p, "genre", lang), str(p.get("age") or "")) if x)
     _pos = p.get("stage_pos") or p.get("cover_pos") or "50% 40%"
-    _pic = f'<div class="nsc{(" nscb" if _ton else "") + (" vt" if _vt else "")}" style="--ps:{e(_pos)};--pt:{e(p.get("stage_pos_tel") or _pos)}">{img(cover, title, "100vw", eager=True)}{f"<h1>{_tl}</h1>" if _ton else ""}</div>' if cover in IMG_DONE else ""
+    _pic = f'<div class="nsc{(" nscb" if _ton else "") + (" vt" if _vt else "")}" style="--ps:{e(_pos)};--pt:{e(p.get("stage_pos_tel") or _pos)}">{img(cover, title, "(max-width:900px) max(100vw, calc((100vh - 378px) * {r})), max(" + ("58vw" if _vt else "100vw") + ", calc((100vh - 176px) * {r}))", eager=True)}{f"<h1>{_tl}</h1>" if _ton else ""}</div>' if cover in IMG_DONE else ""
     top = f"""{_pic}<div class="nto gx">{"" if _ton and _pic else f"<h1>{_tl}</h1>"}<p>{e(L(p, "hook", lang) or L(p, "summary", lang))}</p><p>{e(_meta)}{"<br>" + e(L(p, "duration", lang)) if L(p, "duration", lang) else ""}</p><p>{_st}</p><p>{btn}</p></div>"""
     nxt = [ev for ev in EVENTS if ev.get("production") == p["slug"] and not ev.get(f"date_note_{lang}")]
     tixbox = ticket_box(nxt[0], p, lang, len(nxt), nxt) if nxt else ""
@@ -1352,7 +1370,7 @@ def page_show(p, lang):
         hz, vt = [x for x in pool if land(x)], [x for x in pool if not land(x)]
         pick = hz[:1] + ([hz[1], vt[0], vt[1], hz[2]] if len(hz) > 2 and len(vt) > 1 else [hz[1], vt[0]] if len(hz) > 1 and vt else hz[1:3] if len(hz) > 2 else [])
     cls = ["fl1"] + (["f8", "f4", "f4", "f8"] if len(pick) == 5 else ["f8", "f4"] if len(pick) == 3 and not land(pick[2]) else ["f6"] * 4)
-    big = "".join(f'<figure class="{c}"{f""" style="--ps:{P_[x]}" """ if P_.get(x) else ""}>{img(x, title, "100vw" if c == "fl1" else "(max-width:900px) 100vw, 66vw")}</figure>' for x, c in zip(pick, cls))
+    big = "".join(f'<figure class="{c}"{f""" style="--ps:{P_[x]}" """ if P_.get(x) else ""}>{img(x, title, {"fl1": "(max-width:900px) max(100vw, calc(80vw * {r})), 100vw", "f8": "(max-width:900px) 100vw, max(66vw, calc(46vw * {r}))", "f4": "(max-width:900px) 100vw, max(34vw, calc(46vw * {r}))"}.get(c, "(max-width:900px) 100vw, 50vw"))}</figure>' for x, c in zip(pick, cls))
     _nph = lambda n: f"{n} фото" if uk else f"{n} photo" + ("" if n == 1 else "s")
     if not chapters and len(gal_items) > len(pick):
         chapters = [{"id": "vsi", "title": t["photos"], "meta": "", "items": gal_items}]
@@ -1363,7 +1381,7 @@ def page_show(p, lang):
     prs = f'<a class="nu" href="{url("press", lang)}">{"Фото й довідка для преси" if uk else "Photos and press kit"}</a>' if p["slug"] == "under-the-uniform" else ""
     gal = f'<section class="ngr ns gx" id="foto" style="padding-top:0">{big}<p class="ncr"><span>{cr}</span>{prs}</p>{rest_g}</section>' if big or rest_g else ""
     two = p.get("two_shows") or {}
-    dva = f"""<section class="ndv" id="dva" aria-label="{'Два шоу' if uk else 'Two shows'}"><div class="nmz" id="mezha" style="--x:77%">{img(two['left'], L(two, 'alt_left', lang), '100vw')}<div class="bez">{img(two['right'], L(two, 'alt_right', lang), '100vw')}</div><i></i><input type="range" min="0" max="100" value="77" aria-label="{'Межа між двома шоу' if uk else 'The border between the two shows'}"></div>
+    dva = f"""<section class="ndv" id="dva" aria-label="{'Два шоу' if uk else 'Two shows'}"><div class="nmz" id="mezha" style="--x:77%">{img(two['left'], L(two, 'alt_left', lang), '(max-width:900px) max(100vw, calc(135vw * {r})), max(100vw, calc(56vw * {r}))')}<div class="bez">{img(two['right'], L(two, 'alt_right', lang), '(max-width:900px) max(100vw, calc(135vw * {r})), max(100vw, calc(56vw * {r}))')}</div><i></i><input type="range" min="0" max="100" value="77" aria-label="{'Межа між двома шоу' if uk else 'The border between the two shows'}"></div>
 <div class="gx pid"><p class="nl1" id="livo">{'Шоу, яке мало статися' if uk else 'The show that was meant to happen'}</p><button type="button" id="navpaky">{'А якщо навпаки?' if uk else 'Or the other way round?'}</button><p class="nl1" id="pravo">{'Шоу, яке сталося насправді' if uk else 'The show that actually did'}</p></div></section>""" if two.get("left") in IMG_DONE and two.get("right") in IMG_DONE else ""
     row2 = lambda h2, inner, id_="": f'<section class="ns gx"{f" id={id_}" if id_ else ""} style="padding-top:0"><h2 class="ga nt1">{h2}</h2><div class="gb">{inner}</div></section>'
     way = ""
@@ -1391,7 +1409,7 @@ def page_show(p, lang):
     nx_ = _all[(_i + 1) % len(_all)] if _all else None
     if nx_ and nx_["slug"] != p["slug"]:
         _hn = nx_.get("stage_image") if nx_.get("stage_image") in IMG_DONE else nx_["cover"]
-        body += f'<a class="nextshow" href="{show_url(nx_["slug"], lang)}">{img(_hn, "", "100vw")}<span>{"Далі" if lang == "uk" else "Next"}</span><b>{e(L(nx_, "title", lang))}</b></a>'
+        body += f'<a class="nextshow" href="{show_url(nx_["slug"], lang)}">{img(_hn, "", "max(100vw, calc(72vh * {r}))")}<span>{"Далі" if lang == "uk" else "Next"}</span><b>{e(L(nx_, "title", lang))}</b></a>'
     paths = (show_url(p["slug"], lang), show_url(p["slug"], other(lang)))
     uk = lang == "uk"
     kind = p.get(f"seo_kind_{lang}") or (("подія" if uk else "event") if is_ev else ("вистава" if uk else "performance"))
@@ -1674,7 +1692,7 @@ def page_about(lang):
         nao_h = f"""<section class="sec gut max grp"><div class="sh"><h2>{'Подія сезону' if uk else 'Season highlight'}</h2></div>
   <a class="feat" href="{show_url('naoslip', lang)}"><div class="im">{img(nao.get('cover'), L(nao, 'title', lang), "(max-width:860px) 100vw, 55vw")}</div>
   <div class="tx"><p class="k">{'7 серпня 2026 | КультМотив, Київ' if uk else '7 August 2026 | KultMotyv, Kyiv'}</p><h3>{e(L(nao, 'title', lang))}</h3><p>{e(L(a, 'naoslip', lang))}</p><span class="go">{'Детальніше' if uk else 'Read more'} →</span></div></a></section>"""
-    top = page_head(t["nav"]["about"], L(a, "lead", lang), ruh="vitaietsia") + f"""<div class="nsc" style="--ps:50% 30%;height:auto;aspect-ratio:2.1">{img('/uploads/utu-pokaz-13.jpg', 'Поклін після показу «Під уніформою»' if uk else 'Curtain call after Under the Uniform', '100vw')}</div>"""
+    top = page_head(t["nav"]["about"], L(a, "lead", lang), ruh="vitaietsia") + f"""<div class="nsc" style="--ps:50% 30%;height:auto;aspect-ratio:2.1">{img('/uploads/utu-pokaz-13.jpg', 'Поклін після показу «Під уніформою»' if uk else 'Curtain call after Under the Uniform', '(max-width:900px) max(100vw, 165vw), 100vw')}</div>"""
     body = top + f"""
 <section class="sec gut max grp"><div class="sh"><h2>{'Місія' if uk else 'Mission'}</h2></div><div class="two"><span></span><p class="big-lead">{e(L(a, 'mission', lang))}</p></div></section>
 {nao_h}
@@ -2137,7 +2155,7 @@ def page_media(m, lang):
     top = f'<header class="ah"><p class="meta">{"".join(bits)}</p><h1>{e(glue(title))}</h1><p class="ld">{e(L(m, "lead", lang))}</p></header>'
     end = ""
     if tp == "text" and "pavlo-koval" in (m.get("authors") or []):
-        end = f'<div class="au"><span>{img(PRODUCER.get("photo"), "", "96px")}</span><p><b>{au}</b><br>{"Засновник і продюсер театру" if uk else "Founder and producer"}</p></div>'
+        end = f'<div class="au"><span>{img(PRODUCER.get("photo_small") or PRODUCER.get("photo"), "", "96px")}</span><p><b>{au}</b><br>{"Засновник і продюсер театру" if uk else "Founder and producer"}</p></div>'
     elif tp == "text" and au:
         end = f'<div class="au"><p><b>{au}</b></p></div>'
     if tp == "release":
