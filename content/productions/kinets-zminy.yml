@@ -76,3 +76,5 @@ clips:
 # кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
 tone: "#5a3a8c"
 light: "#231733"
+stage_image: /uploads/h-kinets.jpg
+stage_pos: 50% 40%
