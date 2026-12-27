@@ -3,6 +3,7 @@
 Run: python3 build/build.py   (needs: pyyaml, markdown, pillow)"""
 import datetime as dt
 import glob
+import hashlib
 import html
 import io
 import os
@@ -13,7 +14,7 @@ import shutil
 
 import markdown as md
 import yaml
-from PIL import Image, ImageCms, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageCms, ImageDraw, ImageFont, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "public")
@@ -309,86 +310,85 @@ def img_url(path, size=1600):
 OG_DONE = {}
 
 
-def _og_font(size, latin):
-    sub = "latin" if latin else "cyrillic"
-    return ImageFont.truetype(f"{ROOT}/static/fonts/inter-tight-{sub}-900-normal.woff2", size)
+def _og_font(size, latin, wght=400):
+    f = ImageFont.truetype(f"{ROOT}/static/fonts/geologica-{'latin' if latin else 'cyrillic'}.woff2", size)
+    f.set_variation_by_axes([{b"Weight": wght}.get(a["name"], a["default"]) for a in f.get_variation_axes()])
+    return f
 
 
-def _og_draw_text(draw, xy, text, size, fill, track=-0.045):
-    """Draw text char by char, picking the Cyrillic or Latin subset font."""
-    x, y = xy
-    fc, fl = _og_font(size, False), _og_font(size, True)
+def _og_run(text, size, wght, track, draw=None, xy=(0, 0), fill=None):
+    """Рядок літера за літерою: кирилиця й латиниця лежать у різних файлах шрифту. Повертає ширину."""
+    fc, fl = _og_font(size, False, wght), _og_font(size, True, wght)
+    x = 0
     for ch in text:
         f = fc if 0x0400 <= ord(ch) <= 0x052F else fl
-        draw.text((x, y), ch, font=f, fill=fill)
+        if draw:
+            draw.text((xy[0] + x, xy[1]), ch, font=f, fill=fill, anchor="ls")
         x += f.getlength(ch) + size * track
     return x
 
 
-def _og_width(text, size):
-    fc, fl = _og_font(size, False), _og_font(size, True)
-    return sum((fc if 0x0400 <= ord(ch) <= 0x052F else fl).getlength(ch) - size * 0.045 for ch in text)
-
-
-def _og_lines(text, size, maxw):
-    words, lines, cur = text.split(), [], ""
-    for w in words:
-        t = (cur + " " + w).strip()
-        if _og_width(t, size) <= maxw or not cur:
-            cur = t
-        else:
-            lines.append(cur)
-            cur = w
-    lines.append(cur)
-    return lines
-
-
-def og_image(key, photo, title, label):
-    """1200x630 share image: B&W stage photo, dark gradient, giant title with a red dot."""
-    W, H, pad = 1200, 630, 56
+def og_image(key, photo, title, label, pos="50% 40%", cut=False, mul=False):
+    """Картка для пересилання, 1200x630: будова першого екрана сайту. Ліворуч назва на світлому, праворуч чорно-біле фото."""
+    W, H, pad, bg, ink = 1200, 630, 56, (244, 240, 236), (10, 10, 10)
+    im = Image.new("RGB", (W, H), bg)
+    left = W - 2 * pad
     if photo and os.path.exists(f"{ROOT}/static{photo}"):
-        im = ImageOps.exif_transpose(Image.open(f"{ROOT}/static{photo}")).convert("L")
-        im = ImageOps.fit(im, (W, H), Image.LANCZOS, centering=(0.5, 0.45))
-        im = ImageOps.autocontrast(im, cutoff=1).convert("RGB")
-    else:
-        im = Image.new("RGB", (W, H), (0, 0, 0))
-    grad = Image.linear_gradient("L").resize((W, H))
-    shade = Image.new("RGB", (W, H), (0, 0, 0))
-    im = Image.composite(shade, im, grad.point(lambda v: int(v * 0.92)))
-    top = Image.linear_gradient("L").rotate(180).resize((W, 200)).point(lambda v: int(v * 0.5))
-    im.paste(shade.crop((0, 0, W, 200)), (0, 0), top)
+        px = [float(v.strip("%")) / 100 for v in pos.split()]
+        pic = open_srgb(f"{ROOT}/static{photo}").convert("L")
+        pw = 560
+        if cut:
+            pic = pic.resize((round(pic.width * H / pic.height), H), Image.LANCZOS)
+            x0 = W - pic.width - 60
+        else:
+            pic = ImageOps.fit(pic, (pw, H), Image.LANCZOS, centering=(px[0], px[1]))
+            x0 = W - pw
+        pic = pic.convert("RGB")
+        if cut or mul:
+            pic = ImageChops.multiply(pic, Image.new("RGB", pic.size, bg))
+        im.paste(pic, (x0, 0))
+        left = x0 - pad - 28
     d = ImageDraw.Draw(im)
-    mk = Image.open(f"{ROOT}/static/brand/mark.png").convert("RGBA")
-    mk.thumbnail((76, 76))
-    im.paste(mk, (pad, pad), mk)
-    text = title.upper()
-    size = 132
-    while size > 56:
-        lines = _og_lines(text, size, W - 2 * pad - size * 0.4)
-        if len(lines) <= 2:
+    mk = Image.open(f"{ROOT}/static/brand/mark-light.png").convert("RGBA")
+    mk.thumbnail((92, 92), Image.LANCZOS)
+    im.paste(mk, (pad - 4, pad - 6), mk)
+    _og_run(label, 27, 500, 0, d, (pad + 100, pad + 47), ink)
+    words, size = re.sub(r"(?i)\b(і|й|в|у|з|на|за|a|the|of) ", "\\1\u00a0", title).split(" "), 128  # прийменник не висить у кінці рядка
+    while True:
+        lines, cur = [], ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if cur and _og_run(t, size, 400, -0.045) > left:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = t
+        lines.append(cur)
+        if size <= 56 or (len(lines) <= 3 and max(_og_run(x, size, 400, -0.045) for x in lines) <= left):
             break
-        size -= 8
-    lh = size * 0.86
-    y = H - pad - lh * len(lines) - 8
-    d.rectangle((pad, y - 26, W - pad, y - 22), fill=(255, 255, 255))
-    _og_draw_text(d, (pad, y - 64), label.upper(), 24, (220, 220, 220), track=0.08)
-    for i, ln in enumerate(lines):
-        x = _og_draw_text(d, (pad, y + i * lh - size * 0.18), ln, size, (255, 255, 255))
-    d.text((x - size * 0.03, y + (len(lines) - 1) * lh - size * 0.18), ".", font=_og_font(size, True), fill=(179, 18, 12))
+        size -= 4
+    for n, ln in enumerate(lines):
+        _og_run(ln, size, 400, -0.045, d, (pad - size * 0.05, H - pad - 8 - (len(lines) - 1 - n) * size * 0.98), ink)
     os.makedirs(f"{OUT}/og", exist_ok=True)
-    im.save(f"{OUT}/og/{key}.jpg", quality=86, optimize=True, progressive=True)
-    OG_DONE[key] = f"/og/{key}.jpg"
+    f = f"{OUT}/og/{key}.jpg"
+    im.save(f, quality=90, optimize=True, progressive=True)
+    # ?v= змінюється разом із картинкою: месенджери беруть нову, а не запам'ятовану
+    OG_DONE[key] = f"/og/{key}.jpg?v={hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]}"
     return OG_DONE[key]
 
 
 def make_og_images():
-    hero = (SETTINGS.get("hero") or [{}])[0].get("image")
-    og_image("bentegy-uk", hero, "Бентеги", "Незалежний театр | Київ")
-    og_image("bentegy-en", hero, "Bentegy", "Independent theatre | Kyiv")
+    hero = {h.get("production"): h for h in SETTINGS.get("hero") or []}
+    h0 = (SETTINGS.get("hero") or [{}])[0]
+    look = lambda h: dict(pos=h.get("pos") or "50% 40%", cut=bool(h.get("cut")), mul=bool(h.get("mul")))
+    og_image("bentegy-uk", h0.get("image"), "Театр Бентеги", "Незалежний театр, Київ", **look(h0))
+    og_image("bentegy-en", h0.get("image"), "Bentegy Theatre", "Independent theatre, Kyiv", **look(h0))
     for p in PRODUCTIONS:
-        pic = p.get("cover") or next((g["image"] for g in (p.get("gallery") or [])), None)
-        og_image(f"{p['slug']}-uk", pic, L(p, "title", "uk"), "Театр Бентеги")
-        og_image(f"{p['slug']}-en", pic, L(p, "title", "en"), "Bentegy Theatre")
+        h = hero.get(p["slug"])
+        pic = h["image"] if h else p.get("cover") or next((g["image"] for g in (p.get("gallery") or [])), None)
+        kw = look(h) if h else dict(pos=p.get("cover_pos") or "50% 40%")
+        og_image(f"{p['slug']}-uk", pic, L(p, "title", "uk"), "Театр Бентеги", **kw)
+        og_image(f"{p['slug']}-en", pic, L(p, "title", "en"), "Bentegy Theatre", **kw)
         for lg in ("uk", "en"):  # an official poster (1200x630) replaces the generated share image
             src = p.get(f"og_image_{lg}")
             if src and os.path.exists(f"{ROOT}/static{src}"):
