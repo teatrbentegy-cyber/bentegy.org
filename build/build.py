@@ -1544,7 +1544,7 @@ def show_quotes(p, lang):
         r = e(L(x, 'role', lang))
         if r and x.get('url'):
             r = f'<a href="{e(x["url"])}" target="_blank" rel="noopener">{r}</a>'
-        return f"<footer>{e(x.get('author', ''))}{', ' + r if r else ''}</footer>"
+        return f"<footer>{e(x.get(f'author_{lang}') or x.get('author', ''))}{', ' + r if r else ''}</footer>"
     q = lambda x: f"<p>{e(L(x, 'text', lang))}</p>{foot_(x)}"
     rest = "".join(f"<blockquote>{q(x)}</blockquote>" for x in qs[1:])
     return f'<section class="nqt ns gx lt" id="quotes"><h2 class="ga nt1">{"Про виставу кажуть" if lang == "uk" else "What they say"}</h2><blockquote class="qb">{q(qs[0])}</blockquote>{f"""<div class="qs{" n4" if len(qs) == 5 else ""}">{rest}</div>""" if rest else ""}</section>'
