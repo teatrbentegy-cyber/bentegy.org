@@ -48,9 +48,13 @@ credits:
   role_en: Production
   names: Театр Бентеги
   names_en: Bentegy Theatre
-- role_uk: Режисура й акторський склад
-  role_en: Director and cast
-  names: Команда формується
+- role_uk: Режисерка
+  role_en: Director
+  names: Оксана Чумак
+  names_en: Oksana Chumak
+- role_uk: Акторський склад
+  role_en: Cast
+  names: Формується
   names_en: To be announced
 photo_credit: Карина Авалян / Karyna Avalian
 # кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
