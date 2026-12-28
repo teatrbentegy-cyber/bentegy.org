@@ -1402,6 +1402,8 @@ def page_show(p, lang):
     cr = f'{"Фото" if uk else "Photo"}: {e(bi(p.get("photo_credit"), lang))}' if p.get("photo_credit") else ""
     prs = f'<a class="nu" href="{url("press", lang)}">{"Фото й довідка для преси" if uk else "Photos and press kit"}</a>' if p["slug"] == "under-the-uniform" else ""
     gal = f'<section class="ngr ns gx" id="foto" style="padding-top:0">{big}<p class="ncr"><span>{cr}</span>{prs}</p>{rest_g}</section>' if big or rest_g else ""
+    if cr and not gal:  # без галереї автора фото називаємо серед команди
+        credits += f'<div><dt>{"Фото" if uk else "Photo"}</dt><dd>{e(bi(p.get("photo_credit"), lang))}</dd></div>'
     two = p.get("two_shows") or {}
     dva = f"""<section class="ndv" id="dva" aria-label="{'Два шоу' if uk else 'Two shows'}"><div class="nmz" id="mezha" style="--x:77%">{img(two['left'], L(two, 'alt_left', lang), '(max-width:900px) max(100vw, calc(135vw * {r})), max(100vw, calc(56vw * {r}))')}<div class="bez">{img(two['right'], L(two, 'alt_right', lang), '(max-width:900px) max(100vw, calc(135vw * {r})), max(100vw, calc(56vw * {r}))')}</div><i></i><input type="range" min="0" max="100" value="77" aria-label="{'Межа між двома шоу' if uk else 'The border between the two shows'}"></div>
 <div class="gx pid"><p class="nl1" id="livo">{'Шоу, яке мало статися' if uk else 'The show that was meant to happen'}</p><button type="button" id="navpaky">{'А якщо навпаки?' if uk else 'Or the other way round?'}</button><p class="nl1" id="pravo">{'Шоу, яке сталося насправді' if uk else 'The show that actually did'}</p></div></section>""" if two.get("left") in IMG_DONE and two.get("right") in IMG_DONE else ""
@@ -1431,7 +1433,9 @@ def page_show(p, lang):
     nx_ = _all[(_i + 1) % len(_all)] if _all else None
     if nx_ and nx_["slug"] != p["slug"]:
         _hn = nx_.get("stage_image") if nx_.get("stage_image") in IMG_DONE else nx_["cover"]
-        body += f'<a class="nextshow" href="{show_url(nx_["slug"], lang)}">{img(_hn, "", "max(100vw, calc(72vh * {r}))")}<span>{"Далі" if lang == "uk" else "Next"}</span><b>{e(L(nx_, "title", lang))}</b></a>'
+        # загадка («Після») не має фото: замість кадру одна її фраза
+        _np = f'<i>{e(nx_["riddle"][0 if lang == "uk" else 2])}</i>' if nx_.get("riddle") else img(_hn, "", "max(100vw, calc(72vh * {r}))")
+        body += f'<a class="nextshow{" slova" if nx_.get("riddle") else ""}" href="{show_url(nx_["slug"], lang)}">{_np}<span>{"Далі" if lang == "uk" else "Next"}</span><b>{e(L(nx_, "title", lang))}</b></a>'
     paths = (show_url(p["slug"], lang), show_url(p["slug"], other(lang)))
     uk = lang == "uk"
     kind = p.get(f"seo_kind_{lang}") or (("подія" if uk else "event") if is_ev else ("вистава" if uk else "performance"))
