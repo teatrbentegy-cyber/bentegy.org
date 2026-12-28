@@ -9,8 +9,9 @@ genre_uk: Опера-ритуал для голосів
 genre_en: An opera-ritual for voices
 premiere_uk: Коли? Після.
 premiere_en: When? After.
-cover: /uploads/pislia-laboratoriia.jpg
-cover_pos: 30% 40%
+# фото з «Після» немає (Павло, 28.12.2026): на картках стоять самі слова
+cover: /uploads/pislia-slova.jpg
+og_photo: /uploads/pislia-slova-v.jpg
 summary_uk: Опера-ритуал для голосів. Хто ми, коли помирає світ, який ми в усьому звинувачували?
 summary_en: An opera-ritual for voices. Who are we when the world we blamed for everything dies?
 hook_uk: Опера-ритуал для голосів. Коли? Після.
@@ -42,8 +43,6 @@ description_en: |
   Everyone understands the language. Song by song it comes apart: words turn into syllables, syllables into breath. And one voice alone grows clearer each time.
 
   The rest you will hear after.
-photo_caption_uk: Лабораторія, Київ, 2026
-photo_caption_en: Laboratory, Kyiv, 2026
 credits:
 - role_uk: Автор і режисер
   role_en: Writer and director

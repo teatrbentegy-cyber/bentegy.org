@@ -386,6 +386,7 @@ def make_og_images():
     for p in PRODUCTIONS:
         h = hero.get(p["slug"])
         pic = h["image"] if h else p.get("cover") or next((g["image"] for g in (p.get("gallery") or [])), None)
+        pic = p.get("og_photo") or pic
         kw = look(h) if h else dict(pos=p.get("cover_pos") or "50% 40%")
         og_image(f"{p['slug']}-uk", pic, L(p, "title", "uk"), "Театр Бентеги", **kw)
         og_image(f"{p['slug']}-en", pic, L(p, "title", "en"), "Bentegy Theatre", **kw)
@@ -1311,10 +1312,11 @@ def page_riddle(p, lang):
     pic = p.get("cover")
     cap = L(p, "photo_caption", lang)
     cr = "".join(f"<div><dt>{e(L(c, 'role', lang))}</dt><dd>{e(c.get(f'names_{lang}') or c.get('names', ''))}</dd></div>" for c in p.get("credits") or [])
+    fig = f'''<section class="ngr gx"><figure class="fl1" style="--ps:{e(p.get("cover_pos") or "50% 40%")}">{img(pic, cap or title, "(max-width:900px) max(100vw, calc(80vw * {r})), 100vw")}</figure><p class="ncr">{e(cap)}</p></section>''' if cap else ""
     body = f"""<div class="nrd" id="zahadka"><p>{ln}</p></div>
 <div class="nto gx"><h1>{e(title)}</h1><p>{e(L(p, "genre", lang))}</p><p>{"В розробці" if uk else "In development"}</p><p>{e(L(p, "premiere", lang))}</p><p><a class="nbt" href="#nl">{"Покличте мене" if uk else "Let me know"}</a></p></div>
 <section class="nab gx ns"><div class="prose">{mdh(L(p, "description", lang))}</div></section>
-<section class="ngr gx"><figure class="fl1" style="--ps:{e(p.get("cover_pos") or "50% 40%")}">{img(pic, cap or title, "(max-width:900px) max(100vw, calc(80vw * {r})), 100vw")}</figure><p class="ncr">{e(cap)}</p></section>
+{fig}
 <section class="ns gx"><h2 class="ga nt1">{T[lang]["credits"]}</h2><div class="gb"><dl class="nkr">{cr}</dl></div></section>"""
     paths = (show_url(p["slug"], lang), show_url(p["slug"], other(lang)))
     return head(lang, "shows", title, L(p, "summary", lang), paths, og=OG_DONE.get(f"{p['slug']}-{lang}"), ld=ld_production(p, [], lang)) + body + foot(lang)
