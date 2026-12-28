@@ -460,6 +460,8 @@ PAVLO = ("Павло Коваль", "Pavlo Koval")
 PERSON_SAME_AS = ["https://www.instagram.com/pavel_koval_/"]
 PERSON_SUBJECT_OF = ["https://ui.org.ua/news/news-performing-arts/znajomymo-z-uchasnykamy-yczyamy-speczialnoyi-prodyuserskoyi-programy-na-festyvali-sirenos/"]
 ORG_WORDS = ("театр", "theatre", "проєкт", "project", "бентег", "bentegy", "студент", "student", "клуб", "club")
+# placeholders like "Формується" / "To be announced" are not people: keep them out of JSON-LD
+TBA_WORDS = ("формується", "to be announced", "tba", "уточнюється")
 
 
 def play_id(slug):
@@ -590,7 +592,7 @@ def credit_people(p, lang):
     out = {}
     for c in p.get("credits") or []:
         role = (c.get("role_en") or "").lower()
-        names = [n for n in (c.get(f"names_{lang}") or c.get("names") or "").split(",") if n.strip() and not any(w in n.lower() for w in ORG_WORDS)]
+        names = [n for n in (c.get(f"names_{lang}") or c.get("names") or "").split(",") if n.strip() and not any(w in n.lower() for w in ORG_WORDS) and n.strip().lower() not in TBA_WORDS]
         for prop, keys in CREDIT_MAP:
             if any(k in role for k in keys):
                 for n in names:
