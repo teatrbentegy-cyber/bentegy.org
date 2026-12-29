@@ -194,6 +194,7 @@ coverage:
     url: https://ukr.radio/prog.html?id=933
     production: under-the-uniform
     people: [pavlo-koval]
+    voice: true  # Павло говорить сам або матеріал про нього: на сторінці продюсера першим
     featured: true
   - outlet: "Фокус"
     outlet_en: "Focus"
@@ -210,6 +211,7 @@ coverage:
     url: https://vechirniy.kyiv.ua/news/136735/
     production: under-the-uniform
     people: [pavlo-koval]
+    voice: true  # Павло говорить сам або матеріал про нього: на сторінці продюсера першим
     featured: true
   - outlet: "Ми — Україна"
     outlet_en: "My — Ukraina TV"
@@ -219,6 +221,7 @@ coverage:
     url: https://youtu.be/ON19aH5jTY0
     production: under-the-uniform
     people: [pavlo-koval]
+    voice: true  # Павло говорить сам або матеріал про нього: на сторінці продюсера першим
   - outlet: "НашКиїв"
     outlet_en: "NashKyiv"
     title: "Куди піти у Києві на вихідних: прем'єра вистави «Під уніформою»"
@@ -489,6 +492,7 @@ coverage:
     date: "2026-06-15"
     url: https://iti-germany.de/en/fellows-2026/fe/
     people: [pavlo-koval]
+    voice: true  # Павло говорить сам або матеріал про нього: на сторінці продюсера першим
   - outlet: Sirenos
     outlet_en: Sirenos
     title: "Sirenos і Український інститут представляють учасників продюсерської програми (англійською)"
