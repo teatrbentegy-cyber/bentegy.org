@@ -1281,7 +1281,8 @@ def page_afisha(lang):
     if EVENTS:
         body = page_head(t["nav"]["afisha"], intro) + f'<section class="gut max">{schedule(EVENTS, lang)}</section>'
     else:
-        body = page_head(t["nav"]["afisha"], "Нові дати ще попереду. Залиште пошту внизу, і ми покличемо вас першими." if lang == "uk" else "New dates are on their way. Leave your email below and we will call you first.", ruh="sumuie")
+        _call = f'<p class="npl"><a class="nbt" href="#nl">{"Покличте мене" if lang == "uk" else "Let me know"}</a></p>'
+        body = page_head(t["nav"]["afisha"], "Нові дати ще попереду. Залиште пошту, і ми покличемо вас першими." if lang == "uk" else "New dates are on their way. Leave your email and we will call you first.", ruh="sumuie", extra=_call)
     body += past_shows(lang)
     return head(lang, "afisha", t["nav"]["afisha"], intro, (url("afisha", lang), url("afisha", other(lang))), ld=ld_events(EVENTS, lang) or None) + body + foot(lang)
 
