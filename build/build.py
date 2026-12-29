@@ -1656,6 +1656,7 @@ def page_producer(lang):
   <figure class="pp">{img(pr.get('photo'), name, "(max-width:860px) 100vw, 42vw", eager=True)}</figure>
   <div class="tx"><p class="role">{e(L(pr, 'role', lang))}</p><h1>{'<br>'.join(e(x) for x in name.split(' ', 1))}</h1>
   <div class="bio">{mdh(L(pr, "bio", lang))}</div>
+  {f'<div class="bio away"><p>{e(L(pr, "away", lang))}</p></div>' if pr.get("away_until") and TODAY <= dt.date.fromisoformat(str(pr["away_until"])) else ""}
   <p class="ct"><a class="tbo" href="mailto:{mail}">{mail}</a><a class="tbo" href="https://t.me/teatr_bentegy" target="_blank" rel="noopener">Telegram</a></p>
   <p class="credit-line">{e(bi(pr.get('photo_credit', ''), lang))}</p></div>
 </section>

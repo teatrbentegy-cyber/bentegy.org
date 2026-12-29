@@ -10,6 +10,10 @@ lead_en: I know what it costs not to be an object. I have already counted that c
 lead_source_uk: З есею «Що ми скажемо світові після того, як він почув про нашу війну», 2026
 lead_source_en: From the essay “What Will We Tell the World Now That It Has Heard About Our War”, 2026
 lead_link: shcho-my-skazhemo-svitovi
+# Де Павло зараз: рядок над контактами, сам зникає після away_until (нічна збірка)
+away_until: "2027-02-24"
+away_uk: "3 січня – 24 лютого 2027 Павло працює на Мальті й Гоцо (Culture Moves Europe). Зустрічі з кураторами й партнерами можливі на місці й онлайн."
+away_en: "From 3 January to 24 February 2027 Pavlo is working in Malta and Gozo (Culture Moves Europe). Meetings with curators and partners are welcome there or online."
 stats:
   - n_uk: "250+"
     n_en: "250+"

@@ -132,3 +132,4 @@ h1,h2,h3,h4,.big{font-weight:400!important}.nt1,.nit h3,.npq h3{font-weight:500!
  .nmz{aspect-ratio:3/4;max-height:none}.nmz img{object-position:97% 0}.ndv .pid{row-gap:14px}.ndv #livo{grid-column:1/7;font-size:20px}.ndv #pravo{grid-column:7/-1;font-size:20px}.ndv #navpaky{grid-column:1/-1;order:3;justify-self:start}
  .nft .q{grid-column:span 6;min-width:0}.nft small{display:block}.nft .q:nth-child(1),.nft .q:nth-child(4){grid-column:1/-1}.rep .c:nth-child(n),.rep.t3 .c:nth-child(n){grid-column:1/-1!important}.rep .im,.rep .c:nth-child(n) .im{margin-inline:0!important}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.pf2 .away{margin-top:1.2em;padding-top:1em;border-top:1px solid var(--hr)}
