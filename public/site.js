@@ -89,6 +89,14 @@
           b.addEventListener('click', function () { picked = b; bs.forEach(function (q) { q.setAttribute('aria-pressed', q === b); }); go.removeAttribute('aria-disabled'); go.href = go.getAttribute('data-h') + '?sum=' + b.getAttribute('data-v'); go.textContent = go.getAttribute('data-t') + ' ' + b.firstChild.textContent.trim(); show(b); });
         });
       },
+      // сторінка внеску: вітається, а на кожну суму дякує по-своєму
+      vnesok: function (el, A) {
+        A.still('stoit'); var go = true;
+        all('.give .amc').forEach(function (b) {
+          b.addEventListener('click', function () { go = false; var r = b.getAttribute('data-r'); if (calm) return A.still(r); A.play(r, { times: r === 'klaniaietsia' || r === 'kvitka' ? 1 : 3 }).then(function (ok) { if (ok) A.still(r); }); });
+        });
+        if (!calm) seen(el, function () { if (go) A.play('vitaietsia', { times: 2 }).then(function (ok) { if (ok) A.still('stoit'); }); }, .5);
+      },
       // підписка прийнята: біжить записувати
       bih: function (el, A) {
         document.addEventListener('bentegy:signup', async function () {

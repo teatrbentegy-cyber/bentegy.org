@@ -1870,34 +1870,32 @@ def page_support(lang):
     alt = (f'<p class="altc"><a href="{url("support", "en")}">Donate in euro from abroad →</a></p>' if uk and sp.get("free_url_eur")
            else f'<p class="altc"><a href="{url("support", "uk")}">Donate in hryvnia →</a></p>' if not uk and sp.get("free_url_uah") else "")
     tiers = [x for x in (sp.get("tiers") or []) if x.get(f"amount_{cur}")]
-    amts = "".join(f"<div><b>{money(x.get(f'amount_{cur}'))}</b><span>{e(L(x, 'text', lang))}</span></div>" for x in tiers)
     # one action on the first screen: pick an amount, one big button (support.yml → quick_{cur}, default_{cur})
     quick = sp.get(f"quick_{cur}") or [x.get(f"amount_{cur}") for x in tiers][:4]
     dflt = sp.get(f"default_{cur}") or (quick[0] if quick else 0)
     other_l = "Інша сума" if uk else "Other amount"
     def give_l(v):
         return (f"Внести {money(v)}" if uk else f"Give {money(v)} now") if v else ("Зробити внесок" if uk else "Give now")
-    chips = "".join(f'<button type="button" class="amc" role="radio" aria-checked="{"true" if v == dflt else "false"}" data-v="{v}" data-l="{e(give_l(v))}">{money(v)}</button>' for v in quick)
-    chips += f'<button type="button" class="amc" role="radio" aria-checked="false" data-v="" data-l="{e(give_l(0))}">{other_l}</button>'
+    does = {x.get(f"amount_{cur}"): L(x, "text", lang) for x in tiers}
+    any_t = L(sp, "any_sum", lang)
+    acts = ("kvitka", "pleskaie", "klaniaietsia", "strybaie")
+    chips = "".join(f'<button type="button" class="amc" role="radio" aria-checked="{"true" if v == dflt else "false"}" data-v="{v}" data-l="{e(give_l(v))}" data-t="{e(does.get(v, any_t))}" data-r="{acts[i % 4]}">{money(v)}</button>' for i, v in enumerate(quick))
+    chips += f'<button type="button" class="amc" role="radio" aria-checked="false" data-v="" data-l="{e(give_l(0))}" data-t="{e(any_t)}" data-r="vitaietsia">{other_l}</button>'
     # trust: one quote (from the flagship's own quotes), what we have done, funders, receipt
     _q = next((q for q in (BY_SLUG.get("under-the-uniform") or {}).get("quotes") or [] if q.get("author") == "Lina Wölfel"), None)
-    _qh = f'<blockquote class="tq">“{e(L(_q, "text", lang))}”<cite>{e(_q["author"])}, Theater der Zeit</cite></blockquote>' if _q else ""
-    _done = ("Прем'єра в Києві 11–12 грудня 2026. Перший показ на Kosovo Theatre Showcase у Призрені, копродукція з Qendra Multimedia (Приштина)." if uk
-             else "Premiered in Kyiv on 11–12 December 2026. First shown at Kosovo Theatre Showcase, Prizren, in co-production with Qendra Multimedia (Prishtina).")
+    _qh = f'<blockquote><p>{"«" if uk else "“"}{e(glue(L(_q, "text", lang).rstrip(".")) if uk else L(_q, "text", lang))}{"»." if uk else "”"}</p><cite>{e(_q["author"])}, Theater der Zeit</cite></blockquote>' if _q else ""
+    _done = L(sp, "done", lang)
     _logos = "".join(f'<img src="/funders/{n}.png" alt="{a}" loading="lazy">' for n, a in (("eu", "Funded by the European Union"), ("chs", "Culture Helps Solidarity"), ("ecf", "European Cultural Foundation"), ("qendra", "Qendra Multimedia")))
     _rcpt = "Надсилаємо лист-подяку й квитанцію на запит." if uk else "We send a thank-you letter and a receipt on request."
-    trust = f'<div class="trust">{_qh}<p>{e(_done)}</p><div class="tlg">{_logos}</div><p class="mu">{_rcpt} <a href="mailto:{mail}">{mail}</a></p></div>'
+    trust = f"""<section class="gut max dov"><div class="im">{g_img}</div><div class="dvt">{_qh}<p class="dvk"><a href="{show_url("under-the-uniform", lang)}">{"«" if uk else ""}{e(L(BY_SLUG["under-the-uniform"], "title", lang))}{"»" if uk else ""}</a></p><p>{e(_done)}</p><div class="tlg">{_logos}</div></div></section>"""
     goal = ""
     if g_url:
-        goal = f"""<section class="sec gut max" style="padding-top:clamp(32px,4vw,56px)"><div class="goal">
-  <div class="im">{g_img}</div>
-  <div><p class="k">{g_k}</p><h2>{e(g_h)}</h2><p class="x">{e(g_x)}</p>
-    <div class="give"><div class="amtc" role="radiogroup" aria-label="{"Сума внеску" if uk else "Amount"}">{chips}</div>
+        goal = f"""<section class="vn gut lt"><div class="vng"><div class="vnh"><p>{'Підтримати театр' if uk else 'Support the theatre'}</p><h1>{e(glue(g_h))}</h1><p class="x">{e(g_x)}</p></div>{stage("vnesok")}
+    <div class="give"><div class="amtc" role="radiogroup" aria-label="{"Сума внеску" if uk else "Amount"}">{chips}</div><p class="shcho" id="shcho" aria-live="polite">{e(does.get(dflt, any_t))}</p>
       <a class="tix big" id="give-btn" href="{e(g_url)}" target="_blank" rel="noopener" data-amount="{dflt}" data-cur="{cur.upper()}">{e(give_l(dflt))}</a>
-      <p class="n">{"Суму підтвердите на сторінці оплати WayForPay." if uk else "You confirm the amount on the secure WayForPay page."} {e(L(sp, 'online_note', lang))}</p>{alt}</div>
-    {trust}</div></div></section>
-<script>(function(){{var b=document.getElementById('give-btn');if(!b)return;document.querySelectorAll('.give .amc').forEach(function(c){{c.addEventListener('click',function(){{document.querySelectorAll('.give .amc').forEach(function(x){{x.setAttribute('aria-checked','false')}});c.setAttribute('aria-checked','true');b.textContent=c.getAttribute('data-l');b.setAttribute('data-amount',c.getAttribute('data-v'))}})}})}})();</script>
-{f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{"Що робить ваш внесок" if uk else "What your gift does"}</h2></div><div class="amts wide">{amts}</div></section>' if amts else ''}"""
+      <p class="n">{"Суму підтвердите на сторінці оплати WayForPay." if uk else "You confirm the amount on the secure WayForPay page."} {e(L(sp, 'online_note', lang))}</p><p class="n">{_rcpt} <a href="mailto:{mail}">{mail}</a></p>{alt}</div></div></section>
+<script>(function(){{var b=document.getElementById('give-btn');if(!b)return;document.querySelectorAll('.give .amc').forEach(function(c){{c.addEventListener('click',function(){{document.querySelectorAll('.give .amc').forEach(function(x){{x.setAttribute('aria-checked','false')}});c.setAttribute('aria-checked','true');b.textContent=c.getAttribute('data-l');b.setAttribute('data-amount',c.getAttribute('data-v'));var s=document.getElementById('shcho');if(s)s.textContent=c.getAttribute('data-t')}})}})}})();</script>
+{trust}"""
     # 2. other ways: bank transfer (details folded), partners, transparency
     def iban(v):
         v = (v or "").replace(" ", "")
@@ -1932,9 +1930,9 @@ def page_support(lang):
              f"Donations are received by {e(org['name_en'])}, EDRPOU {org['edrpou']}, a registered non-profit (code 0032) that uses funds only for its statutory activities. A report on how funds were used is available on request.")
     clear = f"""<div><h3>{'Прозорість' if uk else 'Transparency'}</h3><p>{trust}</p><a class="go" href="{url('about', lang) + '#organisation'}">{'Реквізити організації' if uk else 'Organisation details'}</a></div>"""
     uses = "".join(f"<div><h3>{e(x['title'])}</h3><p>{e(x['text'])}</p></div>" for x in sp.get(f"uses_{lang}", []))
-    body = page_head(t["nav"]["support"], L(sp, "lead", lang)) + goal + f"""
-<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{'Інші способи' if uk else 'Other ways to help'}</h2></div><div class="alt3">{bank}{partner}{clear}</div></section>
-<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{'На що йдуть кошти' if uk else 'Where it goes'}</h2></div><div class="uses5">{uses}</div></section>
+    body = (goal or page_head(t["nav"]["support"], L(sp, "lead", lang))) + f"""
+<section class="sec gut max"><div class="sh"><h2>{'На що йдуть кошти' if uk else 'Where it goes'}</h2></div><div class="uses5 kud">{uses}</div></section>
+<section class="sec gut max insh"><div class="sh"><h2>{'Інші способи' if uk else 'Other ways to help'}</h2></div><div class="alt3">{bank}{partner}{clear}</div></section>
 """
     _ld = ld_ngo(lang)
     if free:

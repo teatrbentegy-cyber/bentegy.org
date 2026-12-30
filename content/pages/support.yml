@@ -32,6 +32,13 @@ seo_title_en: "Support Ukrainian theatre: donate to Bentegy, Kyiv"
 seo_desc_uk: "Допоможіть повезти «Під уніформою» на гастролі Європою у 2027 році. Внесок від 300 ₴ карткою, Apple Pay чи Google Pay незалежному театру з Києва."
 seo_desc_en: "Help take Under the Uniform on tour across Europe in 2027. Give from €10 by card, Apple Pay or Google Pay to Bentegy, an independent theatre in Kyiv."
 
+# «Інша сума»: рядок під вибором
+any_sum_uk: Будь-яка сума йде у вистави. Від 15 000 ₴, це повна оренда майданчика для одного показу, за бажанням подякуємо вам на сайті й перед виставою.
+any_sum_en: Any amount goes into the shows. From €300, the full venue hire for one performance, we will gladly thank you on our website and before the show.
+# Що вже зроблено: поруч із цитатою
+done_uk: Три покази в Києві в грудні 2026, близько 300 глядачів. До того робоча версія на Kosovo Theatre Showcase у Призрені, копродукція з Qendra Multimedia (Приштина).
+done_en: Three performances in Kyiv in December 2026, around 300 people in the audience. Before that, a work in progress at Kosovo Theatre Showcase in Prizren, in co-production with Qendra Multimedia (Prishtina).
+
 # Рівні донатів. Посилання — з кабінету WayForPay (Платіжні кнопки). Рівень зʼявляється на сайті, щойно додано посилання:
 # гривневе — на українській сторінці, єврове — на англійській.
 tiers:
