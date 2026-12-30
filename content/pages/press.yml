@@ -1,6 +1,6 @@
 # Сторінка «Преса»
-lead_uk: Матеріали для медіа, фестивалів і партнерів. Тексти й логотипи можна вільно використовувати в публікаціях про театр. Фото до конкретної вистави чи події надсилаємо за запитом на press@bentegy.org.
-lead_en: Materials for media, festivals and partners. Texts and logos are free to use in coverage of the company. Photos of a specific production or event are available on request at press@bentegy.org.
+lead_uk: "Фото, тексти й логотипи для публікацій про театр. Беріть вільно, фото із зазначенням авторки. Знімки інших вистав надішлемо на запит: press@bentegy.org."
+lead_en: "Photos, texts and logos for coverage of the company. Free to use, with photo credit. For photos of other productions, write to press@bentegy.org."
 
 about_short_uk: Бентеги — незалежна театральна компанія в Києві, заснована у 2025 році. Театр працює з критично різними формами — від сучасної драматургії до фізичного театру, хореографії, перформансу й ігрових практик — і продюсує молоді незалежні команди.
 about_short_en: Bentegy is an independent theatre company in Kyiv, founded in 2025. It works across radically different forms, from contemporary drama to physical theatre, choreography, performance and play-based work, and produces work by emerging independent companies.
@@ -28,6 +28,7 @@ logos:
     title_en: Mark
     bg: light
   - file: /press/bentegy-znak-chornyi.png
+    main: true
     title_uk: Знак, чорний
     title_en: Mark, black
     bg: light
@@ -36,6 +37,7 @@ logos:
     title_en: Mark, white
     bg: dark
   - file: /press/bentegy-lokap-chornyi.png
+    main: true
     title_uk: Вертикальний логотип, чорний
     title_en: Vertical logo, black
     bg: light
@@ -44,6 +46,7 @@ logos:
     title_en: Vertical logo, white
     bg: dark
   - file: /press/bentegy-horyzontalnyi-chornyi.png
+    main: true
     title_uk: Горизонтальний логотип, чорний
     title_en: Horizontal logo, black
     bg: light
@@ -60,83 +63,64 @@ logos:
     title_en: Wordmark, white
     bg: dark
 
+# Фото для медіа: спершу найсильніші; порядок підібрано так, щоб ряди заповнювали ширину
+photos:
+  title_uk: "Фото: «Під уніформою»"
+  title_en: "Photos: Under the Uniform"
+  zip: /press/pid-uniformoyu-foto.zip
+  credit_uk: "Фото: Varvara Barbados. Використання для публікацій про виставу з зазначенням авторки."
+  credit_en: "Photo: Varvara Barbados. Free to use in coverage of the show, with credit."
+  files:
+    - file: /press/vystava/pid-uniformoyu-vystava-01.jpg
+      preview: /press/vystava/pid-uniformoyu-vystava-01-prev.jpg
+      title_uk: На сцені
+      title_en: On stage
+      size: JPG, 3600 × 2702
+    - file: /press/vystava/pid-uniformoyu-vystava-03.jpg
+      preview: /press/vystava/pid-uniformoyu-vystava-03-prev.jpg
+      title_uk: Портрет на сцені
+      title_en: Portrait on stage
+      size: JPG, 3600 × 2702
+    - file: /press/promo/pid-uniformoyu-promo-02.jpg
+      preview: /press/promo/pid-uniformoyu-promo-02-prev.jpg
+      title_uk: Портрет
+      title_en: Portrait
+      size: JPG, 2726 × 3600
+    - file: /press/promo/pid-uniformoyu-promo-01.jpg
+      preview: /press/promo/pid-uniformoyu-promo-01-prev.jpg
+      title_uk: Четверо
+      title_en: The four
+      size: JPG, 2580 × 3600
+    - file: /press/promo/pid-uniformoyu-promo-03.jpg
+      preview: /press/promo/pid-uniformoyu-promo-03-prev.jpg
+      title_uk: Група
+      title_en: Group
+      size: JPG, 2782 × 3600
+    - file: /press/promo/pid-uniformoyu-promo-04.jpg
+      preview: /press/promo/pid-uniformoyu-promo-04-prev.jpg
+      title_uk: Рух
+      title_en: Movement
+      size: JPG, 2394 × 3600
+    - file: /press/promo/pid-uniformoyu-promo-05.jpg
+      preview: /press/promo/pid-uniformoyu-promo-05-prev.jpg
+      title_uk: Портрет, ч/б
+      title_en: Portrait, b/w
+      size: JPG, 2835 × 3600
+    - file: /press/vystava/pid-uniformoyu-vystava-02.jpg
+      preview: /press/vystava/pid-uniformoyu-vystava-02-prev.jpg
+      title_uk: Троє на сцені
+      title_en: Three on stage
+      size: JPG, 3600 × 2702
+    - file: /press/promo/pid-uniformoyu-promo-06.jpg
+      preview: /press/promo/pid-uniformoyu-promo-06-prev.jpg
+      title_uk: Репетиція промо
+      title_en: Behind the shoot
+      size: JPG, 3600 × 2400
+
 # Офіційні афіші вистав (для медіа й партнерів)
 posters:
-  - title_uk: "Фото з вистави: «Під уніформою»"
-    title_en: "Production photos: Under the Uniform"
-    credit_uk: "Фото: Varvara Barbados. Використання для публікацій про виставу з зазначенням авторки."
-    credit_en: "Photo: Varvara Barbados. Free to use in coverage of the show, with credit."
-    files:
-      - file: /press/vystava/pid-uniformoyu-vystava-01.jpg
-        preview: /press/vystava/pid-uniformoyu-vystava-01-prev.jpg
-        fit: cover
-        title_uk: Кадр 1
-        title_en: Still 1
-        size: JPG, 3600 × 2702
-        ratio: 3/2
-      - file: /press/vystava/pid-uniformoyu-vystava-02.jpg
-        preview: /press/vystava/pid-uniformoyu-vystava-02-prev.jpg
-        fit: cover
-        title_uk: Кадр 2
-        title_en: Still 2
-        size: JPG, 3600 × 2702
-        ratio: 3/2
-      - file: /press/vystava/pid-uniformoyu-vystava-03.jpg
-        preview: /press/vystava/pid-uniformoyu-vystava-03-prev.jpg
-        fit: cover
-        title_uk: Кадр 3
-        title_en: Still 3
-        size: JPG, 3600 × 2702
-        ratio: 3/2
-  - title_uk: "Фото для медіа: «Під уніформою»"
-    title_en: "Press photos: Under the Uniform"
-    credit_uk: "Фото: Varvara Barbados. Використання для публікацій про виставу з зазначенням авторки."
-    credit_en: "Photo: Varvara Barbados. Free to use in coverage of the show, with credit."
-    files:
-      - file: /press/promo/pid-uniformoyu-promo-01.jpg
-        preview: /press/promo/pid-uniformoyu-promo-01-prev.jpg
-        fit: cover
-        title_uk: Четверо
-        title_en: The four
-        size: JPG, 2580 × 3600
-        ratio: 3/4
-      - file: /press/promo/pid-uniformoyu-promo-02.jpg
-        preview: /press/promo/pid-uniformoyu-promo-02-prev.jpg
-        fit: cover
-        title_uk: Портрет
-        title_en: Portrait
-        size: JPG, 2726 × 3600
-        ratio: 3/4
-      - file: /press/promo/pid-uniformoyu-promo-03.jpg
-        preview: /press/promo/pid-uniformoyu-promo-03-prev.jpg
-        fit: cover
-        title_uk: Група
-        title_en: Group
-        size: JPG, 2782 × 3600
-        ratio: 3/4
-      - file: /press/promo/pid-uniformoyu-promo-04.jpg
-        preview: /press/promo/pid-uniformoyu-promo-04-prev.jpg
-        fit: cover
-        title_uk: Рух
-        title_en: Movement
-        size: JPG, 2394 × 3600
-        ratio: 3/4
-      - file: /press/promo/pid-uniformoyu-promo-05.jpg
-        preview: /press/promo/pid-uniformoyu-promo-05-prev.jpg
-        fit: cover
-        title_uk: Портрет, ч/б
-        title_en: Portrait, b/w
-        size: JPG, 2835 × 3600
-        ratio: 3/4
-      - file: /press/promo/pid-uniformoyu-promo-06.jpg
-        preview: /press/promo/pid-uniformoyu-promo-06-prev.jpg
-        fit: cover
-        title_uk: Репетиція промо
-        title_en: Behind the shoot
-        size: JPG, 3600 × 2400
-        ratio: 3/2
-  - title_uk: Афіша «Під уніформою»
-    title_en: Under the Uniform poster
+  - title_uk: "Афіша київської прем'єри, 11 і 12 грудня 2026"
+    title_en: "Poster of the Kyiv premiere, 11 and 12 December 2026"
     credit_uk: "Фото: Varvara Barbados. Афіша українською: 11 і 12 грудня 2026, Сцена 6, Київ."
     credit_en: "Photo: Varvara Barbados. Poster in Ukrainian: 11 and 12 December 2026, Stsena 6, Kyiv."
     files:

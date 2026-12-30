@@ -1963,15 +1963,26 @@ def page_press(lang):
     uk = lang == "uk"
     pr = PRESS
     c = SETTINGS["contacts"]
-    texts = f"""<div class="bp"><div class="bh"><h3>{'Коротко' if uk else 'Short'}</h3>{copy_btn(lang, 'bp-short')}</div><div class="prose" id="bp-short"><p>{e(L(pr, 'about_short', lang))}</p></div></div>
-<div class="bp"><div class="bh"><h3>{'Детально' if uk else 'Long'}</h3>{copy_btn(lang, 'bp-long')}</div><div class="prose" id="bp-long">{mdh(L(pr, 'about_long', lang))}</div></div>
-<div class="bp"><div class="bh"><h3>{'Засновник' if uk else 'Founder'}: {e(L(PRODUCER, 'name', lang))}</h3>{copy_btn(lang, 'bp-bio')}</div><div class="prose" id="bp-bio">{mdh(L(PRODUCER, 'bio', lang))}</div></div>"""
-    logos = "".join(f"""<figure class="lg-{x.get('bg', 'light')}"><div class="lgim"><img src="{e(press_preview(x['file']))}" alt="{e(L(x, 'title', lang))}" loading="lazy"></div><figcaption><span>{e(L(x, 'title', lang))}<small>PNG</small></span><a href="{e(x['file'])}" download>{'Завантажити' if uk else 'Download'} ↓</a></figcaption></figure>""" for x in pr.get("logos", []))
+    more_t = lambda i, h, html: f'<details class="rz"><summary>{h}</summary><div class="rzb">{copy_btn(lang, i)}<div class="prose" id="{i}">{html}</div></div></details>'
+    texts = f"""<div class="bp"><div class="bh"><h3>{'Коротко' if uk else 'Short'}</h3>{copy_btn(lang, 'bp-short')}</div><div class="prose kor" id="bp-short"><p>{e(L(pr, 'about_short', lang))}</p></div></div>
+{more_t('bp-long', 'Детально про театр' if uk else 'The company in detail', mdh(L(pr, 'about_long', lang)))}{more_t('bp-bio', f"{'Засновник' if uk else 'Founder'}: {e(L(PRODUCER, 'name', lang))}", mdh(L(PRODUCER, 'bio', lang)))}"""
+    lg = [f"""<figure class="lg-{x.get('bg', 'light')}"><div class="lgim"><img src="{e(press_preview(x['file']))}" alt="{e(L(x, 'title', lang))}" loading="lazy"></div><figcaption><span>{e(L(x, 'title', lang))}<small>PNG</small></span><a href="{e(x['file'])}" download>{'Завантажити' if uk else 'Download'} ↓</a></figcaption></figure>""" for x in pr.get("logos", [])]
+    main_ = [i for i, x in enumerate(pr.get("logos", [])) if x.get("main")] or list(range(len(lg)))
+    logos = f'<div class="dl logos">{"".join(lg[i] for i in main_)}</div>'
+    if len(main_) < len(lg):
+        logos += f'<details class="rz"><summary>{"Білі й інші версії" if uk else "White and other versions"}</summary><div class="dl logos">{"".join(x for i, x in enumerate(lg) if i not in main_)}</div></details>'
+    ph, photos = pr.get("photos") or {}, ""
+    for x in ph.get("files") or []:
+        w_, h_ = map(int, re.findall(r"\d+", x["size"])[:2])
+        photos += f"""<figure style="--r:{w_ / h_:.3f}"><a href="{e(x['file'])}" download aria-label="{'Завантажити' if uk else 'Download'}: {e(L(x, 'title', lang))}"><img src="{e(x['preview'])}" alt="{e(L(x, 'title', lang))}" loading="lazy" width="{w_}" height="{h_}"></a><figcaption>{e(L(x, 'title', lang))}<small>{e(x['size'])}</small><a href="{e(x['file'])}" download>{'Завантажити' if uk else 'Download'} ↓</a></figcaption></figure>"""
+    n_ph = len(ph.get("files") or [])
+    mb = round(sum(os.path.getsize(f"{ROOT}/static{x['file']}") for x in ph.get("files") or []) / 1e6)
+    zip_a = f"""<a class="nbt" href="{e(ph.get('zip', ''))}" download>{f'Усі {n_ph} фото одним архівом, {mb} МБ' if uk else f'All {n_ph} photos in one archive, {mb} MB'}</a>"""
     posters = ""
     for grp in pr.get("posters") or []:
         figs = "".join(f"""<figure><img src="{e(x.get('preview') or x['file'])}" alt="{e(L(x, 'title', lang))}" loading="lazy" style="aspect-ratio:{x.get('ratio', '3/2')};object-fit:{x.get('fit', 'contain')};background:#f2f2f2"><figcaption><span>{e(L(x, 'title', lang))}<small>{e(x.get('size', 'JPG'))}</small></span><a href="{e(x['file'])}" download>{'Завантажити' if uk else 'Download'} ↓</a></figcaption></figure>""" for x in grp.get("files", []))
         credit = f'<p class="note" style="margin-top:14px;color:var(--mu)">{e(L(grp, "credit", lang))}</p>' if L(grp, "credit", lang) else ""
-        posters += f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{e(L(grp, "title", lang))}</h2></div><div class="dl">{figs}</div>{credit}</section>'
+        posters += f'<details class="rz"><summary>{e(L(grp, "title", lang))}</summary><div class="dl">{figs}</div>{credit}</details>'
     cov = ""
     if pr.get("coverage"):
         items = []
@@ -1985,16 +1996,18 @@ def page_press(lang):
             items.append(f"""<a class="cov" href="{e(x['url'])}" target="_blank" rel="noopener"><span class="d">{ds}</span><b>{e(x.get(f'outlet_{lang}') or x.get('outlet', ''))}</b><span class="t">{e(x.get(f'title_{lang}') or x.get('title', ''))}</span><span class="ar">→</span></a>""")
         cov = f'<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{"Публікації" if uk else "Coverage"}</h2></div>{"".join(items)}</section>'
     n_cov = len([m for m in MEDIA if m["type"] == "article"])
-    cov_link = f'''<section class="sec gut max shn" style="padding-top:0"><div class="sh"><h2>{"Про нас пишуть" if uk else "Coverage"}</h2><a class="more" href="{mtype_url("article", lang)}">{f"{n_cov} {plural_uk(n_cov, 'публікація', 'публікації', 'публікацій')}" if uk else f"All {n_cov} pieces"}</a></div>{outlets_line([m for m in MEDIA if m["type"] == "article" and m.get("featured")], lang)}</section>''' if n_cov else ""
+    cov_link = f'''<section class="sec gut max shn" id="pro-nas"><div class="sh"><h2>{"Про нас пишуть" if uk else "Coverage"}</h2><a class="more" href="{mtype_url("article", lang)}">{f"{n_cov} {plural_uk(n_cov, 'публікація', 'публікації', 'публікацій')}" if uk else f"All {n_cov} pieces"}</a></div>{outlets_line([m for m in MEDIA if m["type"] == "article" and m.get("featured")], lang)}</section>''' if n_cov else ""
     qs = ""
     if pr.get("quotes"):
         qs = '<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>' + ("Відгуки" if uk else "Quotes") + '</h2></div><div class="quotes">' + "".join(
             f"""<blockquote><p>{e(L(x, 'text', lang))}</p><footer>{e(x.get('author', ''))}{', ' if x.get('author') and x.get('outlet') else ''}{f'<a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x.get("outlet", ""))}</a>' if x.get('url') else e(x.get('outlet', ''))}</footer></blockquote>""" for x in pr["quotes"]) + "</div></section>"
     body = page_head(t["nav"]["press"], L(pr, "lead", lang), ruh="pleskaie") + f"""
-<section class="gut max"><div class="cgrid"><div class="cr"><div><small>{'Контакт для преси' if uk else 'Press contact'}</small><p>{'Акредитації, інтервʼю, запити на фото й відео.' if uk else 'Accreditation, interviews, photo and video requests.'}</p></div><a href="mailto:{c['press']}">{c['press']}</a></div><div class="cr" id="tour-pack"><div><small>{'Для фестивалів і кураторів' if uk else 'For festivals and curators'}</small><p>{'«Під уніформою»: тур-пакет англійською. Опис, склад туру, технічні потреби, фото, цитати, публікації й контакт.' if uk else 'Under the Uniform: tour pack. Synopsis, touring party, technical needs, photos, quotes, coverage and contact.'}</p></div><a href="/press/under-the-uniform-tour-pack.pdf" download>{'Завантажити PDF' if uk else 'Download PDF'}</a></div></div></section>
-<section class="sec gut max" style="padding-top:clamp(40px,5vw,72px)"><div class="sh"><h2>{'Про театр' if uk else 'About'}</h2></div><div class="bps">{texts}</div></section>
-<section class="sec gut max" style="padding-top:0"><div class="sh"><h2>{'Логотипи' if uk else 'Logos'}</h2><a class="more" href="/press/bentegy-logos.zip" download>{'Повний пакет PNG + SVG .zip' if uk else 'Full package PNG + SVG .zip'}</a></div><div class="dl logos">{logos}</div></section>
-{posters}{media_strip([m for m in MEDIA if m["type"] == "release"], lang, "Пресрелізи" if uk else "Press releases", "", "", top0=True, sid="releases", limit=99)}
+<section class="gut max lt prn"><nav class="nln" aria-label="{'На цій сторінці' if uk else 'On this page'}"><a href="#foto">{'Фото' if uk else 'Photos'}</a>, <a href="#teksty">{'тексти' if uk else 'texts'}</a>, <a href="#lohotypy">{'логотипи' if uk else 'logos'}</a>, <a href="#releases">{'пресрелізи' if uk else 'press releases'}</a>, <a href="#pro-nas">{'публікації' if uk else 'coverage'}</a></nav>
+<div class="prc"><div><small>{'Акредитації, інтервʼю, запити на фото й відео' if uk else 'Accreditation, interviews, photo and video requests'}</small><a href="mailto:{c['press']}">{c['press']}</a></div><div id="tour-pack"><small>{'Для фестивалів і кураторів: тур-пакет «Під уніформою», англійською' if uk else 'For festivals and curators: Under the Uniform tour pack'}</small><a href="/press/under-the-uniform-tour-pack.pdf" download>{'Завантажити PDF' if uk else 'Download PDF'}</a></div></div></section>
+<section class="sec gut max" id="foto"><div class="sh"><h2>{e(L(ph, 'title', lang))}</h2>{zip_a}</div><p class="pfc">{e(L(ph, 'credit', lang))}</p><div class="pfo">{photos}</div>{posters}</section>
+<section class="sec gut max" id="teksty"><div class="sh"><h2>{'Про театр' if uk else 'About'}</h2></div><div class="bps">{texts}</div></section>
+<section class="sec gut max" id="lohotypy"><div class="sh"><h2>{'Логотипи' if uk else 'Logos'}</h2><a class="more" href="/press/bentegy-logos.zip" download>{'Повний пакет PNG + SVG .zip' if uk else 'Full package PNG + SVG .zip'}</a></div>{logos}</section>
+{media_strip([m for m in MEDIA if m["type"] == "release"], lang, "Пресрелізи" if uk else "Press releases", "", "", sid="releases", limit=99)}
 {cov_link}{qs}
 """
     return head(lang, "press", t["nav"]["press"], L(pr, "lead", lang), (url("press", lang), url("press", other(lang)))) + body + foot(lang)
@@ -2562,6 +2575,11 @@ def build():
                     src = f"{ROOT}/static{im}"
                     if os.path.exists(src):
                         z.write(src, os.path.basename(src))
+    ph = PRESS.get("photos") or {}
+    if ph.get("zip"):  # усі фото для медіа одним архівом; дата стала, щоб файл не мінявся щозбірки
+        with zipfile.ZipFile(f"{OUT}{ph['zip']}", "w", zipfile.ZIP_STORED) as z:
+            for x in ph["files"]:
+                z.writestr(zipfile.ZipInfo(os.path.basename(x["file"]), (2026, 12, 30, 0, 0, 0)), open(f"{ROOT}/static{x['file']}", "rb").read())
     css = open(f"{ROOT}/build/fonts.css", encoding="utf-8").read() + open(f"{ROOT}/build/main.css", encoding="utf-8").read() + open(f"{ROOT}/build/dyzain.css", encoding="utf-8").read() + open(f"{ROOT}/build/sitka.css", encoding="utf-8").read()
     open(f"{OUT}/main.css", "w", encoding="utf-8").write(css)
     shutil.copy(f"{ROOT}/build/site.js", f"{OUT}/site.js")
