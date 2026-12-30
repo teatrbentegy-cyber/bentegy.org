@@ -2064,6 +2064,65 @@ def media_feature(m, lang):
     return f"""<a class="first{'' if pic else ' nopic'}" {news_href(m, lang)}>{f'<span class="f">{pic}</span>' if pic else ''}<div>{news_when(m, lang)}<h2>{e(glue(news_title(m, lang)))}</h2><p>{e(L(m, 'lead', lang))}</p></div></a>"""
 
 
+def coverage_front(lang):
+    """Верх сторінки «Про нас пишуть»: шпальта з цитатами й рядок «подивитися й послухати»."""
+    fr, uk = PRESS.get("front") or {}, lang == "uk"
+    by = {m["url"]: m for m in MEDIA if m["type"] == "article" and m.get("url")}
+    ld_, sd = fr.get("lead") or {}, [x for x in fr.get("side") or [] if x.get("url") in by]
+    if ld_.get("url") not in by:
+        return ""
+    m = by[ld_["url"]]
+    q = lambda x: f"«{e(glue(L(x, 'quote', lang).rstrip('.')))}»{'.' if L(x, 'quote', lang).endswith('.') else ''}" if uk else f"“{e(glue(L(x, 'quote', lang)))}”"
+    foot_ = lambda x, m: f'<footer>{e(L(x, "by", lang)) + ", " if L(x, "by", lang) else ""}<cite>{e(L(m, "outlet", lang))}</cite>, {fdate(m["date"], lang)}</footer>'
+    side = "".join(f'<a class="shq" {news_href(by[x["url"]], lang)}><p>{q(x)}</p>{foot_(x, by[x["url"]])}</a>' for x in sd)
+    air = "".join(f'<a {news_href(by[x["url"]], lang)}><span>{e(L(x, "kind", lang))}</span><b>{e(L(by[x["url"]], "outlet", lang))}</b></a>' for x in fr.get("air") or [] if x.get("url") in by)
+    n = len(by)
+    outs = len({L(x, "outlet", "uk") for x in by.values()})
+    y0 = min(x["date"] for x in by.values()).year
+    mast = (f'{n} {plural_uk(n, "публікація", "публікації", "публікацій")} | {outs} медіа | від {y0} року' if uk else f"{n} pieces | {outs} outlets | since {y0}")
+    return f"""<div class="shp"><div class="shm"><h2>{'Про нас пишуть' if uk else 'What they write about us'}</h2><p>{mast}</p></div>
+<a class="shl" {news_href(m, lang)}><figure><span class="nbw">{img(ld_.get("image"), "", "(max-width:900px) 100vw, 58vw", eager=True)}</span><figcaption>{e(L(ld_, "credit", lang))}</figcaption></figure><div class="shq"><p>{q(ld_)}</p>{foot_(ld_, m)}</div></a>
+<div class="shs">{side}</div>{f'<div class="sha"><h3>{"Подивитися й послухати" if uk else "Watch and listen"}</h3>{air}</div>' if air else ''}</div>"""
+
+
+def coverage_wall(items, lang):
+    """Стіна назв: кожне медіа один раз; наведення чи дотик показує публікації й кадр. Без JS назва веде на найсвіжішу публікацію."""
+    fr, uk = PRESS.get("front") or {}, lang == "uk"
+    by = {}
+    for m in items:
+        by.setdefault(L(m, "outlet", lang).split(", ")[-1], []).append(m)
+    by = dict(sorted(by.items(), key=lambda x: not any(m.get("featured") for m in x[1])))  # вагомі медіа першими, далі за датою
+    utu = [x for x in fr.get("photos") or [] if x in IMG_DONE]
+    names, k = "", 0
+    for o, ms in by.items():
+        ph = ""
+        for p in dict.fromkeys(m.get("production") for m in ms):  # кадр на кожну виставу, про яку писало медіа
+            pic = news_img(next(m for m in ms if m.get("production") == p))
+            if p == "under-the-uniform" and utu:
+                pic = utu[k % len(utu)]; k += 1
+            if pic:
+                ph += f'<span class="ph1" data-p="{p or "teatr"}">{img(pic, "", "(max-width:900px) 90vw, 24vw")}</span>'
+        lis = "".join(f'<a {news_href(m, lang)} data-p="{m.get("production") or "teatr"}"><time>{fdate(m["date"], lang)}</time><b>{e(glue(L(m, "title", lang)))}</b></a>' for m in ms)
+        pr = " ".join(sorted({m.get("production") or "teatr" for m in ms}))
+        cnt = f"<sup>{len(ms)}</sup>" if len(ms) > 1 else ""
+        names += f'<li data-p="{pr}"><a class="stn" {news_href(ms[0], lang)}>{e(o).replace(" — ", "&nbsp;— ")}{cnt}</a><template><strong>{e(o)}</strong>{ph}{lis}</template></li> '
+    cnt_p = [m.get("production") for m in items]
+    prods = sorted({p for p in cnt_p if p in BY_SLUG}, key=lambda p: (-cnt_p.count(p), p))
+    flt = "".join(f'<button type="button" data-f="{p}" aria-pressed="false">{e(L(BY_SLUG[p], "title", lang))}</button>' for p in prods)
+    if any(not m.get("production") for m in items):
+        flt += f'<button type="button" data-f="teatr" aria-pressed="false">{"Театр і команда" if uk else "Company and team"}</button>'
+    ec = [m for m in items if "відбудеться українська прем'єра" in _press_key(m) and "життя військових" in _press_key(m)] if fr.get("echo_uk") else []
+    nw = {4: "четверо", 5: "пʼятеро", 6: "шестеро", 7: "семеро"}.get(len(ec), str(len(ec)))
+    ne = {4: "four", 5: "five", 6: "six", 7: "seven"}.get(len(ec), str(len(ec)))
+    echo = f"""<section class="lun lt gut max"><p class="mu">{f'Цей заголовок поставили {nw}. Майже слово в слово' if uk else f'{ne.capitalize()} newsrooms ran this headline. Almost word for word'}</p><h2>{e(glue(L(fr, "echo", lang)).replace("Під уніформою", "Під\u00a0уніформою"))}</h2><p class="lnm">{", ".join(f'<a {news_href(m, lang)}>{e(L(m, "outlet", lang))}</a>' for m in ec)}</p></section>""" if len(ec) > 3 else ""
+    return f"""<section class="stina gut max" id="stina"><div class="stf" role="group" aria-label="{'Показати публікації про' if uk else 'Show coverage of'}"><button type="button" data-f="" aria-pressed="true">{'Усі' if uk else 'All'}</button>{flt}</div>
+<div class="stg2"><aside class="stka" aria-live="polite"><p class="mu">{'Наведіть на назву' if uk else 'Point at a name'}</p></aside><ul class="stl">{names}</ul></div></section>{echo}"""
+
+
+def _press_key(m):
+    return re.sub(r"[«»:,.]", "", (m.get("title_uk") or "").lower().replace("ʼ", "'").replace("’", "'"))
+
+
 def page_media_index(lang, tp=None):
     t = T[lang]
     uk = lang == "uk"
@@ -2103,6 +2162,12 @@ def page_media_index(lang, tp=None):
     body = page_head(t["nav"]["media"], ruh="pleskaie" if tp == "article" else "chytaie") + f"""
 <section class="gut max mwrap"><nav class="mtabs" aria-label="{t['nav']['media']}">{tabs_h}</nav>
   {feat}<div class="mlist">{rest}</div>{empty}{pitch}</section>"""
+    if tp == "article" and items:
+        n_ = len(items)
+        body = page_head(t["nav"]["media"], ruh="chytaie") + f"""
+<section class="gut max mwrap lt shw"><nav class="mtabs" aria-label="{t['nav']['media']}">{tabs_h}</nav>{coverage_front(lang)}</section>
+{coverage_wall(items, lang)}
+<section class="gut max mwrap usi"><details><summary>{f'Усі {n_} {plural_uk(n_, "публікація", "публікації", "публікацій")} за датою' if uk else f'All {n_} pieces by date'}</summary><div class="mlist">{rest}</div></details>{pitch}</section>"""
     path = url("media", lang) if not tp else mtype_url(tp, lang)
     alt = url("media", other(lang)) if not tp else mtype_url(tp, other(lang))
     return head(lang, "media", title, lead, (path, alt), ld=ld_coverage(items, lang) if tp == "article" else None) + body + foot(lang)
