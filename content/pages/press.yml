@@ -152,6 +152,47 @@ posters:
         ratio: 16/9
 
 # Публікації в медіа. Додавайте лише справжні, з посиланням.
+# Перша шпальта сторінки «Про нас пишуть». url має збігатися з публікацією в coverage; цитати дослівні, зі статей.
+front:
+  lead:
+    url: https://www.obozrevatel.com/ukr/section-shou-oboz/news-zyavlyayetsya-nadiya-na-zminy-yak-u-kyyevi-proyshly-try-pokazy-vystavy-pid-uniformoyu-21-12-2026.html
+    quote_uk: Я страшенно переживав, як зал сприйме ці історії. Люди прийняли їх як рідні.
+    quote_en: I was terribly anxious about how the audience would take these stories. People received them as their own.
+    by_uk: Павло Коваль, режисер вистави
+    by_en: Pavlo Koval, director
+    image: /uploads/utu-vechir-05.jpg
+    credit_uk: "«Під уніформою», Сцена 6, грудень 2026. Фото: Varvara Barbados"
+    credit_en: "Under the Uniform, Stsena 6, December 2026. Photo: Varvara Barbados"
+  side:
+    - url: https://tdz.de/artikel/kosovo-theatre-showcase-prizren
+      quote_uk: Перформер Сашко Петрина досліджує, що лишається за кадром публічного визнання військової служби.
+      quote_en: Performer Sashko Petryna explores what the public recognition of military service blanks out.
+      by_uk: Lina Wölfel
+      by_en: Lina Wölfel
+    - url: https://vechirniy.kyiv.ua/news/136735/
+      quote_uk: Водночас, вистава говорить про цивільних, які часом бояться подивитись в очі військовим.
+      quote_en: At the same time, the performance speaks about civilians who are sometimes afraid to look soldiers in the eye.
+      by_uk: Марія Катаєва
+      by_en: Mariia Kataieva
+    - url: https://thebridgemedia.com.ua/vystava-pid-uniformoiu-kyiv/
+      quote_uk: Після показів глядачі сміялися, плакали й долучалися до обговорень […]
+      quote_en: After the performances the audience laughed, cried and joined the discussions […]
+  # Подивитися й послухати
+  air:
+    - url: https://www.rfi.fr/uk/%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0/20261216-%D0%B2%D1%96%D0%B4%D0%B5%D0%BE-%D0%BF%D1%96%D0%B4-%D1%83%D0%BD%D1%96%D1%84%D0%BE%D1%80%D0%BC%D1%83-%D1%83-%D0%BA%D0%B8%D1%94%D0%B2%D1%96-%D0%BF%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D0%BB%D0%B8-%D0%B2%D0%B8%D1%81%D1%82%D0%B0%D0%B2%D1%83-%D0%BD%D0%B0-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D1%96-%D1%96%D1%81%D1%82%D0%BE%D1%80%D1%96%D0%B9-%D0%BB%D0%B3%D0%B1%D1%82%D0%BA-%D0%B2%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D0%B2%D0%B8%D1%85
+      kind_uk: Відео
+      kind_en: Video
+    - url: https://ukr.radio/prog.html?id=933
+      kind_uk: Радіо
+      kind_en: Radio
+    - url: https://youtu.be/ON19aH5jTY0
+      kind_uk: Сюжет
+      kind_en: TV report
+  # Один заголовок у різних редакціях
+  echo_uk: У Києві відбудеться українська прем'єра вистави «Під уніформою» про життя військових
+  echo_en: The Ukrainian premiere of Under the Uniform, a performance about the lives of service members, is coming to Kyiv
+  # Кадри, що з'являються біля назв медіа
+  photos: [/uploads/utu-pokaz-03.jpg, /uploads/utu-pokaz-01.jpg, /uploads/utu-premiera-03.jpg, /uploads/utu-pokaz-13.jpg, /uploads/utu-pokaz-08.jpg, /uploads/utu-vechir-02.jpg]
 coverage:
   - outlet: "Фокус"
     outlet_en: "Focus"
@@ -168,6 +209,14 @@ coverage:
     date: "2026-12-22"
     url: https://1news.com.ua/ukraine/pid-uniformoyu-postdokumentalna-vystava-na-osnovi-realnyh-istorij-vijskovyh.html
     production: under-the-uniform
+  - outlet: "The Bridge Media"
+    outlet_en: "The Bridge Media"
+    title: "Вистава «Під уніформою» у Києві розповіла історії військових ЛГБТК+"
+    title_en: "Under the Uniform in Kyiv told the stories of LGBTQ+ service members (in Ukrainian)"
+    date: "2026-12-22"
+    url: https://thebridgemedia.com.ua/vystava-pid-uniformoiu-kyiv/
+    production: under-the-uniform
+    people: [pavlo-koval]
   - outlet: "OBOZ.UA"
     outlet_en: "OBOZ.UA"
     title: "«З'являється надія на зміни»: як у Києві пройшли три покази вистави «Під уніформою»"

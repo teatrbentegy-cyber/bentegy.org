@@ -109,6 +109,42 @@
 
   // Карусель: пальцем, стрілками, назвами; сама йде далі, доки людина не втрутилась
   var car = $('car');
+  // «Про нас пишуть»: стіна назв. Миша показує публікації ліворуч, дотик розкриває картку під назвою.
+  var stl = document.querySelector('.stl');
+  if (stl) (function () {
+    var box = document.querySelector('.stka'), lis = all('li', stl), pin = null, flt = '';
+    var card = function (li) {
+      var c = li.querySelector('template').content.cloneNode(true), one = false;
+      all('[data-p]', c).forEach(function (x) { if (flt && x.getAttribute('data-p') !== flt) x.remove(); });
+      all('.ph1', c).forEach(function (x) { if (one) x.remove(); one = true; }); return c;
+    };
+    var show = function (li) { lis.forEach(function (x) { x.classList.toggle('cur', x === li); }); stl.classList.add('on'); box.replaceChildren(card(li)); };
+    lis.forEach(function (li) {
+      var a = li.querySelector('.stn'), many = li.querySelector('template').content.querySelectorAll('a').length > 1;
+      a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !tel.matches && !pin && !li.classList.contains('off')) show(li); });
+      a.addEventListener('focus', function () { if (!tel.matches && !pin && !li.classList.contains('off')) show(li); });
+      a.addEventListener('click', function (e) {
+        if (li.classList.contains('off')) { e.preventDefault(); return; }
+        if (tel.matches) {
+          e.preventDefault(); var old = stl.querySelector('.krt'), same = old && old.parentNode === li; if (old) old.remove();
+          lis.forEach(function (x) { x.classList.remove('cur'); }); stl.classList.toggle('on', !same); if (same) return;
+          var d = document.createElement('div'); d.className = 'krt'; d.appendChild(card(li)); li.appendChild(d); li.classList.add('cur');
+        } else if (many || !hover) { e.preventDefault(); pin = pin === li ? null : li; show(li); }
+      });
+    });
+    document.addEventListener('click', function (e) { if (pin && !e.target.closest('.stn,.stka')) pin = null; });
+    all('.stf button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f'), first = null, k = stl.querySelector('.krt'); flt = f; if (k) k.remove(); pin = null; stl.classList.remove('on');
+        all('.stf button').forEach(function (q) { q.setAttribute('aria-pressed', q === b); });
+        lis.forEach(function (li) { var ok = !f || li.getAttribute('data-p').split(' ').indexOf(f) > -1; li.classList.toggle('off', !ok); li.classList.remove('cur'); if (ok && !first) first = li; });
+        if (first && !tel.matches) { show(first); stl.classList.remove('on'); }
+      });
+    });
+    if (!tel.matches) { show(lis[0]); stl.classList.remove('on'); }
+    stl.addEventListener('pointerleave', function () { if (!pin && !tel.matches) stl.classList.remove('on'); });
+  })();
+
   if (car) (function () {
     var tabs = all('.ntb [data-i]'), N = tabs.length, pz = $('pauza'), i = 0, auto = !calm, over = false, t = 0;
     var go = function (k) { i = (k + N) % N; car.scrollTo({ left: i * car.clientWidth, behavior: calm ? 'instant' : 'smooth' }); };
