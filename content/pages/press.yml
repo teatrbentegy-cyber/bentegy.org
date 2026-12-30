@@ -168,6 +168,14 @@ coverage:
     date: "2026-12-22"
     url: https://1news.com.ua/ukraine/pid-uniformoyu-postdokumentalna-vystava-na-osnovi-realnyh-istorij-vijskovyh.html
     production: under-the-uniform
+  - outlet: "The Bridge Media"
+    outlet_en: "The Bridge Media"
+    title: "Вистава «Під уніформою» у Києві розповіла історії військових ЛГБТК+"
+    title_en: "Under the Uniform in Kyiv told the stories of LGBTQ+ service members (in Ukrainian)"
+    date: "2026-12-22"
+    url: https://thebridgemedia.com.ua/vystava-pid-uniformoiu-kyiv/
+    production: under-the-uniform
+    people: [pavlo-koval]
   - outlet: "OBOZ.UA"
     outlet_en: "OBOZ.UA"
     title: "«З'являється надія на зміни»: як у Києві пройшли три покази вистави «Під уніформою»"
