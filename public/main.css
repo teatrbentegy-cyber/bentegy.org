@@ -1057,3 +1057,11 @@ h1,h2,h3,h4,.big{font-weight:400!important}.nt1,.nit h3,.npq h3{font-weight:500!
 /* «Інтерв'ю й медіа» продюсера */
 .pvo .sha a{grid-column:span 4}.pvr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding:20px 0}.pvr h3{grid-column:1/4;font:400 20px/1.4 var(--f)}.pvr p{grid-column:4/-1;font:400 20px/1.6 var(--f)}.pvr a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--mu)}
 @media(max-width:900px){.pvr{display:block}.pvr p{margin-top:6px}}
+/* назви медіа рядком, стіна вистави, врізка в «Новинах» */
+.nln{font:400 clamp(26px,2.9vw,50px)/1.3 var(--f);letter-spacing:-.025em;text-wrap:pretty}.nln a{color:inherit;text-decoration:none}@media(hover:hover){.nln:hover a{color:var(--mu)}.nln a:hover{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
+.shn .stl.mala{font-size:clamp(30px,3.5vw,62px);line-height:1.18;letter-spacing:-.035em}.shn .stka{min-height:380px}
+.pte{padding:clamp(20px,2.4vw,40px);margin-bottom:clamp(40px,5vw,90px)}.pte a{color:inherit}.pte .shm>a{font-size:16px;text-underline-offset:.3em;text-decoration-thickness:1px}.pte .shq{text-decoration:none}.pte .shq p{font:400 clamp(28px,3vw,52px)/1.14 var(--f);letter-spacing:-.028em;text-wrap:pretty}.pte footer{font-size:16px;line-height:1.45;color:var(--mu);margin-top:18px}.pte cite{font-style:italic}
+.ptg{display:grid;grid-template-columns:7fr 5fr;column-gap:var(--g);padding-top:clamp(22px,2.4vw,38px)}.pte .nln{font-size:clamp(20px,1.6vw,26px);line-height:1.5;letter-spacing:-.01em;border-left:1px solid var(--hr);padding-left:var(--g)}
+@media(hover:hover){.pte .shq:hover p{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
+@media(max-width:900px){.shn .stl.mala{font-size:clamp(28px,8vw,48px)}.pte{margin-inline:calc(var(--m)*-1);padding-inline:var(--m)}.ptg{display:block}.pte .nln{border:0;border-top:1px solid var(--hr);padding:18px 0 0;margin-top:22px}}
+.nln{color:var(--w)}.mon .ni:not(.np){grid-template-rows:auto 1fr}.mon .ni time{margin-bottom:8px}.stl.on .stn::after{color:inherit}.stl sup{font-size:max(.26em,12px)}
