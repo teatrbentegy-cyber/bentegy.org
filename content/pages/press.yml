@@ -194,6 +194,14 @@ front:
   # Кадри, що з'являються біля назв медіа
   photos: [/uploads/utu-pokaz-03.jpg, /uploads/utu-pokaz-01.jpg, /uploads/utu-premiera-03.jpg, /uploads/utu-pokaz-13.jpg, /uploads/utu-pokaz-08.jpg, /uploads/utu-vechir-02.jpg]
 coverage:
+  - outlet: "Укрінформ"
+    outlet_en: "Ukrinform"
+    title: "«Театральний інфобум» оголосив фіналістів рейтингу серед драматургів, режисерів і продюсерів"
+    title_en: "Teatralnyi Infobum announces its finalists among playwrights, directors and producers (in Ukrainian)"
+    date: "2026-12-29"
+    url: https://www.ukrinform.ua/rubric-culture/4199989-teatralnij-infobum-ogolosiv-finalistiv-rejtingu-sered-dramaturgiv-reziseriv-i-produseriv.html
+    people: [pavlo-koval]
+    featured: true
   - outlet: "Фокус"
     outlet_en: "Focus"
     title: "«Під уніформою»: постдокументальна вистава, основана на реальних життєвих історіях військових"
