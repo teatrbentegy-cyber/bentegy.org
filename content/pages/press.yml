@@ -175,6 +175,7 @@ front:
       by_uk: Марія Катаєва
       by_en: Mariia Kataieva
     - url: https://thebridgemedia.com.ua/vystava-pid-uniformoiu-kyiv/
+      news: true  # ця фраза стоїть і в «Новинах»
       quote_uk: Після показів глядачі сміялися, плакали й долучалися до обговорень […]
       quote_en: After the performances the audience laughed, cried and joined the discussions […]
   # Подивитися й послухати
