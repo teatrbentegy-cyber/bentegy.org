@@ -194,6 +194,24 @@ cases:
     role_en: Producer; director of The Speech
     text_uk: Вистави молодих команд, які продюсують Бентеги, і дебют самого театру.
     text_en: Work by emerging companies produced by Bentegy, and the company’s own debut.
+# «Інтерв'ю й медіа»: дослівні слова Павла зі статей; url має збігатися з публікацією в press.yml
+media_voice:
+  - url: https://vechirniy.kyiv.ua/news/136735/
+    quote_uk: Якщо ми хочемо робити соціально вагомі мистецькі продукти, то міжнародна дистрибуція є невід'ємною складовою.
+    quote_en: If we want to make artistic work that matters socially, then international distribution is an essential part of it.
+  - url: https://www.village.com.ua/village/culture/theatre/379515-teatralni-prem-eri-grudnya-rozdumi-na-temu-vtrati-y-dosvid-lgbtk-viyskovih-na-fronti
+    quote_uk: Ми досі живемо з пострадянським наративом нетерпимості до тих, хто відрізняється.
+    quote_en: We are still living with a post-Soviet narrative of intolerance towards those who are different.
+  - url: https://www.obozrevatel.com/ukr/section-shou-oboz/news-zyavlyayetsya-nadiya-na-zminy-yak-u-kyyevi-proyshly-try-pokazy-vystavy-pid-uniformoyu-21-12-2026.html
+    quote_uk: "Теплі відгуки після показів стали для мене відповіддю: усе це було варте того."
+    quote_en: "The warm responses after the performances were my answer: it was all worth it."
+media_air:
+  - url: https://ukr.radio/prog.html?id=933
+    kind_uk: Радіо, ефір із Павлом
+    kind_en: Radio, live with Pavlo
+  - url: https://youtu.be/ON19aH5jTY0
+    kind_uk: Відео, сюжет з інтервʼю
+    kind_en: Video, report with an interview
 programmes:
   - year: "2027–2029"
     title_uk: Креативна Європа — консорціум ALIVE

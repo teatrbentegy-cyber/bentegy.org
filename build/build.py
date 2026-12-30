@@ -1666,7 +1666,7 @@ def page_producer(lang):
 {sec('Практика' if uk else 'Practice', f'<div class="vis">{vis}</div><ol class="prin pf2p">{prin}</ol>')}
 {sec('Біографія' if uk else 'Biography', f'<div class="pcv"><div><p class="kk">{"Позиції" if uk else "Roles"}</p><ul>{rows(now)}</ul></div><div><p class="kk">{"Програми, резиденції, освіта" if uk else "Programmes, residencies, education"}</p><ul>{rows(progs)}</ul></div></div>')}
 {sec('Голоси' if uk else 'Voices', f'<div class="voices">{voices}</div>', f'<span class="more">{e(L(pr, "voices_note", lang))}</span>')}
-{media_strip(sorted([m for m in MEDIA if "pavlo-koval" in (m.get("people") or [])], key=lambda m: (not m.get("voice"), -m["date"].toordinal())), lang, 'Інтервʼю й медіа' if uk else 'Interviews and media', mtype_url('article', lang), 'Усі публікації' if uk else 'All coverage', top0=True, sid="pf-media", limit=12)}
+{producer_media(pr, lang)}
 {media_strip(by_author("pavlo-koval"), lang, 'Тексти' if uk else 'Writing', mtype_url('text', lang), 'Усі тексти' if uk else 'All texts', top0=True)}
 """
     return head(lang, "producer", name, L(pr, "bio", lang)[:160], (url("producer", lang), url("producer", other(lang))), og=img_url(pr.get("photo")), ld=ld_person(lang)) + body + foot(lang)
@@ -2083,6 +2083,31 @@ def coverage_front(lang):
     return f"""<div class="shp"><div class="shm"><h2>{'Про нас пишуть' if uk else 'What they write about us'}</h2><p>{mast}</p></div>
 <a class="shl" {news_href(m, lang)}><figure><span class="nbw">{img(ld_.get("image"), "", "(max-width:900px) 100vw, 58vw", eager=True)}</span><figcaption>{e(L(ld_, "credit", lang))}</figcaption></figure><div class="shq"><p>{q(ld_)}</p>{foot_(ld_, m)}</div></a>
 <div class="shs">{side}</div>{f'<div class="sha"><h3>{"Подивитися й послухати" if uk else "Watch and listen"}</h3>{air}</div>' if air else ''}</div>"""
+
+
+def producer_media(pr, lang):
+    """«Інтерв'ю й медіа» на сторінці продюсера: слова Павла, ефіри й назви решти медіа."""
+    uk = lang == "uk"
+    by = {m["url"]: m for m in MEDIA if m["type"] == "article" and m.get("url")}
+    v = [x for x in pr.get("media_voice") or [] if x.get("url") in by]
+    a = [x for x in pr.get("media_air") or [] if x.get("url") in by]
+    used = {x["url"] for x in v + a}
+    rest = [m for m in MEDIA if "pavlo-koval" in (m.get("people") or []) and m.get("url") and m["url"] not in used]
+    if not v:
+        return ""
+    qo, qc = ("«", "»") if uk else ("“", "”")
+    qs = ""
+    for x in v:
+        m, t_ = by[x["url"]], L(x, "quote", lang)
+        end = "." if uk and t_.endswith(".") else ""
+        qs += f'<a class="shq" {news_href(m, lang)}><p>{qo}{e(glue(t_[:-1] if end else t_))}{qc}{end}</p><footer><cite>{e(L(m, "outlet", lang))}</cite>, {fdate(m["date"], lang)}</footer></a>'
+    air = "".join(f'<a {news_href(by[x["url"]], lang)}><span>{e(L(x, "kind", lang))}</span><b>{e(L(by[x["url"]], "outlet", lang).split(", ")[-1])}</b></a>' for x in a)
+    outs = {}
+    for m in rest:
+        outs.setdefault(L(m, "outlet", lang), m)
+    also = ", ".join(f'<a {news_href(m, lang)}>{e(o)}</a>' for o, m in outs.items())
+    return f"""<section class="sec gut max shp pvo" id="pf-media" style="padding-top:0"><div class="sh"><h2>{'Інтервʼю й медіа' if uk else 'Interviews and media'}</h2><a class="more" href="{mtype_url('article', lang)}">{'Усі публікації' if uk else 'All coverage'}</a></div>
+<div class="shs">{qs}</div>{f'<div class="sha"><h3>{"Послухати й подивитися" if uk else "Listen and watch"}</h3>{air}</div>' if air else ''}{f'<div class="pvr"><h3>{"Також" if uk else "Also"}</h3><p>{also}</p></div>' if also else ''}</section>"""
 
 
 def coverage_wall(items, lang):
