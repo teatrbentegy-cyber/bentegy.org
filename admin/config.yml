@@ -500,6 +500,19 @@ collections:
           - { name: lead_en, label: Вступ (EN), widget: text }
           - { name: mission_uk, label: Місія (UA), widget: text }
           - { name: mission_en, label: Місія (EN), widget: text }
+          - { name: credo_uk, label: Великі слова вгорі (UA), widget: string }
+          - { name: credo_en, label: Великі слова вгорі (EN), widget: string }
+          - { name: year_title_uk, label: Заголовок року (UA), widget: string }
+          - { name: year_title_en, label: Заголовок року (EN), widget: string }
+          - name: year
+            label: Рік театру
+            widget: list
+            fields:
+              - { name: date_uk, label: Дата (UA), widget: string }
+              - { name: date_en, label: Дата (EN), widget: string }
+              - { name: production, label: Вистава, widget: relation, collection: productions, search_fields: [title_uk], value_field: "{{slug}}", display_fields: [title_uk] }
+              - { name: text_uk, label: Що це було (UA), widget: string }
+              - { name: text_en, label: Що це було (EN), widget: string }
           - name: approach
             label: Підхід
             widget: list

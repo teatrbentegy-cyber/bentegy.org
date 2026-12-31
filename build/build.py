@@ -1708,7 +1708,7 @@ def org_block(lang):
     lead = ("Театр Бентеги діє через молодіжну громадську організацію «В\u00a0РЕСУРСІ» — неприбуткову, позапартійну й незалежну. Організація існує завдяки грантам, квиткам, внескам і партнерствам; документи надаємо на запит."
             if uk else
             "Bentegy Theatre operates through the youth NGO In the Resource: non-profit, non-partisan and independent. It is funded by grants, ticket income, donations and partnerships; documents are available on request.")
-    return f"""<section class="sec gut max grp" id="organisation"><div class="sh"><h2>{'Організація' if uk else 'Organisation'}</h2></div>
+    return f"""<section class="sec gut max grp abo" id="organisation"><div class="sh"><h2>{'Організація' if uk else 'Organisation'}</h2></div>
   <div class="two"><span></span><div><p class="prose">{lead}</p><dl class="req" style="margin-top:24px">{dl}</dl></div></div></section>"""
 
 
@@ -1724,13 +1724,18 @@ def page_about(lang):
   <a class="feat" href="{show_url('naoslip', lang)}"><div class="im">{img(nao.get('cover'), L(nao, 'title', lang), "(max-width:860px) 100vw, 55vw")}</div>
   <div class="tx"><p class="k">{'7 серпня 2026 | КультМотив, Київ' if uk else '7 August 2026 | KultMotyv, Kyiv'}</p><h3>{e(L(nao, 'title', lang))}</h3><p>{e(L(a, 'naoslip', lang))}</p><span class="go">{'Детальніше' if uk else 'Read more'} →</span></div></a></section>"""
     top = page_head(t["nav"]["about"], L(a, "lead", lang), ruh="vitaietsia") + f"""<div class="nsc" style="--ps:50% 30%;width:100%;height:auto;aspect-ratio:2.1">{img('/uploads/utu-pokaz-13.jpg', 'Поклін після показу «Під уніформою»' if uk else 'Curtain call after Under the Uniform', '(max-width:900px) max(100vw, 165vw), 100vw')}</div>"""
+    year = "".join(f'''<li><a href="{show_url(y['production'], lang)}"><time>{e(L(y, 'date', lang))}</time><b>{e(L(BY_SLUG[y['production']], 'title', lang))}</b><span>{e(L(y, 'text', lang))}</span></a></li>'''
+                   for y in a.get("year") or [] if y.get("production") in BY_SLUG)
+    utu = show_url("under-the-uniform", lang)
     body = top + f"""
-<section class="sec gut max grp"><div class="sh"><h2>{'Місія' if uk else 'Mission'}</h2></div><div class="two"><span></span><p class="big-lead">{e(L(a, 'mission', lang))}</p></div></section>
+<section class="sec gut max grp abk"><p class="big-lead">{e(L(a, 'credo', lang))}</p></section>
+<section class="sec gut max grp"><div class="sh"><h2>{e(L(a, 'year_title', lang))}</h2></div><ol class="abrik">{year}</ol></section>
 {nao_h}
-<section class="sec gut max grp"><div class="sh"><h2>{'Міжнародна співпраця' if uk else 'International work'}</h2><span class="more">{'Пріоритет 2027' if uk else 'Priority for 2027'}</span></div><div class="two"><span></span><div class="prose">{mdh(L(a, 'intl', lang))}</div></div></section>
+<section class="sec gut max grp abs"><div class="sh"><h2>{'Міжнародна співпраця' if uk else 'International work'}</h2></div><div class="prose">{mdh(L(a, 'intl', lang))}<p class="lk"><a class="nbt" href="{utu}#invite">{'Запросити виставу' if uk else 'Invite the show'}</a></p></div></section>
 <section class="sec gut max grp" id="team"><div class="sh"><h2>{'Команда' if uk else 'Team'}</h2></div><div class="tgrid">{team_cards(lang)}</div>
   <p class="mu" style="margin-top:20px;max-width:62ch">{'Над кожною виставою працюють запрошені режисери, актори, хореографи й художники.' if uk else 'Each production brings in guest directors, performers, choreographers and designers.'}</p></section>
 <section class="sec gut max grp"><div class="sh"><h2>{'Партнери' if uk else 'Partners'}</h2></div><div class="chips" style="margin-top:24px">{partners}</div></section>
+<section class="sec gut max grp abs"><div class="sh"><h2>{'Місія' if uk else 'Mission'}</h2></div><div class="prose"><p>{e(L(a, 'mission', lang))}</p></div></section>
 {org_block(lang)}
 """
     return head(lang, "about", t["nav"]["about"], L(a, "lead", lang), (url("about", lang), url("about", other(lang))), ld=[ld_about(lang), ld_ngo(lang)]) + body + foot(lang)

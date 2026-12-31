@@ -179,3 +179,9 @@ h1,h2,h3,h4,.big{font-weight:400!important}.nt1,.nit h3,.npq h3{font-weight:500!
 @media(max-width:900px){.vn{padding-top:10px}.vn .amc{min-height:52px;padding:10px}.vn .shcho{margin:14px 0 12px}.vn .give .tix.big{min-height:60px}}
 /* «Скопіювати» під пресрелізом: напис видно на світлому */
 .relx .copy{color:var(--w);border-color:currentColor}.relx .copy:hover,.relx .copy:focus-visible{background:var(--w);color:var(--k)}
+/* «Про театр»: рік рядками, текст поруч із заголовком */
+.abk .big-lead{font-size:clamp(38px,5.2vw,96px);line-height:1.04;max-width:14em}
+.abrik{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--hr)}.abrik li{margin:0;border-top:1px solid var(--hr)}.abrik a{display:grid;grid-template-columns:3fr 5fr 4fr;column-gap:var(--g);align-items:baseline;padding:18px 0;color:var(--w);text-decoration:none}.abrik time{font-size:18px;color:var(--mu)}.abrik b{font:400 var(--l)/1.15 var(--f);letter-spacing:-.02em}.abrik span{font-size:18px;line-height:1.4}.abrik a:hover b,.abrik a:focus-visible b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.abs .lk{margin-top:28px}.abo .two{padding-top:0}
+@media(min-width:901px){.abs{display:grid;grid-template-columns:3fr 9fr;column-gap:var(--g)}.abs .prose{max-width:46em;font-size:20px}}
+@media(max-width:900px){.abrik a{grid-template-columns:1fr;row-gap:5px;padding:16px 0}.abrik time{font-size:16px}}

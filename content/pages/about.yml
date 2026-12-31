@@ -1,5 +1,5 @@
-lead_uk: Бентеги — незалежна театральна компанія в Києві, що працює з критично різними формами — від сучасної драматургії до фізичного театру, хореографії, перформансу й ігрових практик. Театр заснований у 2025 році, з 2026-го має власний репертуарний сезон.
-lead_en: Bentegy is an independent theatre company in Kyiv working across radically different forms, from contemporary drama to physical theatre, choreography, performance and play-based work. Founded in 2025, it has run its own repertory season since 2026.
+lead_uk: "Бентеги — незалежна театральна компанія в Києві. Працюємо з дуже різними формами: від сучасної драматургії до фізичного театру, хореографії, перформансу й ігрових практик. Театр заснований у 2025 році, з 2026-го має власний репертуарний сезон."
+lead_en: Bentegy is an independent theatre company in Kyiv. We work in very different forms, from new writing to physical theatre, choreography, performance and play. Founded in 2025, it has run its own repertory season since 2026.
 mission_uk: Розвивати культуру й мистецтво в Україні — передусім театр і перформативні мистецтва. Створювати умови для молодих митців, нових форм і нових культурних практик.
 mission_en: To develop culture and the arts in Ukraine, theatre and the performing arts above all. To create space for young artists, new forms and new cultural practices.
 # Подія сезону — веде на окрему сторінку /vystavy/naoslip/
@@ -14,3 +14,18 @@ intl_en: |
   Under the Uniform is a co-production with Qendra Multimedia (Prishtina): a residency in Prizren, a work-in-progress showing at Kosovo Theatre Showcase 2026 and the Kyiv premiere at Stsena 6 in December 2026. Bentegy is the lead grantee in a four-partner consortium in the European Cultural Foundation’s Culture Helps Solidarity programme, co-funded by the EU.
 
   From 2027 the company is a partner in ALIVE, a Creative Europe cooperation project with 9 partners from 7 countries, led by Aeroplio Topos Allou (Athens). Our priority for 2027 is touring, co-productions and the international distribution of Ukrainian work.
+# Великі слова вгорі сторінки
+credo_uk: Чесний, майже голий діалог із глядачем.
+credo_en: An honest, almost naked dialogue with the audience.
+# Рік театру рядками: дата, назва (веде на сторінку вистави), що це було
+year_title_uk: Наш 2026-й
+year_title_en: Our 2026
+year:
+  - { date_uk: 11 червня, date_en: 11 June, production: mizh-svitom-i-dusheyu, text_uk: "Прем'єра, Collider, Київ", text_en: "Premiere, Collider, Kyiv" }
+  - { date_uk: 7 серпня, date_en: 7 August, production: naoslip, text_uk: "Вечір незалежного театру, КультМотив, Київ. Понад 250 гостей", text_en: "An evening of independent theatre, KultMotyv, Kyiv. More than 250 guests" }
+  - { date_uk: 23 серпня, date_en: 23 August, production: hra-na-vershyntsi, text_uk: "Перформанс-прогулянка, Чоколівка, Київ", text_en: "A performance walk, Chokolivka, Kyiv" }
+  - { date_uk: 2 вересня, date_en: 2 September, production: kinets-zminy, text_uk: "Прем'єра театрального проєкту «Межа», «Хора», Київ", text_en: "Premiere by the Mezha theatre project, Chora Stage, Kyiv" }
+  - { date_uk: 22 вересня, date_en: 22 September, production: promova, text_uk: "Прем'єра, Підвал Культури, Київ", text_en: "Premiere, Pidval Kultury, Kyiv" }
+  - { date_uk: 18 жовтня, date_en: 18 October, production: koni-za-viknom, text_uk: "Прем'єра студентів КНУТКіТ, «Хора», Київ", text_en: "Premiere by Karpenko-Karyi University students, Chora Stage, Kyiv" }
+  - { date_uk: 8 листопада, date_en: 8 November, production: under-the-uniform, text_uk: "Робоча версія, Kosovo Theatre Showcase, Призрен", text_en: "Work in progress, Kosovo Theatre Showcase, Prizren" }
+  - { date_uk: 10–12 грудня, date_en: 10–12 December, production: under-the-uniform, text_uk: "Київська прем'єра, Сцена 6. Три покази, близько 300 глядачів", text_en: "Kyiv premiere, Stsena 6. Three performances, an audience of around 300" }
