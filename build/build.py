@@ -1723,7 +1723,7 @@ def page_about(lang):
         nao_h = f"""<section class="sec gut max grp"><div class="sh"><h2>{'Подія сезону' if uk else 'Season highlight'}</h2></div>
   <a class="feat" href="{show_url('naoslip', lang)}"><div class="im">{img(nao.get('cover'), L(nao, 'title', lang), "(max-width:860px) 100vw, 55vw")}</div>
   <div class="tx"><p class="k">{'7 серпня 2026 | КультМотив, Київ' if uk else '7 August 2026 | KultMotyv, Kyiv'}</p><h3>{e(L(nao, 'title', lang))}</h3><p>{e(L(a, 'naoslip', lang))}</p><span class="go">{'Детальніше' if uk else 'Read more'} →</span></div></a></section>"""
-    top = page_head(t["nav"]["about"], L(a, "lead", lang), ruh="vitaietsia") + f"""<div class="nsc" style="--ps:50% 30%;height:auto;aspect-ratio:2.1">{img('/uploads/utu-pokaz-13.jpg', 'Поклін після показу «Під уніформою»' if uk else 'Curtain call after Under the Uniform', '(max-width:900px) max(100vw, 165vw), 100vw')}</div>"""
+    top = page_head(t["nav"]["about"], L(a, "lead", lang), ruh="vitaietsia") + f"""<div class="nsc" style="--ps:50% 30%;width:100%;height:auto;aspect-ratio:2.1">{img('/uploads/utu-pokaz-13.jpg', 'Поклін після показу «Під уніформою»' if uk else 'Curtain call after Under the Uniform', '(max-width:900px) max(100vw, 165vw), 100vw')}</div>"""
     body = top + f"""
 <section class="sec gut max grp"><div class="sh"><h2>{'Місія' if uk else 'Mission'}</h2></div><div class="two"><span></span><p class="big-lead">{e(L(a, 'mission', lang))}</p></div></section>
 {nao_h}
