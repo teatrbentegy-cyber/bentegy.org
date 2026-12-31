@@ -88,6 +88,20 @@ gallery:
   - image: /uploads/msid-promo-06.jpg
 photo_credit: Анастасія Правік / Anastasiia Pravik
 # кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
+invite:
+  image: /uploads/msid-2026-07.jpg
+  text_uk: Вистава легко подорожує й відкрита до запрошень на фестивалі та гастролі. Сценографія підлаштовується під простір майданчика, на листи відповідаємо особисто.
+  text_en: The show travels light and is open to invitations to festivals and tours. The set adapts to the space of the venue, and we answer every email in person.
+  facts_uk:
+    - Один актор на сцені
+    - 55–65 хвилин без антракту
+    - Сценографія з двох дерев'яних дошок
+    - Українською
+  facts_en:
+    - One actor on stage
+    - 55–65 minutes, no interval
+    - A set of two wooden boards
+    - In Ukrainian
 tone: "#0b666c"
 light: "#0a2e35"
 stage_image: /uploads/h-msid.jpg
