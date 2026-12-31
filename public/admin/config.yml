@@ -475,6 +475,23 @@ collections:
               - { name: role_en, label: Роль (EN), widget: string }
               - { name: text_uk, label: Опис (UA), widget: text }
               - { name: text_en, label: Опис (EN), widget: text }
+          - name: media_voice
+            label: "Інтерв'ю й медіа: слова Павла"
+            widget: list
+            required: false
+            hint: Дослівні цитати з матеріалів, кожна з посиланням
+            fields:
+              - { name: quote_uk, label: Цитата (UA), widget: text }
+              - { name: quote_en, label: Цитата (EN), widget: text }
+              - { name: url, label: Посилання на матеріал, widget: string }
+          - name: media_air
+            label: "Інтерв'ю й медіа: ефіри"
+            widget: list
+            required: false
+            fields:
+              - { name: kind_uk, label: "Що це (UA), напр. «Радіо, ефір із Павлом»", widget: string }
+              - { name: kind_en, label: Що це (EN), widget: string }
+              - { name: url, label: Посилання, widget: string }
       - name: about
         label: Сторінка «Про театр»
         file: content/pages/about.yml
@@ -517,6 +534,10 @@ collections:
           - { name: online_url, label: "Посилання на онлайн-оплату (WayForPay)", widget: string, required: false, hint: "Поки порожнє — кнопки оплати на сайті немає" }
           - { name: goal_production, label: "Мета зверху сторінки: вистава", widget: relation, collection: productions, value_field: "{{slug}}", search_fields: [title_uk], display_fields: [title_uk], required: false, hint: "Береться блок збору з цієї вистави. Порожньо — загальний внесок" }
           - { name: goal_until, label: "Мета діє до (включно)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false, hint: "Після цієї дати сторінка сама показує загальний внесок" }
+          - { name: any_sum_uk, label: "Під «Інша сума» (UA)", widget: text, required: false }
+          - { name: any_sum_en, label: "Під «Інша сума» (EN)", widget: text, required: false }
+          - { name: done_uk, label: "Що вже зроблено (UA)", widget: text, required: false }
+          - { name: done_en, label: "Що вже зроблено (EN)", widget: text, required: false }
           - name: tiers
             label: Рівні донатів
             widget: list
@@ -601,8 +622,69 @@ collections:
             fields:
               - { name: outlet, label: Видання, widget: string }
               - { name: title, label: Заголовок, widget: string }
+              - { name: outlet_en, label: Видання (EN), widget: string, required: false }
+              - { name: title_en, label: Заголовок (EN), widget: string, required: false }
               - { name: date, label: Дата, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
               - { name: url, label: Посилання, widget: string }
+              - { name: production, label: Вистава, widget: relation, collection: productions, search_fields: [title_uk], value_field: "{{slug}}", display_fields: [title_uk], required: false }
+              - { name: people, label: "Люди (напр. pavlo-koval)", widget: list, required: false }
+              - { name: featured, label: Серед головних, widget: boolean, required: false, default: false }
+              - { name: voice, label: "Говорить Павло (першими на сторінці продюсера)", widget: boolean, required: false, default: false }
+          - name: photos
+            label: Фото для преси
+            widget: object
+            required: false
+            fields:
+              - { name: title_uk, label: Заголовок (UA), widget: string }
+              - { name: title_en, label: Заголовок (EN), widget: string }
+              - { name: zip, label: "Архів (адреса .zip, збирається сам)", widget: string }
+              - { name: credit_uk, label: Кредит і умови (UA), widget: text }
+              - { name: credit_en, label: Кредит і умови (EN), widget: text }
+              - name: files
+                label: Фото
+                widget: list
+                fields:
+                  - { name: file, label: Файл, widget: string }
+                  - { name: preview, label: Превʼю, widget: string }
+                  - { name: title_uk, label: Назва (UA), widget: string }
+                  - { name: title_en, label: Назва (EN), widget: string }
+                  - { name: size, label: "Розмір, напр. JPG, 3600 × 2702", widget: string }
+          - name: front
+            label: "«Про нас пишуть»: шпальта"
+            widget: object
+            required: false
+            fields:
+              - name: lead
+                label: Головна цитата
+                widget: object
+                fields:
+                  - { name: quote_uk, label: Цитата (UA), widget: text }
+                  - { name: quote_en, label: Цитата (EN), widget: text }
+                  - { name: by_uk, label: Хто сказав (UA), widget: string }
+                  - { name: by_en, label: Хто сказав (EN), widget: string }
+                  - { name: url, label: Посилання, widget: string }
+                  - { name: image, label: Фото, widget: image }
+                  - { name: credit_uk, label: Підпис фото (UA), widget: string }
+                  - { name: credit_en, label: Підпис фото (EN), widget: string }
+              - name: side
+                label: Цитати збоку
+                widget: list
+                fields:
+                  - { name: quote_uk, label: Цитата (UA), widget: text }
+                  - { name: quote_en, label: Цитата (EN), widget: text }
+                  - { name: by_uk, label: Хто сказав (UA), widget: string }
+                  - { name: by_en, label: Хто сказав (EN), widget: string }
+                  - { name: url, label: Посилання, widget: string }
+              - name: air
+                label: Ефіри й відео
+                widget: list
+                fields:
+                  - { name: kind_uk, label: Що це (UA), widget: string }
+                  - { name: kind_en, label: Що це (EN), widget: string }
+                  - { name: url, label: Посилання, widget: string }
+              - { name: echo_uk, label: Спільний заголовок (UA), widget: string }
+              - { name: echo_en, label: Спільний заголовок (EN), widget: string }
+              - { name: photos, label: Фото шпальти, widget: list, field: { name: photo, label: Фото, widget: image } }
           - name: quotes
             label: Цитати з рецензій
             widget: list
