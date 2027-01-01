@@ -78,9 +78,6 @@ credits:
   names_en: Pavlo Koval, Bentegy Theatre
 gallery: []
 # Відео й фото «Коней» — лише до 31.12.2026
-clips:
-  - { video: /uploads/koni-clip-1.mp4, caption_uk: "Фрагмент вистави", caption_en: "Excerpt from the performance", until: 2026-12-31 }
-  - { video: /uploads/koni-clip-2.mp4, caption_uk: "Фрагмент вистави", caption_en: "Excerpt from the performance", until: 2026-12-31 }
 # кольори вистави: tone (яскравий, перший екран), light (темний, тло її сторінки)
 tone: "#1d5f96"
 light: "#0d2438"
